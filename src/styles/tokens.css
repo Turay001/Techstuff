@@ -1,0 +1,27 @@
+:root {
+  --void: #080a0c;
+  --obsidian: #13181e;
+  --frost: #e8eef2;
+  --cryo: #7ce8ff;
+  --ice-line: rgba(232, 238, 242, 0.12);
+  --muted: #9aa7b2; /* lightened from #89949E for AA on dark surfaces */
+
+  --font-display: 'Syne', 'Arial Black', sans-serif;
+  --font-mono: 'Space Mono', 'Consolas', monospace;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@theme {
+  --color-void: var(--void);
+  --color-obsidian: var(--obsidian);
+  --color-frost: var(--frost);
+  --color-cryo: var(--cryo);
+  --color-muted: var(--muted);
+  --color-ice-line: var(--ice-line);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
