@@ -30,14 +30,6 @@ function stageFromProgress(p: number): StageIndex {
 }
 
 function updateStageByScroll() {
-  const studio = document.getElementById('studio')
-  if (studio) {
-    const r = studio.getBoundingClientRect()
-    if (r.top < window.innerHeight * 0.55) {
-      useUI.getState().setActiveStage(5)
-      return
-    }
-  }
   const stage = stageFromProgress(scrollState.progress)
   if (useUI.getState().activeStage !== stage) useUI.getState().setActiveStage(stage)
 }

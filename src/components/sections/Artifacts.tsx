@@ -5,8 +5,8 @@ export function Artifacts() {
   const setInspected = useUI((s) => s.setInspectedArtifact)
   return (
     <section
-      id="artifacts"
-      aria-label="Artifacts"
+      id="divisions"
+      aria-label="Divisions"
       className="section relative px-6 py-24 md:px-12 lg:px-20"
       style={{ minHeight: '180svh', paddingTop: '18svh' }}
     >
@@ -14,12 +14,12 @@ export function Artifacts() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">02 // ARTIFACTS</p>
+            <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">02 // DIVISIONS</p>
             <h2 className="font-display text-[clamp(2.2rem,5vw,4.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">
-              CORE SYSTEMS
+              HOW WE DELIVER
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)]">
-              Three capability domains. Inspect each for detail.
+              Three areas of work. Inspect each for the divisions inside.
             </p>
           </div>
         </div>

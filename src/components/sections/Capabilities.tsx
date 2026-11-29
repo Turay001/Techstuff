@@ -3,17 +3,17 @@ import { capabilities } from '../../data/capabilities'
 export function Capabilities() {
   return (
     <section
-      id="capabilities"
-      aria-label="Capabilities"
+      id="directory"
+      aria-label="Directory"
       className="section relative px-6 py-24 md:px-12 lg:px-20"
       style={{ minHeight: '120svh' }}
     >
       <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.5)] via-[rgba(8,10,12,0.15)] to-[rgba(8,10,12,0.5)]" />
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">03 // CAPABILITIES</p>
+          <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">03 // DIRECTORY</p>
           <h2 className="font-display text-[clamp(2.2rem,5vw,4.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">
-            ENGINEERED CAPABILITY
+            ORGANIZATION DIRECTORY
           </h2>
         </div>
         <div className="mt-14 grid gap-0 border-t border-[var(--ice-line)] md:grid-cols-3">

@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 
 export type QualityTier = 'full' | 'balanced' | 'lite' | 'static'
-export type StageIndex = 0 | 1 | 2 | 3 | 4 | 5
-export type ArtifactId = 'intelligence' | 'interfaces' | 'infrastructure' | null
+export type StageIndex = 0 | 1 | 2 | 3 | 4
+export type ArtifactId = 'build' | 'connect' | 'equip' | null
 
 export const scrollState = {
   progress: 0,

@@ -77,9 +77,9 @@ export const content: Content = {
   },
   social: [],
   manifesto: {
-    headline: 'WE ENGINEER WHAT COMES NEXT.',
+    headline: 'BUILT FOR REAL IMPACT.',
     support:
-      'We build practical technology with clarity, craft, and engineering discipline.',
+      'TECHSTUFF is a technology organization building software, networks, and skills for real-world needs.',
     proofPoints: [
       'Founded 2022 — owner verification pending.',
       'Based in Freetown, Sierra Leone — owner verification pending.',
@@ -87,9 +87,9 @@ export const content: Content = {
     ],
   },
   hero: {
-    label: 'TECHSTUFF® // DIGITAL STUDIO',
+    label: 'TECHSTUFF® // OFFICIAL SITE',
     title: 'SMART TOOLS.\nREAL IMPACT.',
-    sub: 'Engineering-driven technology for ambitious teams and real operations.',
+    sub: 'Technology organization based in Freetown, Sierra Leone.',
   },
   studio: {
     heading: 'STUDIO',
@@ -137,11 +137,10 @@ export const content: Content = {
 
 export const stages = [
   { id: 'core', index: '00', label: 'CORE' },
-  { id: 'manifesto', index: '01', label: 'MANIFESTO' },
-  { id: 'artifacts', index: '02', label: 'ARTIFACTS' },
-  { id: 'capabilities', index: '03', label: 'CAPABILITIES' },
+  { id: 'identity', index: '01', label: 'IDENTITY' },
+  { id: 'divisions', index: '02', label: 'DIVISIONS' },
+  { id: 'directory', index: '03', label: 'DIRECTORY' },
   { id: 'contact', index: '04', label: 'CONTACT' },
-  { id: 'studio', index: '05', label: 'STUDIO' },
 ] as const
 
 export type StageId = (typeof stages)[number]['id']

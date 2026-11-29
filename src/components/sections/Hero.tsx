@@ -20,7 +20,7 @@ export function Hero() {
             ))}
           </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
-            {content.brand.oneLiner}
+            A technology organization in Freetown, Sierra Leone, building software, networks, and skills.
           </p>
           <p className="mt-4 font-mono text-[11px] tracking-[0.18em] text-[var(--cryo)]">
             {content.brand.tagline}

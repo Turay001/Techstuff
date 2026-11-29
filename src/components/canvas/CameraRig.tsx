@@ -5,9 +5,9 @@ import { cameraKeys } from '../../data/camera'
 import { scrollState, useUI } from '../../data/store'
 
 const artifactTargets: Record<string, { pos: [number, number, number]; look: [number, number, number] }> = {
-  intelligence: { pos: [-2.2, 0.2, 3.2], look: [-2.1, 0.1, 0] },
-  interfaces: { pos: [0, 0.1, 3.0], look: [0, 0, 0] },
-  infrastructure: { pos: [2.2, 0.2, 3.2], look: [2.1, 0.1, 0] },
+  build: { pos: [-2.2, 0.2, 3.2], look: [-2.1, 0.1, 0] },
+  connect: { pos: [0, 0.1, 3.0], look: [0, 0, 0] },
+  equip: { pos: [2.2, 0.2, 3.2], look: [2.1, 0.1, 0] },
 }
 
 export function CameraRig() {

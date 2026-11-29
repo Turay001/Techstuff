@@ -36,7 +36,7 @@ export function Contact() {
           <h2 className="font-display text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">
             {content.contact.heading}
           </h2>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">{content.contact.copy}</p>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">Have a project, a system to fix, or something to learn? Get in touch.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a href={mailto} data-interactive="enter" className="border border-[var(--cryo)] px-6 py-4 font-mono text-[12px] tracking-[0.16em] text-[var(--cryo)] transition hover:bg-[rgba(124,232,255,0.08)]">
               [ {content.contact.cta} ]

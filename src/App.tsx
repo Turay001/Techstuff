@@ -1,102 +1,39 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
-import { content } from './data/content'
-import { useUI } from './data/store'
-import { useReducedMotion } from './hooks/useReducedMotion'
-import { useQualityTier } from './hooks/useQualityTier'
-import { useScrollRig } from './hooks/useScrollRig'
-import { Preloader } from './components/hud/Preloader'
-import { NavigationHUD } from './components/hud/NavigationHUD'
-import { IndexOverlay } from './components/hud/IndexOverlay'
-import { ArtifactDrawer } from './components/hud/ArtifactDrawer'
-import { CustomCursor } from './components/hud/CustomCursor'
-import { Hero } from './components/sections/Hero'
-import { Manifesto } from './components/sections/Manifesto'
-import { Artifacts } from './components/sections/Artifacts'
-import { Capabilities } from './components/sections/Capabilities'
-import { Contact } from './components/sections/Contact'
-import { Studio } from './components/sections/Studio'
-import { StaticExperience } from './components/fallback/StaticExperience'
-
-const Experience = lazy(() => import('./components/canvas/Experience'))
-
-function hasWebGL(): boolean {
-  try {
-    const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
-  } catch {
-    return false
-  }
-}
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import { SiteLayout } from './components/layout/SiteLayout'
+import AboutPage from './pages/AboutPage'
+import DivisionsPage from './pages/DivisionsPage'
+import DivisionDetailPage from './pages/DivisionDetailPage'
+import ProjectsPage from './pages/ProjectsPage'
+import AcademyPage from './pages/AcademyPage'
+import ShopPage from './pages/ShopPage'
+import ContactPage from './pages/ContactPage'
+import FaqPage from './pages/FaqPage'
+import PrivacyPage from './pages/PrivacyPage'
+import TermsPage from './pages/TermsPage'
+import AccessibilityPage from './pages/AccessibilityPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
-  useReducedMotion()
-  useQualityTier()
-  const qualityTier = useUI((s) => s.qualityTier)
-  const webglFailed = useUI((s) => s.webglFailed)
-  const setWebglFailed = useUI((s) => s.setWebglFailed)
-  const [webglOk, setWebglOk] = useState<boolean | null>(null)
-
-  useEffect(() => {
-    const ok = hasWebGL()
-    setWebglOk(ok)
-    if (!ok) setWebglFailed(true)
-  }, [setWebglFailed])
-
-  const showCanvas = useMemo(
-    () => webglOk === true && !webglFailed && qualityTier !== 'static',
-    [webglOk, webglFailed, qualityTier],
-  )
-  useScrollRig(showCanvas)
-
   return (
-    <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-
-      {showCanvas ? (
-        <div className="canvas-root" aria-hidden="true">
-          <Suspense fallback={null}>
-            <Experience />
-          </Suspense>
-        </div>
-      ) : null}
-
-      <Preloader />
-      <NavigationHUD />
-      <IndexOverlay />
-      <ArtifactDrawer />
-      <CustomCursor />
-
-      <div className="site-shell">
-        <main id="main-content">
-          {showCanvas ? (
-            <>
-              <div className="scroll-spacer" id="scroll-spacer">
-                <Hero />
-                <Manifesto />
-                <Artifacts />
-                <Capabilities />
-                <Contact />
-              </div>
-              <Studio />
-            </>
-          ) : (
-            <StaticExperience reason={webglOk === false || webglFailed ? 'webgl' : 'static'} />
-          )}
-        </main>
-      </div>
-
-      <noscript>
-        <div style={{ padding: '2rem', color: '#e8eef2', background: '#080a0c' }}>
-          <h1>{content.brand.name}</h1>
-          <p>{content.brand.tagline}</p>
-          <p>{content.manifesto.support}</p>
-          <p>
-            Contact: <a href={`mailto:${content.contact.email}`}>{content.contact.email}</a>
-          </p>
-        </div>
-      </noscript>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route element={<SiteLayout />}>
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/divisions" element={<DivisionsPage />} />
+          <Route path="/divisions/:slug" element={<DivisionDetailPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/shop" element={<ShopPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/accessibility" element={<AccessibilityPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

@@ -1,0 +1,14 @@
+import type { ReactNode } from 'react'
+
+export function PageShell({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children: ReactNode }) {
+  return (
+    <div className="px-6 py-16 md:px-12 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">{eyebrow}</p>
+        <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">{title}</h1>
+        {intro && <p className="mt-8 max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg">{intro}</p>}
+        <div className="mt-14">{children}</div>
+      </div>
+    </div>
+  )
+}

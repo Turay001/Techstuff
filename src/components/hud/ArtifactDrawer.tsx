@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { artifacts } from '../../data/artifacts'
 import { useUI } from '../../data/store'
 
@@ -55,10 +56,12 @@ export function ArtifactDrawer() {
           </ul>
         </div>
         <div className="mt-10">
-          <p className="font-mono text-[11px] tracking-[0.18em] text-[var(--frost)]">TECHNOLOGIES</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {artifact.technologies.map((t) => (
-              <span key={t} className="border border-[var(--ice-line)] px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)]">{t}</span>
+          <p className="font-mono text-[11px] tracking-[0.18em] text-[var(--frost)]">DIVISIONS</p>
+          <div className="mt-4 flex flex-col gap-2">
+            {artifact.links.map((l) => (
+              <Link key={l.to} to={l.to} onClick={() => setId(null)} className="font-mono text-[11px] tracking-[0.12em] text-[var(--cryo)] hover:text-[var(--frost)]">
+                [ {l.label} ]
+              </Link>
             ))}
           </div>
         </div>

@@ -37,7 +37,7 @@ function CoreMonolith() {
   )
 }
 
-function Artifact({ id, position, children }: { id: 'intelligence' | 'interfaces' | 'infrastructure'; position: [number, number, number]; children: React.ReactNode }) {
+function Artifact({ id, position, children }: { id: 'build' | 'connect' | 'equip'; position: [number, number, number]; children: React.ReactNode }) {
   const ref = useRef<Group>(null)
   const inspected = useUI((s) => s.inspectedArtifact)
   const setInspected = useUI((s) => s.setInspectedArtifact)
@@ -105,7 +105,7 @@ function IntelligenceArtifact() {
     s: 0.08 + Math.random() * 0.18,
   })), [])
   return (
-    <Artifact id="intelligence" position={[-2.2, 0.2, 0]}>
+    <Artifact id="build" position={[-2.2, 0.2, 0]}>
       <group ref={group}>
         {cubes.map((c, i) => (
           <mesh key={i} position={c.pos}>
@@ -130,7 +130,7 @@ function InterfacesArtifact() {
     mesh.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.4) * 0.15
   })
   return (
-    <Artifact id="interfaces" position={[0, 0.1, 0]}>
+    <Artifact id="connect" position={[0, 0.1, 0]}>
       <mesh ref={mesh}>
         <sphereGeometry args={[0.75, 48, 48]} />
         <meshPhysicalMaterial color="#cfd8de" metalness={1} roughness={0.12} clearcoat={1} clearcoatRoughness={0.15} envMapIntensity={1.5} />
@@ -151,7 +151,7 @@ function InfrastructureArtifact() {
     if (g2.current) { g2.current.rotation.y -= delta * 0.25; g2.current.rotation.z += delta * 0.15 }
   })
   return (
-    <Artifact id="infrastructure" position={[2.2, 0.2, 0]}>
+    <Artifact id="equip" position={[2.2, 0.2, 0]}>
       <group ref={g1}>
         <mesh>
           <torusGeometry args={[0.85, 0.08, 24, 80]} />

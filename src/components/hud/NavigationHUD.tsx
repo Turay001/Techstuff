@@ -23,7 +23,6 @@ export function NavigationHUD() {
   }, [])
 
   const go = (idx: number) => {
-    if (idx === 5) { scrollToTarget('#studio'); return }
     const pct = [0, 0.2, 0.35, 0.65, 0.85][idx] ?? 0
     const spacer = document.getElementById('scroll-spacer')
     if (spacer) scrollToTarget(spacer.offsetTop + spacer.offsetHeight * pct)
@@ -37,7 +36,7 @@ export function NavigationHUD() {
       <div className="hud-pad flex h-full flex-col justify-between">
         <div className="flex items-start justify-between gap-4">
           <div className="text-[10px] md:text-[11px]">
-            <div className="text-[var(--frost)]">TECHSTUFF® // DIGITAL STUDIO</div>
+            <div className="text-[var(--frost)]">TECHSTUFF® // OFFICIAL SITE</div>
             <div className={`mt-1 flex items-center gap-2 text-[10px] text-[var(--muted)] ${hideTelemetry ? 'hidden' : 'hidden md:flex'}`}>
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--cryo)]" /> SYSTEM ONLINE
             </div>
@@ -57,7 +56,7 @@ export function NavigationHUD() {
             {stages[activeStage].index} / {stages[activeStage].label} — {String(depth).padStart(2, '0')}%
           </div>
           <div className={hideTelemetry ? 'hidden' : 'flex items-center gap-2 md:gap-3'}>
-            {stages.slice(0, 5).map((s, i) => (
+            {stages.map((s, i) => (
               <button
                 key={s.id}
                 type="button"
