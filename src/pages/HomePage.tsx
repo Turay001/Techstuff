@@ -52,7 +52,10 @@ export default function HomePage() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Link to="/about" className="fixed left-4 top-20 z-[60] font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] hover:text-[var(--frost)] md:left-6">
+      <Link
+        to="/about"
+        className="fixed left-4 top-[calc(4.5rem+var(--safe-top))] z-[60] border border-[var(--ice-line)] bg-[rgba(8,10,12,0.45)] px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] backdrop-blur-sm transition hover:border-[rgba(124,232,255,0.3)] hover:text-[var(--frost)] md:left-6"
+      >
         [ SKIP EXPERIENCE ]
       </Link>
 

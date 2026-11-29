@@ -1,6 +1,13 @@
 import { content } from '../../data/content'
+import { scrollToTarget } from '../../hooks/useScrollRig'
 
 export function Hero() {
+  const goNext = () => {
+    const spacer = document.getElementById('scroll-spacer')
+    if (spacer) scrollToTarget(spacer.offsetTop + spacer.offsetHeight * 0.2)
+    else scrollToTarget('#identity')
+  }
+
   return (
     <section
       id="core"
@@ -8,7 +15,7 @@ export function Hero() {
       className="section relative flex min-h-[120svh] items-end px-6 pb-[16svh] pt-[22svh] md:px-12 lg:px-20"
       style={{ height: '120svh' }}
     >
-      <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[rgba(8,10,12,0.88)] via-[rgba(8,10,12,0.45)] to-transparent md:inset-y-0 md:left-0 md:h-full md:w-[55%] md:bg-gradient-to-r" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[rgba(8,10,12,0.92)] via-[rgba(8,10,12,0.48)] to-transparent md:inset-y-0 md:left-0 md:h-full md:w-[58%] md:bg-gradient-to-r md:from-[rgba(8,10,12,0.82)] md:via-[rgba(8,10,12,0.35)]" />
       <div className="relative z-10 grid w-full max-w-7xl gap-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <p className="mb-6 font-mono text-[11px] tracking-[0.22em] text-[var(--muted)]">
@@ -25,6 +32,11 @@ export function Hero() {
           <p className="mt-4 font-mono text-[11px] tracking-[0.18em] text-[var(--cryo)]">
             {content.brand.tagline}
           </p>
+          <div className="mt-10">
+            <button type="button" data-interactive="enter" onClick={goNext} className="btn-primary">
+              [ EXPLORE ]
+            </button>
+          </div>
         </div>
       </div>
     </section>

@@ -8,25 +8,29 @@ export default function DivisionDetailPage() {
   if (!division) {
     return (
       <PageShell eyebrow="DIVISION" title="NOT FOUND" intro="This division page could not be found.">
-        <Link to="/divisions" className="font-mono text-[11px] tracking-[0.14em] text-[var(--cryo)]">[ BACK TO DIVISIONS ]</Link>
+        <Link to="/divisions" className="btn-secondary">[ BACK TO DIVISIONS ]</Link>
       </PageShell>
     )
   }
   return (
     <PageShell eyebrow="DIVISION" title={division.name.toUpperCase()} intro={division.summary}>
-      <div className="grid gap-12 lg:grid-cols-12">
+      <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 className="font-display text-2xl text-[var(--frost)]">Services</h2>
-          <ul className="mt-5 space-y-3">
-            {division.services.map((s) => <li key={s} className="border-t border-[var(--ice-line)] pt-3 text-sm text-[var(--muted)]">{s}</li>)}
+          <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--frost)]">SERVICES</p>
+          <ul className="mt-5 space-y-0">
+            {division.services.map((s) => (
+              <li key={s} className="border-t border-[var(--ice-line)] py-4 text-sm leading-relaxed text-[var(--muted)]">{s}</li>
+            ))}
           </ul>
         </div>
-        <aside className="lg:col-span-5 border border-[var(--ice-line)] p-6">
+        <aside className="panel h-fit p-6 md:p-7 lg:col-span-5">
           <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--frost)]">WHO IT'S FOR</p>
           <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{division.who}</p>
-          <p className="mt-8 font-mono text-[11px] tracking-[0.16em] text-[var(--frost)]">ENGAGE</p>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">Contact TechStuff to discuss your needs, scope, and next steps.</p>
-          <Link to="/contact" className="mt-6 inline-block font-mono text-[11px] tracking-[0.14em] text-[var(--cryo)] hover:text-[var(--frost)]">[ CONTACT US ]</Link>
+          <div className="mt-8 border-t border-[var(--ice-line)] pt-8">
+            <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--frost)]">ENGAGE</p>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">Contact TechStuff to discuss your needs, scope, and next steps.</p>
+            <Link to="/contact" className="btn-primary mt-6">[ CONTACT US ]</Link>
+          </div>
         </aside>
       </div>
     </PageShell>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { content } from '../../data/content'
 
 export function Manifesto() {
@@ -8,7 +9,7 @@ export function Manifesto() {
       className="section relative flex min-h-[90svh] items-center px-6 py-24 md:px-12 lg:px-20"
       style={{ height: '90svh' }}
     >
-      <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[rgba(8,10,12,0.86)] via-[rgba(8,10,12,0.4)] to-transparent md:inset-y-0 md:right-0 md:h-full md:w-[55%] md:bg-gradient-to-l" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[rgba(8,10,12,0.9)] via-[rgba(8,10,12,0.42)] to-transparent md:inset-y-0 md:right-0 md:h-full md:w-[58%] md:bg-gradient-to-l md:from-[rgba(8,10,12,0.82)] md:via-[rgba(8,10,12,0.35)]" />
       <div className="relative z-10 grid w-full max-w-7xl lg:grid-cols-12">
         <div className="lg:col-span-6 lg:col-start-7">
           <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">01 // IDENTITY</p>
@@ -18,13 +19,18 @@ export function Manifesto() {
           <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
             {content.manifesto.support}
           </p>
-          <ul className="mt-8 space-y-3 max-w-xl">
+          <ul className="mt-8 max-w-xl space-y-3">
             {content.manifesto.proofPoints.map((p) => (
-              <li key={p} className="border-l border-[var(--ice-line)] pl-4 font-mono text-[11px] leading-relaxed tracking-[0.06em] text-[var(--muted)]">
+              <li key={p} className="border-l border-[rgba(124,232,255,0.3)] pl-4 font-mono text-[11px] leading-relaxed tracking-[0.06em] text-[var(--muted)]">
                 {p}
               </li>
             ))}
           </ul>
+          <div className="mt-10">
+            <Link to="/about" data-interactive="enter" className="btn-secondary">
+              [ ABOUT TECHSTUFF ]
+            </Link>
+          </div>
         </div>
       </div>
     </section>

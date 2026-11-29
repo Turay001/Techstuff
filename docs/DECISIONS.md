@@ -17,3 +17,4 @@
 | 2026-11-29 | HUD diet: mobile shows brand+Index+progress rail only; telemetry hidden during inspection | Satisfies 0.5E and keeps HUD from competing with content/touch UI. | Keep full HUD on mobile - clutter and overlap risk. |
 | 2026-11-29 | Pivoted to v3 official organization site with react-router routes and non-WebGL org pages | Prompt v3 requires real routes, crawlable org pages, and 3D only on home. | Keep single-page only - fails IA/SEO/official-site requirements. |
 | 2026-11-29 | Omitted Team/News/Partners routes until verified content exists | No fabrication rule; CONTENT_GAPS tracks missing items. | Ship placeholder pages - forbidden. |
+| 2026-11-29 | UI polish pass: added panel/btn primitives, refined home stage CTAs and org page hierarchy | "Improve the UI" request; improves clarity and consistency while preserving 0.5 text budgets, HUD diet, and no-fabrication rules. | Large visual redesign - risk of regressions and scope creep. |

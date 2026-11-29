@@ -12,9 +12,17 @@ export default function FaqPage() {
     <PageShell eyebrow="FAQ" title="COMMON QUESTIONS" intro="Practical answers about TechStuff. Details pending verification are marked clearly.">
       <div className="space-y-4">
         {faqs.map((f) => (
-          <details key={f.q} className="border border-[var(--ice-line)] p-5">
-            <summary className="cursor-pointer font-display text-xl text-[var(--frost)]">{f.q}</summary>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{f.a}</p>
+          <details key={f.q} className="panel group p-5 md:p-6">
+            <summary className="cursor-pointer list-none font-display text-xl font-bold tracking-[-0.01em] text-[var(--frost)] transition-colors group-open:text-[var(--cryo)]">
+              <span className="flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span className="font-mono text-sm text-[var(--muted)] group-open:text-[var(--cryo)]" aria-hidden="true">
+                  <span className="group-open:hidden">+</span>
+                  <span className="hidden group-open:inline">−</span>
+                </span>
+              </span>
+            </summary>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--muted)] md:text-base">{f.a}</p>
           </details>
         ))}
       </div>
