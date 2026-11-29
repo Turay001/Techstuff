@@ -9,6 +9,8 @@ export const scrollState = {
   targetProgress: 0,
 }
 
+export const cursorState = { label: '' }
+
 type UIState = {
   activeStage: StageIndex
   inspectedArtifact: ArtifactId

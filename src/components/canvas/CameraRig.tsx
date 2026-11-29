@@ -27,8 +27,10 @@ export function CameraRig() {
 
     if (inspected && artifactTargets[inspected]) {
       const t = artifactTargets[inspected]
-      desiredPos.current.set(...t.pos)
-      desiredLook.current.set(...t.look)
+      const desktop = window.innerWidth >= 768
+      const xOffset = desktop ? -0.7 : 0
+      desiredPos.current.set(t.pos[0] + xOffset, t.pos[1], t.pos[2])
+      desiredLook.current.set(t.look[0] + xOffset, t.look[1], t.look[2])
     }
 
     const d = reduced ? 1 : MathUtils.clamp(delta * 2.2, 0, 1)

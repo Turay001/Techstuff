@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { cursorState } from '../../data/store'
 
 export function CustomCursor() {
   const ref = useRef<HTMLDivElement>(null)
@@ -28,6 +29,9 @@ export function CustomCursor() {
       x += (tx - x) * 0.18
       y += (ty - y) * 0.18
       el.style.transform = `translate3d(${x}px,${y}px,0)`
+      const label = el.querySelector('[data-label]') as HTMLElement
+      if (cursorState.label && !label.textContent) { label.textContent = cursorState.label; el.dataset.mode = 'active' }
+      if (!cursorState.label && (label.textContent === 'INSPECT' || label.textContent === 'DRAG') && !document.querySelector('[data-interactive]:hover,a:hover,button:hover')) { label.textContent = ''; el.dataset.mode = 'default' }
       raf = requestAnimationFrame(loop)
     }
     window.addEventListener('pointermove', onMove)

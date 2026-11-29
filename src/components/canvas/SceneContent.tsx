@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { Float, MeshReflectorMaterial, Edges } from '@react-three/drei'
 import { useMemo, useRef, useState } from 'react'
 import { Color, Group, MathUtils, Mesh, Vector3 } from 'three'
-import { scrollState, useUI } from '../../data/store'
+import { cursorState, scrollState, useUI } from '../../data/store'
 
 function CoreMonolith() {
   const ref = useRef<Group>(null)
@@ -70,12 +70,13 @@ function Artifact({ id, position, children }: { id: 'intelligence' | 'interfaces
     <group
       ref={ref}
       position={position}
-      onPointerOver={(e) => { e.stopPropagation(); setHovered(true) }}
-      onPointerOut={() => { setHovered(false) }}
+      onPointerOver={(e) => { e.stopPropagation(); setHovered(true); cursorState.label = inspected === id ? 'DRAG' : 'INSPECT' }}
+      onPointerOut={() => { setHovered(false); cursorState.label = '' }}
       onPointerDown={(e) => {
         if (inspected !== id) return
         e.stopPropagation()
         dragging.current = true
+        cursorState.label = 'DRAG'
         last.current.x = e.clientX
         last.current.y = e.clientY
       }}
@@ -88,7 +89,7 @@ function Artifact({ id, position, children }: { id: 'intelligence' | 'interfaces
         rot.current.y += dx * 0.008
         rot.current.x = MathUtils.clamp(rot.current.x + dy * 0.008, -0.8, 0.8)
       }}
-      onPointerUp={() => { dragging.current = false }}
+      onPointerUp={() => { dragging.current = false; cursorState.label = inspected === id ? 'DRAG' : '' }}
       onClick={(e) => { e.stopPropagation(); setInspected(id) }}
     >
       {children}
