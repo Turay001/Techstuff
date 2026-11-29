@@ -14,6 +14,7 @@ import { Manifesto } from './components/sections/Manifesto'
 import { Artifacts } from './components/sections/Artifacts'
 import { Capabilities } from './components/sections/Capabilities'
 import { Contact } from './components/sections/Contact'
+import { Studio } from './components/sections/Studio'
 import { StaticExperience } from './components/fallback/StaticExperience'
 
 const Experience = lazy(() => import('./components/canvas/Experience'))
@@ -70,13 +71,16 @@ export default function App() {
       <div className="site-shell">
         <main id="main-content">
           {showCanvas ? (
-            <div className="scroll-spacer" id="scroll-spacer">
-              <Hero />
-              <Manifesto />
-              <Artifacts />
-              <Capabilities />
-              <Contact />
-            </div>
+            <>
+              <div className="scroll-spacer" id="scroll-spacer">
+                <Hero />
+                <Manifesto />
+                <Artifacts />
+                <Capabilities />
+                <Contact />
+              </div>
+              <Studio />
+            </>
           ) : (
             <StaticExperience reason={webglOk === false || webglFailed ? 'webgl' : 'static'} />
           )}

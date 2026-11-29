@@ -7,18 +7,23 @@ export function Artifacts() {
     <section
       id="artifacts"
       aria-label="Artifacts"
-      className="section px-6 py-24 md:px-12 lg:px-20"
-      style={{ minHeight: '180svh', paddingTop: '20svh' }}
+      className="section relative px-6 py-24 md:px-12 lg:px-20"
+      style={{ minHeight: '180svh', paddingTop: '18svh' }}
     >
-      <div className="mx-auto max-w-7xl">
-        <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">02 // ARTIFACTS</p>
-        <h2 className="font-display text-[clamp(2.2rem,5vw,5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">
-          CORE SYSTEMS
-        </h2>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
-          Three domains of capability, engineered as practical tools for real operations.
-        </p>
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.2)] via-transparent to-[rgba(8,10,12,0.2)]" />
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="grid lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">02 // ARTIFACTS</p>
+            <h2 className="font-display text-[clamp(2.2rem,5vw,4.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">
+              CORE SYSTEMS
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)]">
+              Three capability domains. Inspect each for detail.
+            </p>
+          </div>
+        </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           {artifacts.map((a) => (
             <article key={a.id} className="frost-panel p-6 md:p-7">
               <p className="font-mono text-[11px] tracking-[0.2em] text-[var(--cryo)]">{a.node}</p>

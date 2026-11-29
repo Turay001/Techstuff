@@ -5,23 +5,27 @@ export function Hero() {
     <section
       id="core"
       aria-label="Hero"
-      className="section flex min-h-[120svh] items-end px-6 pb-[18svh] pt-[20svh] md:px-12 lg:px-20"
+      className="section relative flex min-h-[120svh] items-end px-6 pb-[16svh] pt-[22svh] md:px-12 lg:px-20"
       style={{ height: '120svh' }}
     >
-      <div className="max-w-5xl">
-        <p className="mb-6 font-mono text-[11px] tracking-[0.22em] text-[var(--muted)]">
-          {content.hero.label}
-        </p>
-        <h1 className="font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-[var(--frost)]">
-          {content.hero.title.split('\n').map((line, i) => (
-            <span className="block" key={i}>
-              {line}
-            </span>
-          ))}
-        </h1>
-        <p className="mt-8 max-w-xl font-mono text-[12px] leading-relaxed tracking-[0.08em] text-[var(--muted)]">
-          {content.hero.sub}
-        </p>
+      <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[rgba(8,10,12,0.88)] via-[rgba(8,10,12,0.45)] to-transparent md:inset-y-0 md:left-0 md:h-full md:w-[55%] md:bg-gradient-to-r" />
+      <div className="relative z-10 grid w-full max-w-7xl gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <p className="mb-6 font-mono text-[11px] tracking-[0.22em] text-[var(--muted)]">
+            {content.hero.label}
+          </p>
+          <h1 className="font-display text-[clamp(3rem,9vw,7.5rem)] font-bold leading-[0.92] tracking-[-0.04em] text-[var(--frost)]">
+            {content.hero.title.split('\n').map((line, i) => (
+              <span className="block" key={i}>{line}</span>
+            ))}
+          </h1>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
+            {content.brand.oneLiner}
+          </p>
+          <p className="mt-4 font-mono text-[11px] tracking-[0.18em] text-[var(--cryo)]">
+            {content.brand.tagline}
+          </p>
+        </div>
       </div>
     </section>
   )

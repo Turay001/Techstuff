@@ -38,10 +38,11 @@ export function IndexOverlay() {
   if (!open) return null
 
   const go = (idx: number) => {
-    const pct = [0, 0.2, 0.35, 0.65, 0.85][idx] ?? 0
-    const spacer = document.getElementById('scroll-spacer')
     setOpen(false)
     setTimeout(() => {
+      if (idx === 5) { scrollToTarget('#studio'); return }
+      const pct = [0, 0.2, 0.35, 0.65, 0.85][idx] ?? 0
+      const spacer = document.getElementById('scroll-spacer')
       if (spacer) scrollToTarget(spacer.offsetTop + spacer.offsetHeight * pct)
       else scrollToTarget(`#${stages[idx].id}`)
     }, 0)

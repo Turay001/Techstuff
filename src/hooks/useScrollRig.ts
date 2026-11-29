@@ -29,6 +29,19 @@ function stageFromProgress(p: number): StageIndex {
   return 4
 }
 
+function updateStageByScroll() {
+  const studio = document.getElementById('studio')
+  if (studio) {
+    const r = studio.getBoundingClientRect()
+    if (r.top < window.innerHeight * 0.55) {
+      useUI.getState().setActiveStage(5)
+      return
+    }
+  }
+  const stage = stageFromProgress(scrollState.progress)
+  if (useUI.getState().activeStage !== stage) useUI.getState().setActiveStage(stage)
+}
+
 export function useScrollRig(enabled: boolean) {
   const setActiveStage = useUI((s) => s.setActiveStage)
   const reducedMotion = useUI((s) => s.reducedMotion)
@@ -55,17 +68,18 @@ export function useScrollRig(enabled: boolean) {
       onUpdate: (self) => {
         scrollState.progress = self.progress
         scrollState.targetProgress = self.progress
-        const stage = stageFromProgress(self.progress)
-        const current = useUI.getState().activeStage
-        if (current !== stage) setActiveStage(stage)
+        updateStageByScroll()
       },
     })
 
     // refresh after layout settles
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+    const onScroll = () => updateStageByScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
       st.kill()
       gsap.ticker.remove(ticker)
       lenis.destroy()
