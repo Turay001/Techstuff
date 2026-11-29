@@ -29,6 +29,7 @@ function hasWebGL(): boolean {
 }
 
 export default function HomePage() {
+  useEffect(() => { document.title = 'TechStuff — Smart Tools. Real Impact.' }, [])
   useReducedMotion()
   useQualityTier()
   const qualityTier = useUI((s) => s.qualityTier)

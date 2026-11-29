@@ -1,6 +1,11 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 export function PageShell({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children: ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} — TECHSTUFF`
+    const desc = document.querySelector('meta[name="description"]')
+    if (desc && intro) desc.setAttribute('content', intro)
+  }, [title, intro])
   return (
     <div className="px-6 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-7xl">
