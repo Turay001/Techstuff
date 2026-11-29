@@ -9,4 +9,6 @@
 | 2026-11-29 | Lenis for scroll smoothing, integrated with GSAP ticker/ScrollTrigger | Prompt requests Lenis if it integrates cleanly; single scroll source of truth. | Native scroll only - acceptable fallback if Lenis causes issues. |
 | 2026-11-29 | Web Audio API for synthesized sound | No external audio assets, small footprint, full control. | Howler - unnecessary dependency for simple synth. |
 | 2026-11-29 | Content/contact as config with env overrides; unverified email flagged | Prompt forbids invented/placeholder contact facts. Will render configured email and flag as unverified in report. | Hard-code placeholder email - explicitly forbidden. |
-| 2026-11-29 | `--muted` lightened for text on dark backgrounds if needed | WCAG AA compliance over exact token aesthetic; will record measured contrast. | Keep #89949E everywhere - may fail AA for small text. |
+| 2026-11-29 | `--muted` lightened to `#9AA7B2` for text use | Improve contrast on `--void`/`--obsidian` while preserving the cool glacial tone; verify with axe/contrast checks. | Keep #89949E everywhere - risk failing AA for small text. |
+| 2026-11-29 | Preloader completes on first R3F frame + timeout/failure fallback | Real readiness signal over fake timers; 10s timeout prevents trap. | Pure timer-based preloader - forbidden by prompt. |
+| 2026-11-29 | Artifact 3D click + HTML inspect buttons both open inspection | Canvas interaction for pointer users, HTML buttons for keyboard/screen readers. | Canvas-only inspection - inaccessible. |

@@ -70,8 +70,8 @@ function Artifact({ id, position, children }: { id: 'intelligence' | 'interfaces
     <group
       ref={ref}
       position={position}
-      onPointerOver={(e) => { e.stopPropagation(); setHovered(true); document.body.style.cursor = 'pointer' }}
-      onPointerOut={() => { setHovered(false); document.body.style.cursor = '' }}
+      onPointerOver={(e) => { e.stopPropagation(); setHovered(true) }}
+      onPointerOut={() => { setHovered(false) }}
       onPointerDown={(e) => {
         if (inspected !== id) return
         e.stopPropagation()
