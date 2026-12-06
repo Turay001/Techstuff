@@ -1,0 +1,67 @@
+import { useEffect } from 'react'
+import { company } from '../content/company'
+
+export type PageMeta = {
+  title: string
+  description: string
+  path?: string
+  image?: string
+  type?: 'website' | 'article'
+  noindex?: boolean
+}
+
+function setMeta(attr: 'name' | 'property', key: string, content: string) {
+  let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+  if (!element) {
+    element = document.createElement('meta')
+    element.setAttribute(attr, key)
+    document.head.appendChild(element)
+  }
+  element.setAttribute('content', content)
+}
+
+function setCanonical(href: string) {
+  let element = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!element) {
+    element = document.createElement('link')
+    element.setAttribute('rel', 'canonical')
+    document.head.appendChild(element)
+  }
+  element.setAttribute('href', href)
+}
+
+function absoluteUrl(path: string) {
+  if (company.website) {
+    return new URL(path, company.website).toString()
+  }
+  if (typeof window !== 'undefined') {
+    return new URL(path, window.location.origin).toString()
+  }
+  return path
+}
+
+/**
+ * Keeps title, description, canonical and social metadata in sync for each
+ * public route in this single-page application.
+ */
+export function usePageMeta({ title, description, path, image = '/og-image.png', type = 'website', noindex = false }: PageMeta) {
+  useEffect(() => {
+    const routePath = path ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+    const url = absoluteUrl(routePath)
+    const imageUrl = absoluteUrl(image)
+
+    document.title = title
+    setMeta('name', 'description', description)
+    setMeta('property', 'og:title', title)
+    setMeta('property', 'og:description', description)
+    setMeta('property', 'og:type', type)
+    setMeta('property', 'og:url', url)
+    setMeta('property', 'og:image', imageUrl)
+    setMeta('name', 'twitter:card', 'summary_large_image')
+    setMeta('name', 'twitter:title', title)
+    setMeta('name', 'twitter:description', description)
+    setMeta('name', 'twitter:image', imageUrl)
+    setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
+    setCanonical(url)
+  }, [title, description, path, image, type, noindex])
+}

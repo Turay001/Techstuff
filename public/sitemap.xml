@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace the relative locations with the confirmed public domain before launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/about</loc></url>
+  <url><loc>/services</loc></url>
+  <url><loc>/services/software-web-development</loc></url>
+  <url><loc>/services/ai-automation</loc></url>
+  <url><loc>/services/it-support-computer-services</loc></url>
+  <url><loc>/services/networking-infrastructure</loc></url>
+  <url><loc>/services/creative-digital-services</loc></url>
+  <url><loc>/services/technology-consulting</loc></url>
+  <url><loc>/products</loc></url>
+  <url><loc>/products/celebr</loc></url>
+  <url><loc>/products/school-management-system</loc></url>
+  <url><loc>/academy</loc></url>
+  <url><loc>/academy/os-installation-masterclass</loc></url>
+  <url><loc>/os-masterclass.html</loc></url>
+  <url><loc>/academy/ai-literacy</loc></url>
+  <url><loc>/academy/ai-workflow-automation-masterclass</loc></url>
+  <url><loc>/academy/web-development-training</loc></url>
+  <url><loc>/academy/computer-maintenance</loc></url>
+  <url><loc>/academy/networking</loc></url>
+  <url><loc>/academy/digital-skills-essentials</loc></url>
+  <url><loc>/portfolio</loc></url>
+  <url><loc>/partnerships</loc></url>
+  <url><loc>/contact</loc></url>
+  <url><loc>/faq</loc></url>
+  <url><loc>/privacy</loc></url>
+  <url><loc>/terms</loc></url>
+  <url><loc>/accessibility</loc></url>
+</urlset>

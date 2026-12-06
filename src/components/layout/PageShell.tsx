@@ -1,0 +1,70 @@
+import type { ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { company } from '../../content/company'
+import { usePageMeta } from '../../lib/seo'
+
+export type Breadcrumb = {
+  label: string
+  to?: string
+}
+
+export function PageShell({
+  eyebrow,
+  title,
+  intro,
+  children,
+  metaDescription,
+  breadcrumbs,
+  actions,
+  path,
+  noindex = false,
+}: {
+  eyebrow: string
+  title: string
+  intro?: string
+  children: ReactNode
+  metaDescription?: string
+  breadcrumbs?: Breadcrumb[]
+  actions?: ReactNode
+  path?: string
+  noindex?: boolean
+}) {
+  const location = useLocation()
+  const routePath = path ?? location.pathname
+  const description = metaDescription ?? intro ?? company.shortDescription
+  usePageMeta({ title: `${title} — ${company.name}`, description, path: routePath, noindex })
+
+  return (
+    <div className="relative px-6 py-14 md:px-12 md:py-20">
+      <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[rgba(124,232,255,0.045)] to-transparent" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl">
+        {breadcrumbs && breadcrumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">
+            <Link to="/" className="transition-colors hover:text-[var(--frost)]">Home</Link>
+            {breadcrumbs.map((crumb) => (
+              <span key={`${crumb.label}-${crumb.to ?? 'current'}`} className="flex items-center gap-2">
+                <span aria-hidden="true">/</span>
+                {crumb.to ? (
+                  <Link to={crumb.to} className="transition-colors hover:text-[var(--frost)]">{crumb.label}</Link>
+                ) : (
+                  <span className="text-[var(--frost)]">{crumb.label}</span>
+                )}
+              </span>
+            ))}
+          </nav>
+        )}
+
+        <div className="flex items-center gap-4">
+          <span className="h-px w-10 bg-[rgba(124,232,255,0.5)]" aria-hidden="true" />
+          <p className="font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)]">{eyebrow}</p>
+        </div>
+        <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,5.6vw,5rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--frost)]">
+          {title}
+        </h1>
+        {intro && <p className="mt-7 max-w-3xl text-sm leading-relaxed text-[var(--muted)] md:text-base">{intro}</p>}
+        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+        <div className="mt-12 md:mt-14">{children}</div>
+      </div>
+    </div>
+  )
+}
