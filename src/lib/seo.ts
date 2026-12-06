@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import { company } from '../content/company'
 
 export type PageMeta = {
@@ -31,13 +31,9 @@ function setCanonical(href: string) {
 }
 
 function absoluteUrl(path: string) {
-  if (company.website) {
-    return new URL(path, company.website).toString()
-  }
-  if (typeof window !== 'undefined') {
-    return new URL(path, window.location.origin).toString()
-  }
-  return path
+  if (/^https?:\/\//i.test(path)) return path
+  const base = company.website || (typeof window !== 'undefined' ? window.location.origin : 'https://techstuff.tech')
+  return new URL(path, base).toString()
 }
 
 /**
@@ -52,6 +48,9 @@ export function usePageMeta({ title, description, path, image = '/og-image.png',
 
     document.title = title
     setMeta('name', 'description', description)
+    setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
+    setMeta('property', 'og:site_name', company.name)
+    setMeta('property', 'og:locale', 'en_SL')
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
     setMeta('property', 'og:type', type)
@@ -61,7 +60,24 @@ export function usePageMeta({ title, description, path, image = '/og-image.png',
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)
     setMeta('name', 'twitter:image', imageUrl)
-    setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
+    setMeta('name', 'twitter:url', url)
     setCanonical(url)
   }, [title, description, path, image, type, noindex])
+}
+
+export function useStructuredData(id: string, data: unknown) {
+  useEffect(() => {
+    const elId = `ld-${id}`
+    let el = document.getElementById(elId) as HTMLScriptElement | null
+    if (!el) {
+      el = document.createElement('script')
+      el.id = elId
+      el.type = 'application/ld+json'
+      document.head.appendChild(el)
+    }
+    el.text = JSON.stringify(data)
+    return () => {
+      // keep structured data stable during route transitions; next route replaces it
+    }
+  }, [id, data])
 }

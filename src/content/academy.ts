@@ -1,4 +1,4 @@
-export type CourseStatus = 'open' | 'closed' | 'planned' | 'completed'
+﻿export type CourseStatus = 'open' | 'closed' | 'planned' | 'completed'
 
 export type CourseBatch = {
   name: string
@@ -62,7 +62,7 @@ export const academy = {
       status: 'open',
       registrationOpen: true,
       description:
-        'The flagship TechStuff Academy programme. A practical, hands-on masterclass where participants learn to install, configure and troubleshoot modern operating systems with confidence — from bootable media and BIOS/UEFI to dual-boot setups, drivers and real-world recovery.',
+        'The flagship TechStuff Academy programme. A practical, hands-on masterclass where participants learn to install, configure and troubleshoot modern operating systems with confidence â€” from bootable media and BIOS/UEFI to dual-boot setups, drivers and real-world recovery.',
       duration: '10 training days over two weeks',
       fee: 'NLe 650',
       registrationDeadline: '2026-12-15',
@@ -82,7 +82,7 @@ export const academy = {
         'Troubleshooting and system recovery',
       ],
       batches: [],
-      registrationUrl: '/os-masterclass.html',
+      registrationUrl: '/os-masterclass/',
       payment: {
         method: 'Orange Money only',
         number: '+23274260405',
@@ -218,7 +218,7 @@ export const academy = {
       status: 'planned',
       registrationOpen: false,
       description:
-        'A practical programme for building everyday digital confidence — from essential computer skills to productive online tools for school, work and business.',
+        'A practical programme for building everyday digital confidence â€” from essential computer skills to productive online tools for school, work and business.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -249,3 +249,4 @@ export const courseStatusLabels: Record<CourseStatus, string> = {
   planned: 'Details to be confirmed',
   completed: 'Completed',
 }
+

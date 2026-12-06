@@ -1,4 +1,4 @@
-export type SocialLink = {
+﻿export type SocialLink = {
   label: string
   url: string
 }
@@ -8,7 +8,7 @@ export type SocialLink = {
  *
  * Values that have not been supplied by TechStuff are intentionally `null`.
  * The UI renders a deliberate fallback instead of leaking an internal
- * [PLACEHOLDER] token. See TECHSTUFF_PLACEHOLDER_REGISTER.md.
+ * placeholder token. See TECHSTUFF_PLACEHOLDER_REGISTER.md.
  */
 const envEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim()
 const envWebsite = import.meta.env.VITE_SITE_URL?.trim()
@@ -37,9 +37,9 @@ export const company = {
   /** Supplied as 9 and awaiting final confirmation. */
   teamSize: 9,
   teamSizeConfirmed: false,
-  /** [WEBSITE URL] */
-  website: envWebsite || null,
-  /** [OFFICIAL EMAIL] — set VITE_CONTACT_EMAIL in production. */
+  /** Production website URL. Override with VITE_SITE_URL when needed. */
+  website: envWebsite || 'https://techstuff.tech',
+  /** [OFFICIAL EMAIL] - set VITE_CONTACT_EMAIL in production. */
   email: envEmail || null,
   phone: {
     display: '+232 74 260 405',

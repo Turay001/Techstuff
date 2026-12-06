@@ -5,13 +5,24 @@ import { PageShell } from '../components/layout/PageShell'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { PendingValue } from '../components/ui/PendingValue'
 import { formatDate } from '../lib/format'
+import { company } from '../content/company'
+import { useStructuredData } from '../lib/seo'
 
 export default function CourseDetailPage() {
   const { slug } = useParams()
   const course = getCourse(slug)
+  useStructuredData(`course-${slug ?? 'not-found'}`, course ? {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.name,
+    description: course.description,
+    provider: { '@type': 'Organization', name: company.name, sameAs: company.website },
+    url: `${company.website}/academy/${course.slug}`,
+    inLanguage: 'en',
+  } : { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Programme not found' })
 
   useEffect(() => {
-    if (slug === 'os-masterclass') window.location.replace('/os-masterclass.html')
+    if (slug === 'os-masterclass') window.location.replace('/os-masterclass/')
   }, [slug])
 
   if (slug === 'os-masterclass') {
@@ -24,7 +35,7 @@ export default function CourseDetailPage() {
       >
         <p className="text-sm text-[var(--muted)]">
           If you are not redirected,{' '}
-          <a className="text-[var(--cryo)] underline" href="/os-masterclass.html">open the registration portal</a>.
+          <a className="text-[var(--cryo)] underline" href="/os-masterclass/">open the registration portal</a>.
         </p>
       </PageShell>
     )

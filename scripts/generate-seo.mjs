@@ -3,9 +3,9 @@ import path from 'node:path'
 
 /**
  * Rewrites sitemap.xml and robots.txt in dist/ with the confirmed public origin.
- * Vite copies the files from public/ verbatim, so relative <loc> values stay
- * relative until VITE_SITE_URL is configured. This keeps local builds honest
- * without inventing a production domain.
+ * Vite copies the files from public/ verbatim. When VITE_SITE_URL is set, we
+ * normalise sitemap/robots to that origin. If not set, we keep the default
+ * production URLs already present in public files.
  */
 const root = process.cwd()
 const dist = path.join(root, 'dist')
@@ -38,10 +38,9 @@ async function resolveSiteUrl() {
 const siteUrl = (await resolveSiteUrl()).replace(/\/+$/, '')
 
 if (!siteUrl) {
-  console.warn(
-    '[seo] VITE_SITE_URL is not set. dist/sitemap.xml and dist/robots.txt keep relative URLs.\n' +
-      '[seo] Set VITE_SITE_URL in .env.production before deploying so crawlers receive absolute URLs.',
-  )
+  console.warn('[seo] VITE_SITE_URL is not set. dist/sitemap.xml and dist/robots.txt keep their default URLs.')
+  const indexPath = path.join(dist, 'index.html')
+  try { await fs.writeFile(path.join(dist, '404.html'), await fs.readFile(indexPath, 'utf8'), 'utf8'); console.log('[seo] Created dist/404.html SPA fallback') } catch {}
   process.exit(0)
 }
 
@@ -55,9 +54,9 @@ try {
 
 const sitemapPath = path.join(dist, 'sitemap.xml')
 const sitemap = await fs.readFile(sitemapPath, 'utf8')
-const rewritten = sitemap.replace(/<loc>(\/[^<]*)<\/loc>/g, (_match, route) => {
-  return `<loc>${origin}${route === '/' ? '/' : route}</loc>`
-})
+const rewritten = sitemap
+  .replace(/<loc>https?:\/\/[^<]+?(\/[^<]*)<\/loc>/g, (_match, route) => `<loc>${origin}${route === '/' ? '/' : route}</loc>`)
+  .replace(/<loc>(\/[^<]*)<\/loc>/g, (_match, route) => `<loc>${origin}${route === '/' ? '/' : route}</loc>`)
 await fs.writeFile(sitemapPath, rewritten, 'utf8')
 
 const robotsPath = path.join(dist, 'robots.txt')

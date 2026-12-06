@@ -1,11 +1,23 @@
 import { Link, useParams } from 'react-router-dom'
 import { getService, services } from '../content/services'
 import { PageShell } from '../components/layout/PageShell'
+import { company } from '../content/company'
+import { useStructuredData } from '../lib/seo'
 import { StatusBadge } from '../components/ui/StatusBadge'
 
 export default function ServiceDetailPage() {
   const { slug } = useParams()
   const service = getService(slug)
+  useStructuredData(`service-${slug ?? 'not-found'}`, service ? {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    serviceType: service.name,
+    provider: { '@id': `${company.website}/#organization` },
+    areaServed: { '@type': 'Country', name: 'Sierra Leone' },
+    url: `${company.website}/services/${service.slug}`,
+  } : { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Service not found' })
 
   if (!service) {
     return (

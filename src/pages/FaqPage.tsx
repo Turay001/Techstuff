@@ -1,8 +1,21 @@
 import { Link } from 'react-router-dom'
 import { faqs } from '../content/faq'
+import { company } from '../content/company'
+import { useStructuredData } from '../lib/seo'
 import { PageShell } from '../components/layout/PageShell'
 
 export default function FaqPage() {
+  useStructuredData('faq-page', {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+    publisher: { '@id': `${company.website}/#organization` },
+  })
+
   return (
     <PageShell
       eyebrow="FAQ"
@@ -18,7 +31,7 @@ export default function FaqPage() {
                 <span>{faq.question}</span>
                 <span className="font-mono text-sm text-[var(--muted)] group-open:text-[var(--cryo)]" aria-hidden="true">
                   <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">−</span>
+                  <span className="hidden group-open:inline">-</span>
                 </span>
               </span>
             </summary>

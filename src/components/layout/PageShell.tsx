@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+﻿import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { company } from '../../content/company'
-import { usePageMeta } from '../../lib/seo'
+import { usePageMeta, useStructuredData } from '../../lib/seo'
 
 export type Breadcrumb = {
   label: string
@@ -32,7 +32,25 @@ export function PageShell({
   const location = useLocation()
   const routePath = path ?? location.pathname
   const description = metaDescription ?? intro ?? company.shortDescription
-  usePageMeta({ title: `${title} — ${company.name}`, description, path: routePath, noindex })
+  usePageMeta({ title: `${title} | ${company.name}`, description, path: routePath, noindex })
+
+  const breadcrumbItems = (breadcrumbs ?? []).filter((c) => c.to || c.label)
+  useStructuredData(
+    `breadcrumb-${routePath}`,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.website}/` },
+        ...breadcrumbItems.map((crumb, i) => ({
+          '@type': 'ListItem',
+          position: i + 2,
+          name: crumb.label,
+          ...(crumb.to ? { item: `${company.website}${crumb.to}` } : {}),
+        })),
+      ],
+    },
+  )
 
   return (
     <div className="relative px-6 py-14 md:px-12 md:py-20">
