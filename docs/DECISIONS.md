@@ -1,5 +1,9 @@
 # Decisions
 
+> Historical decision log from the first build. Current content and
+> implementation decisions are recorded in
+> [`TECHSTUFF_IMPLEMENTATION_REPORT.md`](../TECHSTUFF_IMPLEMENTATION_REPORT.md).
+
 | Date | Decision | Why | Alternative rejected |
 |------|----------|-----|----------------------|
 | 2026-11-29 | Greenfield Vite+React+TS SPA in empty repo | Repo was empty; prompt says keep existing framework (none existed). Vite SPA fits immersive single-page canvas experience and static deploy. | Next.js - unnecessary SSR complexity for a canvas-heavy single page; no existing Next app to preserve. |

@@ -1,63 +1,56 @@
+import { home } from '../content/home'
+
+export type ArtifactId = (typeof home.divisions.items)[number]['id']
+
+export type ArtifactCapability = {
+  label: string
+  to?: string
+}
+
 export type ArtifactDef = {
-  id: 'build' | 'connect' | 'equip'
+  id: ArtifactId
   node: string
   name: string
   description: string
-  capabilities: string[]
+  capabilities: ArtifactCapability[]
   technologies: string[]
   links: { label: string; to: string }[]
 }
 
-export const artifacts: ArtifactDef[] = [
-  {
-    id: 'build',
-    node: 'NODE 01',
-    name: 'BUILD',
-    description: 'Software, digital products, and creative design built for real use.',
-    capabilities: [
-      'Software development',
-      'Web and mobile applications',
-      'UI/UX and digital design',
-      'Custom business tools',
-    ],
-    technologies: ['Software', 'Design', 'Web', 'Mobile'],
-    links: [
-      { label: 'Software Development', to: '/divisions/software-development' },
-      { label: 'Creative & Design', to: '/divisions/creative-design' },
-    ],
+const capabilityLinks: Record<ArtifactId, Record<string, string>> = {
+  services: {
+    'Software & web development': '/services/software-web-development',
+    'AI & automation': '/services/ai-automation',
+    'IT support & computer services': '/services/it-support-computer-services',
+    'Networking & infrastructure': '/services/networking-infrastructure',
+    'Creative & digital services': '/services/creative-digital-services',
+    'Technology consulting': '/services/technology-consulting',
   },
-  {
-    id: 'connect',
-    node: 'NODE 02',
-    name: 'CONNECT',
-    description: 'Networks, infrastructure, and technical support that keep operations running.',
-    capabilities: [
-      'Networking and IT infrastructure',
-      'Hardware repair and support',
-      'Systems integration',
-      'Technical troubleshooting',
-    ],
-    technologies: ['Networks', 'Hardware', 'Support', 'Infrastructure'],
-    links: [
-      { label: 'Networking & IT Infrastructure', to: '/divisions/networking-it-infrastructure' },
-      { label: 'Hardware Repair & Support', to: '/divisions/hardware-repair' },
-    ],
+  products: {
+    'Celebr — celebration marketplace': '/products/celebr',
+    'School Management System': '/products/school-management-system',
+    'Future product development': '/products',
   },
-  {
-    id: 'equip',
-    node: 'NODE 03',
-    name: 'EQUIP & TEACH',
-    description: 'Retail technology and practical training that build capability.',
-    capabilities: [
-      'Technology retail',
-      'Product guidance',
-      'Technical training',
-      'Hands-on skill building',
-    ],
-    technologies: ['Retail', 'Training', 'Products', 'Skills'],
-    links: [
-      { label: 'Retail', to: '/divisions/retail' },
-      { label: 'Technical Training', to: '/divisions/technical-training' },
-    ],
+  academy: {
+    'OS Installation MasterClass (main programme)': '/academy/os-installation-masterclass',
+    'AI literacy': '/academy/ai-literacy',
+    'AI & workflow automation': '/academy/ai-workflow-automation-masterclass',
+    'Web development, maintenance & networking': '/academy',
   },
-]
+}
+
+export const artifacts: ArtifactDef[] = home.divisions.items.map((item) => ({
+  id: item.id,
+  node: item.node,
+  name: item.name,
+  description: item.description,
+  capabilities: item.bullets.map((label) => ({
+    label,
+    to: capabilityLinks[item.id][label],
+  })),
+  technologies: [...item.tags],
+  links: [
+    { label: item.cta, to: item.to },
+    { label: item.id === 'academy' ? 'Contact the Academy' : 'Start a conversation', to: '/contact' },
+  ],
+}))

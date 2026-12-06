@@ -1,5 +1,10 @@
 # CONTENT_GAPS
 
+> Historical record from the first build. The current source of truth is
+> [`TECHSTUFF_PLACEHOLDER_REGISTER.md`](../TECHSTUFF_PLACEHOLDER_REGISTER.md).
+> In particular, the default `hello@techstuff.io` address has been removed and
+> the verified WhatsApp channel is now used.
+
 Owner verification/supply needed before public launch. Missing fields are omitted or marked clearly in UI; no fabricated data.
 
 | Area | Item | Status | Notes |

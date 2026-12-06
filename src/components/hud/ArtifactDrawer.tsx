@@ -32,7 +32,7 @@ export function ArtifactDrawer() {
 
   return (
     <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label={`${artifact.name} details`}>
-      <div className="absolute inset-0 bg-[rgba(8,10,12,0.35)]" onClick={() => setId(null)} />
+      <div className="absolute inset-0 bg-[rgba(8,10,12,0.52)]" onClick={() => setId(null)} />
       <aside
         ref={ref}
         className="frost-panel absolute inset-y-0 right-0 w-full overflow-y-auto p-6 md:top-6 md:right-6 md:bottom-6 md:w-[min(440px,calc(100vw-3rem))] md:p-8"
@@ -49,9 +49,22 @@ export function ArtifactDrawer() {
         <p className="mt-8 text-base leading-relaxed text-[var(--muted)]">{artifact.description}</p>
         <div className="mt-10">
           <p className="font-mono text-[11px] tracking-[0.18em] text-[var(--frost)]">CAPABILITIES</p>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 space-y-0 border-t border-[rgba(232,238,242,0.16)]">
             {artifact.capabilities.map((c) => (
-              <li key={c} className="border-b border-[var(--ice-line)] pb-3 text-sm text-[var(--muted)]">{c}</li>
+              <li key={c.label} className="border-b border-[rgba(232,238,242,0.16)]">
+                {c.to ? (
+                  <Link
+                    to={c.to}
+                    onClick={() => setId(null)}
+                    className="group flex items-center justify-between gap-4 py-3 text-sm text-[var(--frost)] transition-colors hover:text-[var(--cryo)]"
+                  >
+                    <span className="leading-relaxed">{c.label}</span>
+                    <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] transition-colors group-hover:text-[var(--cryo)]" aria-hidden="true">[ OPEN ]</span>
+                  </Link>
+                ) : (
+                  <span className="block py-3 text-sm leading-relaxed text-[var(--frost)]">{c.label}</span>
+                )}
+              </li>
             ))}
           </ul>
         </div>

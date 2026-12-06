@@ -1,35 +1,51 @@
-import { capabilities } from '../../data/capabilities'
+import { Link } from 'react-router-dom'
+import { home } from '../../content/home'
+import { services } from '../../content/services'
+import { StatusBadge } from '../ui/StatusBadge'
 
 export function Capabilities() {
   return (
     <section
       id="directory"
-      aria-label="Directory"
-      className="section relative px-6 py-24 md:px-12 lg:px-20"
-      style={{ minHeight: '120svh' }}
+      aria-label="Technology services"
+      className="section relative px-6 py-28 md:px-12 lg:px-20"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.55)] via-[rgba(8,10,12,0.15)] to-[rgba(8,10,12,0.55)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.78)] via-[rgba(8,10,12,0.56)] to-[rgba(8,10,12,0.8)]" />
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="max-w-3xl">
-          <p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)]">03 // DIRECTORY</p>
-          <h2 className="font-display text-[clamp(2.2rem,5vw,4.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--frost)]">
-            ORGANIZATION DIRECTORY
-          </h2>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="mb-5 font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)] md:text-[11px]">
+              {home.offerings.eyebrow}
+            </p>
+            <h2 className="font-display text-[clamp(2.2rem,5vw,4.6rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--frost)]">
+              {home.offerings.heading}
+            </h2>
+          </div>
+          <div className="lg:col-span-4">
+            <p className="text-sm leading-relaxed text-[var(--muted)]">{home.offerings.intro}</p>
+            <Link to={home.offerings.cta.to} data-interactive="enter" className="mt-5 inline-flex font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]">
+              [ {home.offerings.cta.label.toUpperCase()} ]
+            </Link>
+          </div>
         </div>
-        <div className="mt-14 grid gap-0 border-t border-[var(--ice-line)] md:grid-cols-3">
-          {capabilities.map((col) => (
-            <div key={col.title} className="border-b border-[var(--ice-line)] py-8 md:border-b-0 md:border-r md:px-8 md:py-10 md:first:pl-0 md:last:border-r-0">
-              <p className="font-mono text-[11px] tracking-[0.2em] text-[var(--muted)]">{col.index}</p>
-              <h3 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-[var(--frost)]">{col.title}</h3>
-              <ul className="mt-8 space-y-0">
-                {col.items.map((item) => (
-                  <li key={item.label} className="group border-t border-[var(--ice-line)] py-4 transition-colors hover:border-[rgba(124,232,255,0.2)]">
-                    <div className="font-mono text-[12px] tracking-[0.06em] text-[var(--frost)] transition-colors group-hover:text-[var(--cryo)]">{item.label}</div>
-                    <div className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">{item.detail}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+
+        <div className="mt-12 grid gap-px border border-[rgba(232,238,242,0.16)] bg-[rgba(232,238,242,0.1)] sm:grid-cols-2 xl:grid-cols-3">
+          {services.map((service) => (
+            <article key={service.slug} className="group flex flex-col bg-[rgba(12,16,20,0.88)] p-6 backdrop-blur-sm transition-colors hover:bg-[rgba(18,24,30,0.94)] md:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{service.index}</span>
+                <StatusBadge tone="pending">{service.statusLabel}</StatusBadge>
+              </div>
+              <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-[var(--frost)]">{service.name}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{service.summary}</p>
+              <Link
+                to={`/services/${service.slug}`}
+                data-interactive="enter"
+                className="mt-auto pt-6 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors group-hover:text-[var(--cryo)]"
+              >
+                [ VIEW SERVICE ]
+              </Link>
+            </article>
           ))}
         </div>
       </div>

@@ -1,5 +1,9 @@
 # Audit
 
+> Historical record from the first build (2026-11-29). See
+> [`TECHSTUFF_CONTENT_AUDIT.md`](../TECHSTUFF_CONTENT_AUDIT.md) for the current
+> audit of the three-division corporate content.
+
 ## Environment
 - Date: 2026-11-29
 - OS: win32

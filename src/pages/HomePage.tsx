@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { content } from '../data/content'
+import { company } from '../content/company'
+import { home } from '../content/home'
+import { usePageMeta } from '../lib/seo'
 import { useUI } from '../data/store'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useQualityTier } from '../hooks/useQualityTier'
@@ -14,7 +16,9 @@ import { Hero } from '../components/sections/Hero'
 import { Manifesto } from '../components/sections/Manifesto'
 import { Artifacts } from '../components/sections/Artifacts'
 import { Capabilities } from '../components/sections/Capabilities'
+import { HomeProducts } from '../components/sections/HomeProducts'
 import { Contact } from '../components/sections/Contact'
+import { SiteFooter } from '../components/layout/SiteFooter'
 import { StaticExperience } from '../components/fallback/StaticExperience'
 
 const Experience = lazy(() => import('../components/canvas/Experience'))
@@ -29,7 +33,11 @@ function hasWebGL(): boolean {
 }
 
 export default function HomePage() {
-  useEffect(() => { document.title = 'TechStuff — Smart Tools. Real Impact.' }, [])
+  usePageMeta({
+    title: home.meta.title,
+    description: home.meta.description,
+    path: '/',
+  })
   useReducedMotion()
   useQualityTier()
   const qualityTier = useUI((s) => s.qualityTier)
@@ -54,9 +62,9 @@ export default function HomePage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Link
         to="/about"
-        className="fixed left-4 top-[calc(4.5rem+var(--safe-top))] z-[60] border border-[var(--ice-line)] bg-[rgba(8,10,12,0.45)] px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] backdrop-blur-sm transition hover:border-[rgba(124,232,255,0.3)] hover:text-[var(--frost)] md:left-6"
+        className="fixed left-4 top-[calc(4.5rem+var(--safe-top))] z-[60] border border-[rgba(232,238,242,0.18)] bg-[rgba(8,10,12,0.72)] px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] backdrop-blur-md transition hover:border-[rgba(124,232,255,0.3)] hover:text-[var(--frost)] md:left-6"
       >
-        [ SKIP EXPERIENCE ]
+        [ STANDARD SITE ]
       </Link>
 
       {showCanvas ? (
@@ -81,7 +89,9 @@ export default function HomePage() {
               <Manifesto />
               <Artifacts />
               <Capabilities />
+              <HomeProducts />
               <Contact />
+              <SiteFooter />
             </div>
           ) : (
             <StaticExperience reason={webglOk === false || webglFailed ? 'webgl' : 'static'} />
@@ -91,10 +101,11 @@ export default function HomePage() {
 
       <noscript>
         <div style={{ padding: '2rem', color: '#e8eef2', background: '#080a0c' }}>
-          <h1>{content.brand.name}</h1>
-          <p>{content.brand.tagline}</p>
-          <p>{content.manifesto.support}</p>
-          <p><a href={`mailto:${content.contact.email}`}>{content.contact.email}</a></p>
+          <h1>{company.name}</h1>
+          <p>{company.tagline}</p>
+          <p>{company.description}</p>
+          <p>WhatsApp: {company.phone.display}</p>
+          {company.email ? <p><a href={`mailto:${company.email}`}>{company.email}</a></p> : null}
         </div>
       </noscript>
     </>

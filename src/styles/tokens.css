@@ -3,9 +3,8 @@
   --obsidian: #13181e;
   --frost: #e8eef2;
   --cryo: #7ce8ff;
-  --ice-line: rgba(232, 238, 242, 0.12);
-  --muted: #9aa7b2; /* lightened from #89949E for AA on dark surfaces */
-
+  --ice-line: rgba(232, 238, 242, 0.14);
+  --muted: #b3bdc7; /* lightened for readable contrast over the 3D canvas */
   --font-display: 'Syne', 'Arial Black', sans-serif;
   --font-mono: 'Space Mono', 'Consolas', monospace;
 
@@ -13,6 +12,15 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
+}
+
+[data-theme="light"] {
+  --void: #f4f7fa;
+  --obsidian: #ffffff;
+  --frost: #18212b;
+  --cryo: #007a9e;
+  --ice-line: rgba(24, 33, 43, 0.14);
+  --muted: #4f5f6d;
 }
 
 @theme {
