@@ -665,7 +665,7 @@ function Hero() {
             Over {CONFIG.durationDays} intensive days across {CONFIG.durationWeeks} weeks, learn to set up and install an operating system from scratch on real hardware, from configuring BIOS/UEFI and creating a bootable USB drive to partitioning disks and completing a clean installation. Classes run {CONFIG.classDays}.
           </p>
           <p className="mt-2 text-sm font-medium text-hero-accent">
-            Starts {CONFIG.startLabel} &middot; Register by {CONFIG.deadlineLabel} &middot; 
+            Starts {CONFIG.startLabel} &middot; Register by {CONFIG.deadlineLabel}
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {pills.map((p) => (
