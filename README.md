@@ -7,7 +7,7 @@ Corporate website for TechStuff, a Sierra Leonean technology company working acr
 - React 19 + TypeScript + Vite
 - React Router
 - Tailwind CSS v4
-- React Three Fiber / Three.js for the immersive home experience
+- Multi-page build for the corporate SPA and the OS MasterClass portal
 - Playwright for browser QA
 
 ## Commands
@@ -24,7 +24,7 @@ Browser QA scripts expect `npm run preview` to be running on port 4173:
 
 ```bash
 node scripts/qa-full.mjs         # routes, metadata, overflow, broken images, links
-node scripts/qa-interactions.mjs # 3D home, forms, mobile nav, redirects
+node scripts/qa-interactions.mjs # forms, mobile nav, redirects
 node scripts/aria-check.mjs      # aria reference validation
 node scripts/meta-length-check.mjs # title/description length review
 node scripts/target-size-check.mjs # compact tap-target review
@@ -66,7 +66,14 @@ Without a form endpoint, forms open a prepared email or WhatsApp message and say
 
 ## Deployment
 
-The site is a single-page app. Hosts must rewrite unknown paths to `index.html` (see `public/_redirects`). After setting `VITE_SITE_URL`, run `npm run build`; the post-build step writes absolute sitemap and robots URLs.
+The build has two entries:
+
+- `dist/index.html` - the corporate React SPA
+- `dist/os-masterclass/index.html` - the standalone OS MasterClass registration portal
+
+Production is hosted on Render. Routing lives in `render.yaml` (or the same rules in **Settings > Redirects/Rewrites**): `/os-masterclass` and `/0s-masterclass` redirect to `/os-masterclass/`, and the catch-all is a **Rewrite** to `/index.html` so client-side routes keep their URL. `public/_redirects` mirrors these rules for Netlify/Cloudflare-style hosts.
+
+After setting `VITE_SITE_URL`, run `npm run build`; the post-build step writes absolute sitemap and robots URLs.
 
 ## Reports
 

@@ -25,11 +25,11 @@
 | Maximum participants | 100 | `src/content/academy.ts` |
 | Format | In-person training | `src/content/academy.ts` |
 | Payment | Orange Money only · +232 74 260 405 · Alimamy Turay | `src/content/academy.ts` |
-| Registration URL | `https://turay001.github.io/techstuff-os-site/` | `src/content/academy.ts` |
+| Registration URL | `/os-masterclass/` (live on `techstuff.tech`) | `src/content/academy.ts` |
 | Product names | Celebr; School Management System | `src/content/products.ts` |
 | Founder names | Alimamy Turay, Osman Jalloh, Alusine J. Will, Mohamed S. Bah, Morice Conteh | `src/content/team.ts` |
 
-The WhatsApp and registration URLs returned HTTP 200 during QA on 3 December 2026.
+The WhatsApp number and `https://techstuff.tech/os-masterclass/` returned HTTP 200 during QA on 8 December 2026.
 
 ---
 

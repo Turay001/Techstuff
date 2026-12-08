@@ -119,7 +119,7 @@ Current confirmed record:
 - Maximum participants: 100
 - Format: in-person training
 - Payment: Orange Money only · +232 74 260 405 · Alimamy Turay
-- Registration: `https://turay001.github.io/techstuff-os-site/`
+- Registration: `https://techstuff.tech/os-masterclass/`
 - Venue, session times and batch seats: **to be confirmed**
 
 Changing any of these values in `academy.ts` updates the Academy page without touching layout code.
@@ -327,7 +327,7 @@ During QA, five About sections, one Services section, one Products section, thre
 
 | URL | Result |
 | --- | --- |
-| `https://turay001.github.io/techstuff-os-site/` | HTTP 200 |
+| `https://techstuff.tech/os-masterclass/` | HTTP 200 |
 | `https://wa.me/23274260405` | HTTP 200 |
 
 ### 9.7 Screenshots
