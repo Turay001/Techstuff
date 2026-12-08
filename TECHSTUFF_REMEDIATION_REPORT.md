@@ -206,7 +206,7 @@ With `prefers-reduced-motion: reduce`, the homepage still renders the standard h
 | Internal phrase visible | No (`to be confirmed` not shown) |
 | Live submit | Intentionally **not** exercised (production Apps Script configured) |
 
-The portal still sends the legacy-compatible session value (`… (time to be confirmed)`) to the deployed Apps Script; the public UI and review screen display the clean label. The backend `TECHSTUFF_OS_MASTERCLASS/Code.gs` accepts both labels and requires an owner redeploy.
+The portal now sends the clean session label (`5 days per week - 10 days over 2 weeks`) to the deployed Apps Script. The backend accepts both the clean label and the legacy `(time to be confirmed)` value, so drafts saved before this change still validate. The new deployment was health-checked on 2026-12-08: `status: ok`, version 5, `configIssues: []`, 17 confirmed of 100 places.
 
 ---
 
@@ -337,7 +337,7 @@ The deployment is current; the remaining defect is exclusively the Render Dashbo
 - `os-masterclass/index.html`, `os-masterclass/main.jsx`, `os-masterclass/portal.css` (new multi-page Vite entry)
 - `public/os-masterclass/fonts/` (Inter, Space Grotesk, JetBrains Mono + licences)
 - `public/os-masterclass/vendor/lucide-subset.js`, `public/os-masterclass/vendor/qrcode.min.js`
-- `TECHSTUFF_OS_MASTERCLASS/Code.gs` (accepts both session labels; requires redeploy)
+- `TECHSTUFF_OS_MASTERCLASS/Code.gs` (accepts both session labels; new deployment live)
 
 ### 10.3 Public assets, routing and build
 
@@ -382,7 +382,7 @@ Until these are supplied, missing values should stay omitted/neutral rather than
 | Real-world LCP | **Lab estimate only** | Measured locally with throttled Chromium, not field data. |
 | Visual/screenshot review | **Not performed** | No screenshot inspection was available; verification used DOM, computed styles, axe and metrics. |
 | Portal live submission | **Not exercised** | Production Apps Script is configured; submitting would create a real registration. |
-| Clean-label-only portal submissions | **Pending redeploy** | Backend still expects the legacy session value; the frontend sends it for compatibility. |
+| Clean-label-only portal submissions | **Done** | New Apps Script deployment is live; the frontend sends the clean label and the backend accepts legacy drafts. |
 | Fontsource removal | **Done** | Dependencies removed; fonts are self-hosted. |
 
 No axe serious/critical violations remain, so no unmet accessibility criterion was found by automated testing. Manual screen-reader and keyboard-only testing on real devices is still recommended before launch.
@@ -394,7 +394,7 @@ No axe serious/critical violations remain, so no unmet accessibility criterion w
 1. Apply the Render routes in `render.yaml` (or the same rules under **Settings > Redirects/Rewrites**), changing the catch-all from **Redirect** to **Rewrite** and keeping `/os-masterclass` → `/os-masterclass/` above it.
 2. Confirm `VITE_SITE_URL` and `VITE_CONTACT_EMAIL` are set in the Render environment (they are also declared in `render.yaml`); rebuild; confirm absolute sitemap/robots URLs.
 3. After the deploy, verify: `/os-masterclass/` returns 200, `/os-masterclass` and `/0s-masterclass` redirect to `/os-masterclass/`, deep links return 200 without changing the URL, and legacy redirects are 301.
-4. Redeploy `TECHSTUFF_OS_MASTERCLASS/Code.gs`, then switch the portal to send only the clean session label and re-test.
+4. Confirm a real registration end-to-end with the new Apps Script deployment (the health check passed; a live submit was intentionally not created during remediation).
 5. Supply the owner facts in section 11 and update the content files; remove the corresponding rows from `TECHSTUFF_PLACEHOLDER_REGISTER.md`.
 6. Run a manual screen-reader pass (NVDA/VoiceOver) on `/`, `/contact`, `/academy` and `/os-masterclass/`.
 7. Keep an eye on homepage CLS (**0.084**, still within the 0.1 “good” threshold) if more above-fold content is added; the current shift comes from lazy-loaded below-fold sections.

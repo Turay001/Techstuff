@@ -8,7 +8,7 @@ import "./portal.css";
    While this is unchanged, the form runs in preview mode and
    nothing is sent anywhere. In preview, the unlock code is TS-VER-000000.
    ============================================================ */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqFotJOrUBwiJjPJMRR_Lim55J0CF9Ln-3eKh0rtNKonOA4fAk7taAv8lssyt_6Tw6PQ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7a-1ghjvv6P8dcQnXLhItq4vaE8Ftn5Co0687QEEiR67GWauyUMNZzxa1FXfNg_LJ/exec";
 
 /* Official production configuration. Keep idYear, WEEKS and the lists below
    in sync with CONFIG / ALLOWED in Code.gs. Exact session times were not supplied. */
@@ -29,8 +29,9 @@ const CONFIG = {
   paymentVerifier: "TechStuff Academy",
   sessionLabel: "5 days per week - 10 days over 2 weeks",
   /* Internal value kept in sync with the deployed Apps Script ALLOWED.sessions.
-     It is never shown in public copy; display strings use sessionLabel. */
-  sessionValue: "5 days per week - 10 days over 2 weeks (time to be confirmed)",
+     The backend now accepts the clean label, so new registrations no longer
+     store the legacy "(time to be confirmed)" suffix. */
+  sessionValue: "5 days per week - 10 days over 2 weeks",
 };
 
 function publicSessionLabel(value) {
@@ -207,6 +208,8 @@ function loadDraft() {
   if (!Array.isArray(v.tracks)) v.tracks = [];
   v.tracks = v.tracks.filter((t) => TRACKS.some((x) => x.id === t));
   if (!SKILLS.some((s) => s.id === v.skill)) v.skill = "";
+  /* Normalise drafts saved before the backend accepted the clean session label. */
+  v.session = publicSessionLabel(v.session);
   if (!COHORTS.some((c) => c.id === v.session)) v.session = "";
   if (v.laptop !== "yes" && v.laptop !== "no") v.laptop = "";
   ["name", "email", "phone", "org", "model", "os"].forEach((k) => {
