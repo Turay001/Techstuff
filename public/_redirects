@@ -2,6 +2,10 @@
 # Public routes are rewritten to the SPA shell so deep links load the app.
 # Nested routes are listed explicitly so unknown slugs return a real 404
 # instead of a soft 200 SPA response.
+#
+# NOTE: techstuff.tech is served by Render, which does NOT read this file.
+# Render routing is configured in the Dashboard or in render.yaml.
+# Keep this file in sync for Netlify/Cloudflare Pages-style hosts.
 
 / /index.html 200
 /about /index.html 200
@@ -39,6 +43,10 @@
 
 # The registration portal is a standalone static page.
 /os-masterclass /os-masterclass/ 301
+# Common typo: a zero instead of the letter "o".
+/0s-masterclass /os-masterclass/ 301
+/0s-masterclass/* /os-masterclass/ 301
+/academy/os-masterclass /os-masterclass/ 301
 
 # Everything else is a real 404.
 /* /404.html 404

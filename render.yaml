@@ -1,0 +1,59 @@
+# Render Blueprint for the TechStuff static site.
+#
+# techstuff.tech is hosted on Render. Render does not read public/_redirects,
+# so the production routes below are the source of truth for deep links,
+# the OS MasterClass portal and legacy redirects.
+#
+# If this Render service was created from the Dashboard rather than from a
+# Blueprint, apply the same rules under Settings > Redirects/Rewrites.
+# Do not create a second service just to use this file. If the existing
+# service has a different name, change `name` below before syncing.
+
+services:
+  - type: web
+    name: techstuff
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_SITE_URL
+        value: https://techstuff.tech
+      - key: VITE_CONTACT_EMAIL
+        value: techstuff.tech@gmail.com
+    routes:
+      # Portal: serve the built static page at the trailing-slash URL.
+      - type: redirect
+        source: /os-masterclass
+        destination: /os-masterclass/
+      # Common typo: a zero instead of the letter "o".
+      - type: redirect
+        source: /0s-masterclass
+        destination: /os-masterclass/
+      - type: redirect
+        source: /0s-masterclass/*
+        destination: /os-masterclass/
+      # Legacy Academy URL.
+      - type: redirect
+        source: /academy/os-masterclass
+        destination: /os-masterclass/
+
+      # Legacy site paths.
+      - type: redirect
+        source: /divisions
+        destination: /services
+      - type: redirect
+        source: /divisions/*
+        destination: /services
+      - type: redirect
+        source: /projects
+        destination: /portfolio
+      - type: redirect
+        source: /shop
+        destination: /products
+
+      # SPA fallback. Must be a Rewrite so the browser keeps the requested
+      # path and React Router can render it. A Redirect here would send every
+      # deep link to /index.html and show the homepage instead.
+      - type: rewrite
+        source: /*
+        destination: /index.html

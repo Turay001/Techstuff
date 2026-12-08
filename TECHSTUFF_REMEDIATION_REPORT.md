@@ -1,8 +1,8 @@
 # TechStuff Audit Remediation Report
 
 **Date:** 8 December 2026  
-**Branch:** `fix/audit-remediation` (based on `main` at `80487e1`)  
-**Status:** Remediation implemented and locally verified. **Nothing committed, deployed or submitted.**  
+**Branch:** `fix/audit-remediation` (based on `main` at `80487e1`, merged into `main` for production)  
+**Status:** Remediation implemented, committed, pushed and locally verified. Production deployment and the Render host routing change are tracked in section 9.1.  
 **Scope:** Conversion readiness, editorial credibility, performance, WCAG 2.2 AA, responsive behaviour, SEO and production routing for the TechStuff website and the OS MasterClass registration portal.
 
 ---
@@ -289,6 +289,24 @@ Notes:
 - If the production host is not Netlify, the equivalent rewrite/404 rules must be translated (e.g. Vercel `vercel.json`, Cloudflare Pages `_redirects`, Nginx `try_files`).
 - `public/os-masterclass.html` remains a redirect stub; the canonical portal lives at `/os-masterclass/`.
 
+### 9.1 Live host finding (2026-12-08)
+
+Production is a **Render static site**. Render serves `rndr-id` response headers and does **not** read `public/_redirects`; it serves that file as a static asset. The deployed copy still contains the old one-line rule `/* /index.html 200`, which confirms production had not received commit `9413858`.
+
+Live behaviour:
+
+| Request | Live result |
+| --- | --- |
+| `/os-masterclass/` | **200** - the built portal directory is a real resource |
+| `/os-masterclass` | **301** to `/index.html` - no exact resource, so the host catch-all runs |
+| `/0s-masterclass` (zero) | **301** to `/index.html` - not a valid path |
+| `/academy`, `/services`, `/contact` | **301** to `/index.html` - the catch-all is a *Redirect*, not a *Rewrite*, so the SPA receives `/index.html` instead of the requested route |
+| `/this-page-should-not-exist-xyz` | **301** to `/index.html` instead of a 404 |
+
+The host catch-all is therefore misconfigured as a permanent redirect. It must be a **Rewrite** so the browser keeps the original path and React Router can render it. The portal also needs a specific redirect from `/os-masterclass` (no slash) to `/os-masterclass/`.
+
+`render.yaml` now records the correct Render routes (specific redirects first, SPA catch-all last, catch-all type `rewrite`). Apply it through a Render Blueprint, or enter the same rules manually under **Settings > Redirects/Rewrites**. Until that host change is made, `/os-masterclass/` works but `/os-masterclass` and `/0s-masterclass` will keep landing on the not-found page.
+
 ---
 
 ## 10. Files changed
@@ -347,8 +365,8 @@ Until these are supplied, missing values should stay omitted/neutral rather than
 
 | Item | Status | Why |
 | --- | --- | --- |
-| Live HTTP 404 for unknown routes | **Not verified live** | `vite preview` returns 200; `_redirects` behaviour must be tested on the production host. |
-| Production host rewrite config | **Pending** | Netlify format is ready; the actual host is unknown. Translate if not Netlify. |
+| Live HTTP 404 for unknown routes | **Pending host change** | The live render of unknown routes is currently a 301 to `/index.html`; the Render catch-all must be changed from Redirect to Rewrite. |
+| Production host rewrite config | **Pending dashboard/Blueprint change** | Host identified as Render. `render.yaml` now records the correct rules; they must be applied in the Dashboard or by syncing the Blueprint. |
 | Real-world LCP | **Lab estimate only** | Measured locally with throttled Chromium, not field data. |
 | Visual/screenshot review | **Not performed** | No screenshot inspection was available; verification used DOM, computed styles, axe and metrics. |
 | Portal live submission | **Not exercised** | Production Apps Script is configured; submitting would create a real registration. |
@@ -361,13 +379,14 @@ No axe serious/critical violations remain, so no unmet accessibility criterion w
 
 ## 13. Recommended follow-ups
 
-1. Set `VITE_SITE_URL` and `VITE_CONTACT_EMAIL` in the production environment; rebuild; confirm absolute sitemap/robots URLs.
-2. Deploy to the real host and verify: deep links return 200, unknown paths return HTTP 404 with `public/404.html`, and legacy redirects are 301.
-3. Redeploy `TECHSTUFF_OS_MASTERCLASS/Code.gs`, then switch the portal to send only the clean session label and re-test.
-4. Supply the owner facts in section 11 and update the content files; remove the corresponding rows from `TECHSTUFF_PLACEHOLDER_REGISTER.md`.
-5. Run a manual screen-reader pass (NVDA/VoiceOver) on `/`, `/contact`, `/academy` and `/os-masterclass/`.
-6. Keep an eye on homepage CLS (**0.084**, still within the 0.1 “good” threshold) if more above-fold content is added; the current shift comes from lazy-loaded below-fold sections.
-7. Consider deleting the legacy `public/os-masterclass.html` stub once host routing is confirmed; the real portal is built at `/os-masterclass/`.
+1. Apply the Render routes in `render.yaml` (or the same rules under **Settings > Redirects/Rewrites**), changing the catch-all from **Redirect** to **Rewrite** and keeping `/os-masterclass` → `/os-masterclass/` above it.
+2. Confirm `VITE_SITE_URL` and `VITE_CONTACT_EMAIL` are set in the Render environment (they are also declared in `render.yaml`); rebuild; confirm absolute sitemap/robots URLs.
+3. After the deploy, verify: `/os-masterclass/` returns 200, `/os-masterclass` and `/0s-masterclass` redirect to `/os-masterclass/`, deep links return 200 without changing the URL, and legacy redirects are 301.
+4. Redeploy `TECHSTUFF_OS_MASTERCLASS/Code.gs`, then switch the portal to send only the clean session label and re-test.
+5. Supply the owner facts in section 11 and update the content files; remove the corresponding rows from `TECHSTUFF_PLACEHOLDER_REGISTER.md`.
+6. Run a manual screen-reader pass (NVDA/VoiceOver) on `/`, `/contact`, `/academy` and `/os-masterclass/`.
+7. Keep an eye on homepage CLS (**0.084**, still within the 0.1 “good” threshold) if more above-fold content is added; the current shift comes from lazy-loaded below-fold sections.
+8. Consider deleting the legacy `public/os-masterclass.html` stub once host routing is confirmed; the real portal is built at `/os-masterclass/`.
 
 ---
 
