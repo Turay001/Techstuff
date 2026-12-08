@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom'
 import { getProduct, products } from '../content/products'
 import { PageShell } from '../components/layout/PageShell'
 import { StatusBadge } from '../components/ui/StatusBadge'
-import { PendingValue } from '../components/ui/PendingValue'
 import { formatDate } from '../lib/format'
 
 export default function ProductDetailPage() {
@@ -30,7 +29,7 @@ export default function ProductDetailPage() {
       eyebrow={product.category}
       title={product.name}
       intro={product.shortDescription}
-      metaDescription={product.shortDescription}
+      metaDescription={product.metaDescription}
       breadcrumbs={[{ label: 'Products', to: '/products' }, { label: product.name }]}
       actions={
         product.websiteUrl ? (
@@ -88,30 +87,28 @@ export default function ProductDetailPage() {
                 <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Status</dt>
                 <dd className="mt-1.5 text-sm text-[var(--frost)]">{product.statusLabel}</dd>
               </div>
-              <div className="border-t border-[var(--ice-line)] py-3.5">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Launch date</dt>
-                <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                  <PendingValue value={formatDate(product.launchDate)}>To be confirmed</PendingValue>
-                </dd>
-              </div>
-              <div className="border-t border-[var(--ice-line)] py-3.5">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Pricing</dt>
-                <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                  <PendingValue value={product.pricing}>To be confirmed</PendingValue>
-                </dd>
-              </div>
-              <div className="border-t border-[var(--ice-line)] py-3.5">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Website</dt>
-                <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                  {product.websiteUrl ? (
+              {formatDate(product.launchDate) && (
+                <div className="border-t border-[var(--ice-line)] py-3.5">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Launch date</dt>
+                  <dd className="mt-1.5 text-sm text-[var(--frost)]">{formatDate(product.launchDate)}</dd>
+                </div>
+              )}
+              {product.pricing && (
+                <div className="border-t border-[var(--ice-line)] py-3.5">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Pricing</dt>
+                  <dd className="mt-1.5 text-sm text-[var(--frost)]">{product.pricing}</dd>
+                </div>
+              )}
+              {product.websiteUrl && (
+                <div className="border-t border-[var(--ice-line)] py-3.5">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Website</dt>
+                  <dd className="mt-1.5 text-sm text-[var(--frost)]">
                     <a href={product.websiteUrl} target="_blank" rel="noreferrer noopener" className="text-[var(--cryo)] hover:text-[var(--frost)]">
                       Visit product website
                     </a>
-                  ) : (
-                    <span className="text-[var(--muted)]">To be confirmed</span>
-                  )}
-                </dd>
-              </div>
+                  </dd>
+                </div>
+              )}
               {product.technologies.length > 0 && (
                 <div className="border-t border-[var(--ice-line)] py-3.5">
                   <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Technology</dt>

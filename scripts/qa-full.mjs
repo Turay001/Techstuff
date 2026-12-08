@@ -145,9 +145,9 @@ for (const [vpName, width, height] of viewports) {
     }
     if (path === '/') {
       const canvas = await page.locator('canvas').count()
-      if (!canvas) record(`${vpName} /`, 'home page canvas not present')
-      const hud = await page.locator('header.hud').count()
-      if (!hud) record(`${vpName} /`, 'home page HUD header not present')
+      if (canvas) record(`${vpName} /`, `home page should not render a 3D canvas (found ${canvas})`)
+      const standardHeader = await page.locator('header.site-header').count()
+      if (!standardHeader) record(`${vpName} /`, 'home page standard site header not present')
     }
 
     for (const href of info.links) {

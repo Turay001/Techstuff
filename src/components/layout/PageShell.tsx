@@ -14,6 +14,7 @@ export function PageShell({
   intro,
   children,
   metaDescription,
+  metaTitle,
   breadcrumbs,
   actions,
   path,
@@ -24,6 +25,8 @@ export function PageShell({
   intro?: string
   children: ReactNode
   metaDescription?: string
+  /** SEO title used in the document title; keeps long visible headings short. */
+  metaTitle?: string
   breadcrumbs?: Breadcrumb[]
   actions?: ReactNode
   path?: string
@@ -32,7 +35,7 @@ export function PageShell({
   const location = useLocation()
   const routePath = path ?? location.pathname
   const description = metaDescription ?? intro ?? company.shortDescription
-  usePageMeta({ title: `${title} | ${company.name}`, description, path: routePath, noindex })
+  usePageMeta({ title: metaTitle ?? `${title} | ${company.name}`, description, path: routePath, noindex })
 
   const breadcrumbItems = (breadcrumbs ?? []).filter((c) => c.to || c.label)
   useStructuredData(

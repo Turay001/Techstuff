@@ -27,12 +27,24 @@ function formatMessage(kind: EnquiryKind, values: EnquiryValues) {
   return lines.join('\n')
 }
 
+const fieldLabels: Record<string, string> = {
+  fullName: 'Full name',
+  email: 'Email',
+  subject: 'Subject',
+  message: 'Message',
+  organizationName: 'Organization name',
+  contactName: 'Contact person',
+  organizationType: 'Organization type',
+  partnershipInterest: 'Partnership interest',
+  proposal: 'Proposed collaboration',
+}
+
 export function validateEnquiry(values: EnquiryValues, required: readonly string[], emailField: string) {
   const errors: Record<string, string> = {}
 
   for (const field of required) {
     if (!values[field]?.trim()) {
-      errors[field] = 'This field is required.'
+      errors[field] = `${fieldLabels[field] ?? 'This field'} is required.`
     }
   }
 

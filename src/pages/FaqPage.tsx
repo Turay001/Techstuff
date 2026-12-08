@@ -20,7 +20,8 @@ export default function FaqPage() {
     <PageShell
       eyebrow="FAQ"
       title="Common questions."
-      intro="Practical answers about TechStuff, its services, products and Academy. Details that are still being confirmed are marked clearly."
+      intro="Practical answers about TechStuff, its services, products and Academy."
+      metaDescription="Answers to common questions about TechStuff services, products, Academy training, enquiries, partnerships and how to get in touch with the team."
       actions={<Link to="/contact" className="btn-primary">[ ASK SOMETHING ELSE ]</Link>}
     >
       <div className="space-y-4">

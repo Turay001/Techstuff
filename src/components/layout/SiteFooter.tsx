@@ -8,7 +8,7 @@ export function SiteFooter() {
   const whatsapp = `https://wa.me/${company.phone.whatsapp}`
 
   return (
-    <footer className="border-t border-[var(--ice-line)] bg-[rgba(8,10,12,0.72)] px-6 py-14 md:px-12">
+    <footer className="border-t border-[var(--ice-line)] bg-[var(--void)] px-6 py-14 md:px-12">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--frost)]">
@@ -48,17 +48,11 @@ export function SiteFooter() {
             <a href={whatsapp} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-[var(--frost)]">
               WhatsApp {company.phone.display}
             </a>
-            {company.email ? (
+            {company.email && (
               <a href={`mailto:${company.email}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
-            ) : (
-              <span>Official email: to be confirmed</span>
             )}
             <span>{company.location.display}</span>
-            {company.website ? (
-              <a href={company.website} className="transition-colors hover:text-[var(--frost)]">{company.website.replace(/^https?:\/\//, '')}</a>
-            ) : (
-              <span>Website domain: to be confirmed</span>
-            )}
+            <a href={company.website} className="transition-colors hover:text-[var(--frost)]">{company.website.replace(/^https?:\/\//, '')}</a>
           </div>
         </div>
       </div>

@@ -19,13 +19,13 @@ export type CaseStudy = {
  */
 export const portfolio = {
   intro:
-    'We document work only when the client, scope and outcome can be verified. This page will hold real projects, case studies and client work as they are approved for publication.',
+    'We publish project work only when the client, scope and outcome can be shared. This page will hold those stories as they are ready.',
   caseStudies: [] as CaseStudy[],
   clientWork: [] as CaseStudy[],
   emptyState: {
     heading: 'Case studies are being documented.',
     body:
-      'We share only verified project stories, clients, testimonials, statistics and certifications. When a project is approved for public release, its story will appear here.',
+      'We share verified project stories, clients, testimonials, statistics and certifications only. When a project is ready to be shared publicly, its story will appear here.',
     note: 'If you are a current or past client and would like us to consider your work for a case study, we would be glad to hear from you.',
   },
   workTypes: [

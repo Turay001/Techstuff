@@ -13,6 +13,8 @@ export type Course = {
   status: CourseStatus
   registrationOpen: boolean
   description: string
+  /** Search-snippet description kept to 120-160 characters. */
+  metaDescription: string
   duration: string | null
   fee: string | null
   registrationDeadline: string | null
@@ -54,7 +56,7 @@ export const academy = {
   supportNote:
     'For registration or payment questions, contact TechStuff Academy using the support number listed with the course.',
   certificates:
-    'Certificate and learning-opportunity details will be published when the Academy confirms its assessment and certification process.',
+    'Certificate and learning-opportunity details are published here once the Academy confirms its assessment and certification process.',
   courses: [
     {
       slug: 'os-installation-masterclass',
@@ -62,7 +64,9 @@ export const academy = {
       status: 'open',
       registrationOpen: true,
       description:
-        'The flagship TechStuff Academy programme. A practical, hands-on masterclass where participants learn to install, configure and troubleshoot modern operating systems with confidence â€” from bootable media and BIOS/UEFI to dual-boot setups, drivers and real-world recovery.',
+        'The flagship TechStuff Academy programme. A practical, hands-on masterclass where participants learn to install, configure and troubleshoot modern operating systems with confidence — from bootable media and BIOS/UEFI to dual-boot setups, drivers and real-world recovery.',
+      metaDescription:
+        'TechStuff OS Installation MasterClass — ten practical days of Windows, Linux, dual-boot, partitioning and recovery training in Sierra Leone.',
       duration: '10 training days over two weeks',
       fee: 'NLe 650',
       registrationDeadline: '2026-12-15',
@@ -70,7 +74,7 @@ export const academy = {
       maxParticipants: 100,
       format: null,
       venue: null,
-      sessionTimes: '5 days per week ()',
+      sessionTimes: '5 days per week',
       topics: [
         'Windows 10/11 clean installation',
         'Ubuntu/Linux installation and setup',
@@ -102,6 +106,8 @@ export const academy = {
       registrationOpen: false,
       description:
         'A practical introduction to understanding and using artificial intelligence responsibly. Designed to help students, professionals and creators use AI tools confidently for learning, work and everyday problem-solving.',
+      metaDescription:
+        'A practical TechStuff Academy introduction to artificial intelligence: using AI tools, prompting, productivity, responsible use and everyday workflows.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -122,7 +128,7 @@ export const academy = {
       registrationUrl: null,
       payment: { method: null, number: null, accountHolder: null },
       supportPhone: null,
-      notes: ['Schedule, fees and registration details are to be confirmed.'],
+      notes: ['This programme is planned. Dates, fees and registration will be announced here.'],
     },
     {
       slug: 'ai-workflow-automation-masterclass',
@@ -131,6 +137,8 @@ export const academy = {
       registrationOpen: false,
       description:
         'A proposed programme on applying AI tools and automation to practical business workflows.',
+      metaDescription:
+        'A planned TechStuff Academy programme on applying artificial intelligence tools and automation to practical business workflows and everyday operations.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -144,7 +152,7 @@ export const academy = {
       registrationUrl: null,
       payment: { method: null, number: null, accountHolder: null },
       supportPhone: null,
-      notes: ['Schedule, fees and registration details are to be confirmed.'],
+      notes: ['This programme is planned. Dates, fees and registration will be announced here.'],
     },
     {
       slug: 'web-development-training',
@@ -153,6 +161,8 @@ export const academy = {
       registrationOpen: false,
       description:
         'A proposed practical programme covering the foundations of building for the web.',
+      metaDescription:
+        'A planned TechStuff Academy programme covering web fundamentals, HTML, CSS, JavaScript and hands-on project practice for building for the web.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -166,7 +176,7 @@ export const academy = {
       registrationUrl: null,
       payment: { method: null, number: null, accountHolder: null },
       supportPhone: null,
-      notes: ['Schedule, fees and registration details are to be confirmed.'],
+      notes: ['This programme is planned. Dates, fees and registration will be announced here.'],
     },
     {
       slug: 'computer-maintenance',
@@ -175,6 +185,8 @@ export const academy = {
       registrationOpen: false,
       description:
         'A proposed hands-on programme on maintaining, diagnosing and repairing personal computers.',
+      metaDescription:
+        'A planned TechStuff Academy programme on computer hardware basics, preventive maintenance, diagnostics and practical repair skills.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -188,7 +200,7 @@ export const academy = {
       registrationUrl: null,
       payment: { method: null, number: null, accountHolder: null },
       supportPhone: null,
-      notes: ['Schedule, fees and registration details are to be confirmed.'],
+      notes: ['This programme is planned. Dates, fees and registration will be announced here.'],
     },
     {
       slug: 'networking',
@@ -197,6 +209,8 @@ export const academy = {
       registrationOpen: false,
       description:
         'A proposed practical programme on network setup, configuration and troubleshooting.',
+      metaDescription:
+        'A planned TechStuff Academy programme covering network fundamentals, configuration, connectivity testing and practical troubleshooting.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -210,7 +224,7 @@ export const academy = {
       registrationUrl: null,
       payment: { method: null, number: null, accountHolder: null },
       supportPhone: null,
-      notes: ['Schedule, fees and registration details are to be confirmed.'],
+      notes: ['This programme is planned. Dates, fees and registration will be announced here.'],
     },
     {
       slug: 'digital-skills-essentials',
@@ -218,7 +232,9 @@ export const academy = {
       status: 'planned',
       registrationOpen: false,
       description:
-        'A practical programme for building everyday digital confidence â€” from essential computer skills to productive online tools for school, work and business.',
+        'A practical programme for building everyday digital confidence — from essential computer skills to productive online tools for school, work and business.',
+      metaDescription:
+        'A practical TechStuff Academy programme for building everyday digital confidence, from computer and internet basics to productivity tools and online safety.',
       duration: null,
       fee: null,
       registrationDeadline: null,
@@ -232,11 +248,11 @@ export const academy = {
       registrationUrl: null,
       payment: { method: null, number: null, accountHolder: null },
       supportPhone: null,
-      notes: ['Schedule, fees and registration details are to be confirmed.'],
+      notes: ['This programme is planned. Dates, fees and registration will be announced here.'],
     },
   ] satisfies Course[],
   futureCoursesNote:
-    'Additional programmes will be added to this course collection as schedules, fees and availability are confirmed.',
+    'Additional programmes will be added to this course collection as they become available.',
 }
 
 export function getCourse(slug: string | undefined) {
@@ -246,7 +262,7 @@ export function getCourse(slug: string | undefined) {
 export const courseStatusLabels: Record<CourseStatus, string> = {
   open: 'Registration open',
   closed: 'Registration closed',
-  planned: 'Details to be confirmed',
+  planned: 'Planned',
   completed: 'Completed',
 }
 

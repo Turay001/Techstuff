@@ -66,7 +66,6 @@ export const about = {
     { label: 'Founded', value: String(company.foundingYear) },
     { label: 'Origin', value: company.origin },
     { label: 'Location', value: company.location.display },
-    { label: 'Team size', value: '9 (awaiting confirmation)' },
   ],
-  valuesNote: 'Mission, vision and values are editable in src/content/about.ts.',
+  valuesNote: 'Our mission, vision and values guide how we work with clients and communities.',
 }

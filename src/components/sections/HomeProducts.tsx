@@ -16,7 +16,7 @@ export function HomeProducts() {
       aria-label="Products and Academy"
       className="section relative px-6 py-28 md:px-12 lg:px-20"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.74)] via-[rgba(8,10,12,0.52)] to-[rgba(8,10,12,0.74)]" />
+      <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <p className="mb-5 font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)] md:text-[11px]">
@@ -66,7 +66,7 @@ export function HomeProducts() {
               {featuredCourse?.registrationOpen ? (
                 <StatusBadge tone="positive">Registration open</StatusBadge>
               ) : (
-                <StatusBadge tone="pending">Registration status to confirm</StatusBadge>
+                <StatusBadge tone="pending">Registration closed</StatusBadge>
               )}
             </div>
             <h3 className="mt-5 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[var(--frost)]">
@@ -82,19 +82,19 @@ export function HomeProducts() {
                 <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Duration</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{featuredCourse.duration ?? 'To be confirmed'}</dd>
+                    <dd className="mt-1 text-sm text-[var(--frost)]">{featuredCourse.duration ?? '—'}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{featuredCourse.fee ?? 'To be confirmed'}</dd>
+                    <dd className="mt-1 text-sm text-[var(--frost)]">{featuredCourse.fee ?? '—'}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Starts</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{startDate ?? 'To be confirmed'}</dd>
+                    <dd className="mt-1 text-sm text-[var(--frost)]">{startDate ?? '—'}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Deadline</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{deadline ?? 'To be confirmed'}</dd>
+                    <dd className="mt-1 text-sm text-[var(--frost)]">{deadline ?? '—'}</dd>
                   </div>
                 </dl>
               </div>

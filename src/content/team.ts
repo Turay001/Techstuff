@@ -112,7 +112,7 @@ const allMembers = [...founders, ...coreMembers]
 export const team = {
   heading: 'The people building TechStuff together.',
   intro:
-    'Roles and biographies shown here are based on information shared by team members and may be updated as official responsibilities are confirmed.',
+    'Roles and biographies reflect the information shared with us by team members.',
   founders,
   coreMembers,
   members: allMembers,
@@ -120,5 +120,5 @@ export const team = {
   sizeNote:
     'A growing team of founders and contributors working together across technology, operations, leadership and design.',
   note:
-    'Roles and biographies shown here are based on information shared by team members and may be updated as official responsibilities are confirmed.',
+    'Roles and biographies reflect the information shared with us by team members.',
 }

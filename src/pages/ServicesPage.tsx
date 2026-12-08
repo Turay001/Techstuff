@@ -11,6 +11,7 @@ export default function ServicesPage() {
     <PageShell
       eyebrow="Services"
       title={home.offerings.heading}
+      metaTitle="Technology Services | TechStuff"
       intro={home.offerings.intro}
       actions={
         <>

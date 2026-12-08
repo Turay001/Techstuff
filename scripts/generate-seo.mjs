@@ -39,8 +39,6 @@ const siteUrl = (await resolveSiteUrl()).replace(/\/+$/, '')
 
 if (!siteUrl) {
   console.warn('[seo] VITE_SITE_URL is not set. dist/sitemap.xml and dist/robots.txt keep their default URLs.')
-  const indexPath = path.join(dist, 'index.html')
-  try { await fs.writeFile(path.join(dist, '404.html'), await fs.readFile(indexPath, 'utf8'), 'utf8'); console.log('[seo] Created dist/404.html SPA fallback') } catch {}
   process.exit(0)
 }
 

@@ -1,0 +1,20 @@
+{
+  "name": "TechStuff",
+  "short_name": "TechStuff",
+  "description": "A Sierra Leonean technology company building practical digital solutions, delivering technology services and growing technical capability with our communities.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080A0C",
+  "theme_color": "#080A0C",
+  "lang": "en",
+  "categories": ["business", "technology", "education"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

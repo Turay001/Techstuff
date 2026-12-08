@@ -3,6 +3,7 @@ import { company } from '../../content/company'
 import { contact } from '../../content/contact'
 import { submitEnquiry, validateEnquiry, type SubmissionOutcome } from '../../lib/enquiry'
 import { FormField } from './FormField'
+import { FormErrorSummary } from './FormErrorSummary'
 import { fieldClass } from './fieldStyles'
 
 const initialValues = {
@@ -52,11 +53,14 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+      <FormErrorSummary errors={errors} />
       <FormField id="fullName" label="Full name" required error={errors.fullName}>
         <input
           id="fullName"
           name="fullName"
           autoComplete="name"
+          required
+          aria-required="true"
           value={values.fullName}
           onChange={(e) => update('fullName', e.target.value)}
           className={fieldClass(Boolean(errors.fullName))}
@@ -72,6 +76,8 @@ export function ContactForm() {
           name="email"
           type="email"
           autoComplete="email"
+          required
+          aria-required="true"
           value={values.email}
           onChange={(e) => update('email', e.target.value)}
           className={fieldClass(Boolean(errors.email))}
@@ -98,6 +104,8 @@ export function ContactForm() {
         <select
           id="subject"
           name="subject"
+          required
+          aria-required="true"
           value={values.subject}
           onChange={(e) => update('subject', e.target.value)}
           className={fieldClass(Boolean(errors.subject))}
@@ -116,6 +124,8 @@ export function ContactForm() {
             id="message"
             name="message"
             rows={6}
+            required
+            aria-required="true"
             value={values.message}
             onChange={(e) => update('message', e.target.value)}
             className={fieldClass(Boolean(errors.message))}
@@ -141,11 +151,11 @@ export function ContactForm() {
         </div>
         {outcome && (
           <p
-            role="status"
+            role={outcome.status === 'error' ? 'alert' : 'status'}
             aria-live="polite"
             className={`mt-4 border px-4 py-3 text-sm leading-relaxed ${
               outcome.status === 'error'
-                ? 'border-[rgba(255,140,140,0.45)] bg-[rgba(255,140,140,0.06)] text-[#ffb4b4]'
+                ? 'border-[var(--danger-border)] bg-[rgba(255,180,180,0.08)] text-[var(--danger)]'
                 : 'border-[rgba(124,232,255,0.35)] bg-[rgba(124,232,255,0.06)] text-[var(--frost)]'
             }`}
           >

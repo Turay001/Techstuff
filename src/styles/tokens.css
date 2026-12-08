@@ -5,6 +5,10 @@
   --cryo: #7ce8ff;
   --ice-line: rgba(232, 238, 242, 0.14);
   --muted: #b3bdc7; /* lightened for readable contrast over the 3D canvas */
+  --danger: #ffb4b4;
+  --danger-border: rgba(255, 180, 180, 0.55);
+  --reading-surface: rgba(8, 10, 12, 0.94);
+  --header-bg: rgba(8, 10, 12, 0.88);
   --font-display: 'Syne', 'Arial Black', sans-serif;
   --font-mono: 'Space Mono', 'Consolas', monospace;
 
@@ -21,6 +25,10 @@
   --cryo: #007a9e;
   --ice-line: rgba(24, 33, 43, 0.14);
   --muted: #4f5f6d;
+  --danger: #a11212;
+  --danger-border: rgba(161, 18, 18, 0.45);
+  --reading-surface: rgba(244, 247, 250, 0.97);
+  --header-bg: rgba(244, 247, 250, 0.92);
 }
 
 @theme {

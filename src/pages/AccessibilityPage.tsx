@@ -6,7 +6,7 @@ export default function AccessibilityPage() {
     <PageShell
       eyebrow="Legal"
       title="Accessibility"
-      intro="TechStuff aims to make this website welcoming, usable and accessible for everyone. This statement reflects the current implementation and we recommend owner review before public launch."
+      intro="TechStuff aims to make this website welcoming, usable and accessible for everyone. This statement describes the accessibility features of the current site."
       metaDescription="Accessibility information for the TechStuff website, including keyboard support, reduced motion and the non-WebGL fallback."
     >
       <div className="panel max-w-3xl space-y-6 p-6 text-sm leading-relaxed text-[var(--muted)] md:p-8">
@@ -20,7 +20,7 @@ export default function AccessibilityPage() {
           Known limitations may exist in 3D interactions, third-party/browser behaviour and content that is still being verified. We welcome feedback to improve accessibility.
         </p>
         <p className="border-t border-[var(--ice-line)] pt-6 text-[var(--muted)]">
-          To report an accessibility issue, use the <Link to="/contact" className="text-[var(--cryo)] hover:text-[var(--frost)]">contact page</Link> or WhatsApp. Owner review required before public launch.
+          To report an accessibility issue, use the <Link to="/contact" className="text-[var(--cryo)] hover:text-[var(--frost)]">contact page</Link> or WhatsApp.
         </p>
       </div>
     </PageShell>

@@ -12,7 +12,8 @@ export default function AboutPage() {
       eyebrow="About"
       title="A technology company built for real problems."
       intro={company.description}
-      metaDescription="TechStuff is a Sierra Leonean technology company established in 2022, delivering practical digital solutions, technology services and technical skills development."
+      metaTitle="About TechStuff | Sierra Leone Technology Company"
+      metaDescription="TechStuff is a Sierra Leonean technology company delivering practical digital solutions, technology services and technical skills development."
       actions={
         <>
           <Link to="/services" className="btn-primary">[ EXPLORE SERVICES ]</Link>
@@ -44,7 +45,7 @@ export default function AboutPage() {
             ))}
           </dl>
           <p className="border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
-            Registration number and legal status are pending confirmation and are not published.
+            Company registration details are not published on this site.
           </p>
         </aside>
       </section>
@@ -122,14 +123,16 @@ export default function AboutPage() {
                   )}
                   <div>
                     <h3 className="font-display text-lg font-bold text-[var(--frost)]">{member.fullName}</h3>
-                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                      {member.position ?? 'Role to be confirmed'}
-                    </p>
+                    {member.position && (
+                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                        {member.position}
+                      </p>
+                    )}
                   </div>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-                  {member.biography ?? 'Biography to be confirmed.'}
-                </p>
+                {member.biography && (
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{member.biography}</p>
+                )}
               </article>
             ))}
           </div>
@@ -150,14 +153,16 @@ export default function AboutPage() {
                   )}
                   <div>
                     <h3 className="font-display text-lg font-bold text-[var(--frost)]">{member.fullName}</h3>
-                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                      {member.position ?? 'Role to be confirmed'}
-                    </p>
+                    {member.position && (
+                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                        {member.position}
+                      </p>
+                    )}
                   </div>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-                  {member.biography ?? 'Biography to be confirmed.'}
-                </p>
+                {member.biography && (
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{member.biography}</p>
+                )}
               </article>
             ))}
             <article className="panel flex flex-col justify-between p-6">

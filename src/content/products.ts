@@ -1,4 +1,4 @@
-export type ProductStatus = 'concept' | 'development' | 'beta' | 'live' | 'paused' | 'unconfirmed'
+export type ProductStatus = 'concept' | 'development' | 'beta' | 'live' | 'paused'
 
 export type ProductFeature = {
   title: string
@@ -11,6 +11,8 @@ export type Product = {
   workingName?: string
   category: string
   shortDescription: string
+  /** Search-snippet description kept to 120-160 characters. */
+  metaDescription: string
   fullDescription: string[]
   status: ProductStatus
   statusLabel: string
@@ -32,7 +34,6 @@ export const productStatusLabels: Record<ProductStatus, string> = {
   beta: 'Beta',
   live: 'Available',
   paused: 'Paused',
-  unconfirmed: 'Status to be confirmed',
 }
 
 export const products: Product[] = [
@@ -42,12 +43,14 @@ export const products: Product[] = [
     category: 'Celebration & Events Marketplace',
     shortDescription:
       'A unified marketplace for gifts, cakes, event services, performers and experiences.',
+    metaDescription:
+      'Celebr is a TechStuff concept for a unified marketplace bringing gifts, cakes, event services, performers and experiences together with discovery and support.',
     fullDescription: [
       'Celebr is a unified marketplace designed to help people celebrate, appreciate and acknowledge others through gifts, cakes, event services, performers and experiences.',
       'Its ecosystem brings multiple celebration-related services together within one platform, with the intention of making discovery and coordination simpler for customers and providers.',
     ],
-    status: 'unconfirmed',
-    statusLabel: productStatusLabels.unconfirmed,
+    status: 'concept',
+    statusLabel: productStatusLabels.concept,
     featuresLabel: 'Conceptual platform features',
     features: [
       { title: 'One account', description: 'A single customer identity across celebration services.' },
@@ -72,12 +75,14 @@ export const products: Product[] = [
     category: 'Education Technology / SaaS',
     shortDescription:
       'A proposed platform for centralising school administration and academic processes.',
+    metaDescription:
+      'The TechStuff School Management System is a proposed platform for centralising school administration and academic processes. Capabilities are taking shape.',
     fullDescription: [
       'A proposed digital platform designed to support schools in managing their administrative and academic processes through centralised technology.',
       'The concept is still being shaped. The capabilities below describe potential product direction rather than confirmed, available functionality.',
     ],
-    status: 'unconfirmed',
-    statusLabel: productStatusLabels.unconfirmed,
+    status: 'concept',
+    statusLabel: productStatusLabels.concept,
     featuresLabel: 'Potential product capabilities',
     features: [
       { title: 'Student management' },

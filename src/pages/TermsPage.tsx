@@ -6,8 +6,8 @@ export default function TermsPage() {
     <PageShell
       eyebrow="Legal"
       title="Terms"
-      intro="Draft terms for owner review. We recommend replacing this draft with approved legal terms before public launch."
-      metaDescription="Website terms for TechStuff. Draft content pending owner and legal review."
+      intro="The terms that apply when you use the TechStuff website and its content."
+      metaDescription="Website terms for TechStuff, covering use of this site, service enquiries, product information, Academy registration and content."
     >
       <div className="panel max-w-3xl space-y-6 p-6 text-sm leading-relaxed text-[var(--muted)] md:p-8">
         <p>
@@ -20,7 +20,7 @@ export default function TermsPage() {
           Content on this site is provided for informational purposes and may change. Please do not rely on unpublished or unverified details as a final offer, quotation or commitment.
         </p>
         <p className="border-t border-[var(--ice-line)] pt-6 text-[var(--muted)]">
-          Owner review required: confirm the final terms, governing law, liability position and business registration details. Registration details are not currently published. Use the <Link to="/contact" className="text-[var(--cryo)] hover:text-[var(--frost)]">contact page</Link> for questions.
+          For questions about these terms, use the <Link to="/contact" className="text-[var(--cryo)] hover:text-[var(--frost)]">contact page</Link>.
         </p>
       </div>
     </PageShell>

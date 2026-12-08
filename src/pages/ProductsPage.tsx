@@ -71,7 +71,7 @@ export default function ProductsPage() {
             <div>
               <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--muted)]">NO PUBLIC PRODUCT RECORDS YET</p>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-                New product ideas are being explored. Records will appear here when the product name, status and public description are confirmed.
+                New product ideas are being explored. Public product records will appear here when they are ready to share.
               </p>
             </div>
             <Link to="/contact" className="btn-secondary shrink-0">[ PROPOSE A PRODUCT IDEA ]</Link>

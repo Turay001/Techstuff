@@ -1,1 +1,44 @@
-/* /index.html 200
+# TechStuff production routing (Netlify-compatible _redirects format).
+# Public routes are rewritten to the SPA shell so deep links load the app.
+# Nested routes are listed explicitly so unknown slugs return a real 404
+# instead of a soft 200 SPA response.
+
+/ /index.html 200
+/about /index.html 200
+/services /index.html 200
+/services/software-web-development /index.html 200
+/services/ai-automation /index.html 200
+/services/it-support-computer-services /index.html 200
+/services/networking-infrastructure /index.html 200
+/services/creative-digital-services /index.html 200
+/services/technology-consulting /index.html 200
+/products /index.html 200
+/products/celebr /index.html 200
+/products/school-management-system /index.html 200
+/academy /index.html 200
+/academy/os-installation-masterclass /index.html 200
+/academy/ai-literacy /index.html 200
+/academy/ai-workflow-automation-masterclass /index.html 200
+/academy/web-development-training /index.html 200
+/academy/computer-maintenance /index.html 200
+/academy/networking /index.html 200
+/academy/digital-skills-essentials /index.html 200
+/portfolio /index.html 200
+/partnerships /index.html 200
+/contact /index.html 200
+/faq /index.html 200
+/privacy /index.html 200
+/terms /index.html 200
+/accessibility /index.html 200
+
+# Legacy links keep working with permanent redirects.
+/divisions /services 301
+/divisions/* /services 301
+/projects /portfolio 301
+/shop /products 301
+
+# The registration portal is a standalone static page.
+/os-masterclass /os-masterclass/ 301
+
+# Everything else is a real 404.
+/* /404.html 404

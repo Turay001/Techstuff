@@ -40,7 +40,7 @@ export default function ServiceDetailPage() {
       eyebrow={`Service ${service.index}`}
       title={service.name}
       intro={service.summary}
-      metaDescription={service.description}
+      metaDescription={service.metaDescription}
       breadcrumbs={[{ label: 'Services', to: '/services' }, { label: service.name }]}
       actions={
         <>

@@ -10,7 +10,7 @@ export default function PartnershipsPage() {
       eyebrow={partnership.eyebrow}
       title={partnership.heading}
       intro={partnership.description}
-      metaDescription="Explore corporate, sponsorship, institutional, training and strategic partnership opportunities with TechStuff."
+      metaDescription="Explore corporate, sponsorship, institutional, training and strategic partnership opportunities with TechStuff and our partners."
       actions={
         <a href="#partnership-form" className="btn-primary">[ PARTNER WITH TECHSTUFF ]</a>
       }
@@ -66,10 +66,8 @@ export default function PartnershipsPage() {
                 <a href={`https://wa.me/${company.phone.whatsapp}`} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-[var(--frost)]">
                   WhatsApp {company.phone.display}
                 </a>
-                {company.email ? (
+                {company.email && (
                   <a href={`mailto:${company.email}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
-                ) : (
-                  <span>Official email: to be confirmed</span>
                 )}
                 <span>{company.location.display}</span>
               </div>

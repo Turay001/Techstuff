@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'TechStuff | Software Development, AI & Digital Solutions in Sierra Leone',
+    title: 'TechStuff | Software, AI & IT Solutions in Sierra Leone',
     description:
-      'TechStuff is a Sierra Leonean technology company delivering software development, AI automation, IT services and practical technology education with and for our communities.',
+      'TechStuff is a Sierra Leonean technology company delivering software, AI automation, IT services and practical technology education with our communities.',
   },
   hero: {
     eyebrow: 'TECHSTUFF // TECHNOLOGY COMPANY',

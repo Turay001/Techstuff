@@ -24,7 +24,7 @@ export function FormField({
       <div className="mt-2">{children}</div>
       {hint && !error && <p className="mt-1.5 text-xs text-[var(--muted)]">{hint}</p>}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-[#ff9c9c]">
+        <p id={`${id}-error`} className="field-error mt-1.5 text-xs">
           {error}
         </p>
       )}

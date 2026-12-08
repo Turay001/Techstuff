@@ -24,5 +24,6 @@ dist-ssr
 *.sw?
 
 # Local/generated
+.env.production
 docs/screenshots/
 TECHSTUFF_OS_MASTERCLASS/

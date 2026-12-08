@@ -1,181 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OS Installation MasterClass Registration | TechStuff Academy</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          bg: 'var(--bg)', surface: 'var(--surface)', surface2: 'var(--surface2)',
-          line: 'var(--line)', ink: 'var(--ink)', mute: 'var(--mute)',
-          brand: 'var(--brand)', solid: 'var(--solid)', soft: 'var(--soft)',
-          ok: 'var(--ok)', 'ok-bg': 'var(--ok-bg)', bad: 'var(--bad)',
-          'warn-bg': 'var(--warn-bg)', 'warn-fg': 'var(--warn-fg)',
-          hero: { bg: 'var(--hero-bg)', fg: 'var(--hero-fg)', mute: 'var(--hero-mute)', line: 'var(--hero-line)', chip: 'var(--hero-chip)', accent: 'var(--hero-accent)', ok: 'var(--hero-ok)' }
-        },
-        fontFamily: {
-          sans: ['Inter', 'system-ui', 'sans-serif'],
-          display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
-          mono: ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace']
-        }
-      }
-    }
-  };
-</script>
-<style>
-  /* Layout: dark slate hero with a boot-log panel, then step cards, then the hold screen, unlock screen and pass. */
-  :root {
-    --bg: #f3f6fb; --surface: #ffffff; --surface2: #eef3fa; --line: #d5dfec;
-    --ink: #0f1b2d; --mute: #52647f;
-    --brand: #1d4ed8; --solid: #1d4ed8; --soft: #e8f0ff;
-    --ok: #0f7b4a; --ok-bg: #e4f6ec; --bad: #c62828;
-    --warn-bg: #fff5da; --warn-fg: #7a4f00;
-    --hero-bg: #0d1526; --hero-fg: #f1f5f9; --hero-mute: #9fb0c9; --hero-line: #2a3a57;
-    --hero-chip: #131f36; --hero-accent: #6fa8ff; --hero-ok: #4ade80;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0a1020; --surface: #101a2e; --surface2: #15213a; --line: #26354f;
-      --ink: #e8eefb; --mute: #96a6c2;
-      --brand: #7db0ff; --solid: #2f6bea; --soft: #132645;
-      --ok: #4fd18b; --ok-bg: #0f2a20; --bad: #ff8f8f;
-      --warn-bg: #2a2211; --warn-fg: #f3c969;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0a1020; --surface: #101a2e; --surface2: #15213a; --line: #26354f;
-    --ink: #e8eefb; --mute: #96a6c2;
-    --brand: #7db0ff; --solid: #2f6bea; --soft: #132645;
-    --ok: #4fd18b; --ok-bg: #0f2a20; --bad: #ff8f8f;
-    --warn-bg: #2a2211; --warn-fg: #f3c969;
-    color-scheme: dark;
-  }
-  body { background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; font-size: 16px; -webkit-font-smoothing: antialiased; }
-  h1, h2 { text-wrap: balance; }
-  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .hero {
-    background-color: var(--hero-bg);
-    background-image:
-      linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
-    background-size: 36px 36px;
-    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-    padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
-    padding-bottom: 3rem;
-    color: var(--hero-fg);
-  }
-  .collapse-grid { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .3s ease; }
-  .collapse-grid[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
-  .collapse-inner { overflow: hidden; min-height: 0; padding: 4px; margin: -4px; }
-  .fade-in { animation: fadeIn .3s ease both; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .cut { position: relative; border-top: 2px dashed var(--line); }
-  .cut::before, .cut::after {
-    content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 9999px;
-    background: var(--bg); border: 1px solid var(--line);
-  }
-  .cut::before { left: -11px; } .cut::after { right: -11px; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  input, select, textarea, button { font-family: inherit; }
-  /* QR codes always render dark-on-white, even in the dark theme. */
-  .qr-square { aspect-ratio: 1 / 1; background: #ffffff; }
-  .qr-square canvas { display: block; width: 100%; height: 100%; background: #ffffff !important; image-rendering: pixelated; }
-  .qr-id, .pass-id { white-space: nowrap !important; font-variant-numeric: tabular-nums; }
-
-  /* Horizontal registration carousel: one primary section at a time. */
-  .carousel { scroll-margin-top: 1rem; }
-  .carousel-viewport { overflow: hidden; }
-  .carousel-step { animation: carousel-in-forward .3s cubic-bezier(.2, .8, .2, 1) both; }
-  .carousel-step[data-direction="back"] { animation-name: carousel-in-back; }
-  @keyframes carousel-in-forward {
-    from { opacity: 0; transform: translate3d(28px, 0, 0); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes carousel-in-back {
-    from { opacity: 0; transform: translate3d(-28px, 0, 0); }
-    to { opacity: 1; transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .collapse-grid, .fade-in { transition: none; animation: none; }
-    .animate-spin { animation: none; }
-    .carousel-step, .carousel-step[data-direction="back"] { animation: none; }
-  }
-  @page { size: A4 portrait; margin: 8mm; }
-  @media print {
-    :root:root:root {
-      --bg: #ffffff; --surface: #ffffff; --surface2: #f3f6fb; --line: #cbd5e1;
-      --ink: #0f1b2d; --mute: #52647f; --brand: #1d4ed8; --solid: #1d4ed8; --soft: #e8f0ff;
-      --ok: #0f7b4a; --ok-bg: #e4f6ec; color-scheme: light;
-    }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    html, body { margin: 0 !important; padding: 0 !important; }
-    body * { visibility: hidden !important; }
-    .print-area, .print-area * { visibility: visible !important; }
-    .no-print { display: none !important; }
-    .print-area {
-      position: absolute !important;
-      left: 0 !important; top: 0 !important;
-      width: 194mm !important;
-      max-width: none !important;
-      margin: 0 !important;
-      transform: none !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
-    .pass-header { padding: 7px 10px !important; }
-    .pass-body { padding: 9px 12px !important; }
-    .pass-id { font-size: 20px !important; margin-top: 1px !important; }
-    .pass-layout {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) 58mm !important;
-      gap: 5mm !important;
-      margin-top: 7px !important;
-    }
-    .pass-main { order: 1 !important; min-width: 0 !important; }
-    .pass-side { order: 2 !important; min-width: 0 !important; gap: 3mm !important; }
-    .pass-details { gap: 4px 10px !important; margin-top: 0 !important; }
-    .pass-details dt { font-size: 8px !important; }
-    .pass-details dd { font-size: 10.5px !important; margin-top: 1px !important; line-height: 1.25 !important; }
-    .pass-details .pass-chip { font-size: 9px !important; padding: 1px 6px !important; }
-    .checkin-card { width: 56mm !important; padding: 2mm !important; border: 1px solid #94a3b8 !important; border-radius: 5px !important; break-inside: avoid !important; }
-    .checkin-card > div:first-child { margin-bottom: 2mm !important; }
-    .qr-square { width: 50mm !important; max-width: none !important; height: 50mm !important; padding: 2mm !important; border-radius: 4px !important; }
-    .qr-square canvas { width: 100% !important; height: 100% !important; max-width: none !important; transform: none !important; }
-    .qr-id { font-size: 9px !important; margin-top: 0 !important; }
-    .pass-photo-card { width: 56mm !important; padding: 2mm !important; border: 1px solid #94a3b8 !important; border-radius: 5px !important; break-inside: avoid !important; }
-    .pass-photo-card img, .pass-photo-card > div > div { width: 16mm !important; height: 20mm !important; }
-    .pass-photo-card p { font-size: 8px !important; }
-    .pass-footer { padding: 6px 10px !important; }
-    .cut { margin: 4px 0 !important; }
-  }
-</style>
-</head>
-<body>
-
-<div style="background:#0d1526;border-bottom:1px solid #2a3a57;padding:10px 16px;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-  <a href="/academy/" style="color:#9fb0c9;text-decoration:none;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;">&larr; Back to TechStuff Academy</a>
-  <a href="/" style="color:#6fa8ff;text-decoration:none;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;">TechStuff</a>
-</div>
-<div id="root"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<!-- Pinned QR encoder: generated locally; only the signed URL is encoded. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
-
-<script type="text/babel" data-presets="react">
-const { useState, useRef, useEffect } = React;
+﻿import React, { useState, useRef, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import "./portal.css";
 
 /* ============================================================
    SETUP: paste your deployed Google Apps Script Web App URL here.
@@ -202,8 +27,15 @@ const CONFIG = {
   orangeMoney: { number: "+23274260405", name: "Alimamy Turay" },
   supportContact: "+23274260405",
   paymentVerifier: "TechStuff Academy",
-  sessionLabel: "5 days per week - 10 days over 2 weeks (time to be confirmed)",
+  sessionLabel: "5 days per week - 10 days over 2 weeks",
+  /* Internal value kept in sync with the deployed Apps Script ALLOWED.sessions.
+     It is never shown in public copy; display strings use sessionLabel. */
+  sessionValue: "5 days per week - 10 days over 2 weeks (time to be confirmed)",
 };
+
+function publicSessionLabel(value) {
+  return String(value || "").replace(/\s*\((?:time\s+)?to be confirmed\)/i, "").trim();
+}
 
 const IS_PREVIEW = !GOOGLE_SCRIPT_URL || /PASTE_YOUR/i.test(GOOGLE_SCRIPT_URL);
 const FRONTEND_CONFIG_PROBLEMS = [];
@@ -232,7 +64,7 @@ const WEEKS = [
   { n: 2, days: "Days 6-10", title: "Advanced setup and repair", items: ["Dual-booting", "Disk partitioning", "Troubleshooting", "Drivers"] },
 ];
 const COHORTS = [
-  { id: CONFIG.sessionLabel, icon: "CalendarDays", desc: "Exact session times will be confirmed by TechStuff." },
+  { id: CONFIG.sessionValue, icon: "CalendarDays", desc: "Session times are shared with registered participants before the class starts." },
 ];
 const OS_SUGGESTIONS = ["Windows 11", "Windows 10", "Windows 7", "Ubuntu / Linux", "macOS", "No OS installed", "Not sure"];
 
@@ -670,13 +502,14 @@ function StepProgress({ steps, current, maxVisited, onSelect }) {
           return (
             <li key={s.id} className="flex min-w-0 flex-1 items-center gap-1.5 last:flex-none">
               <button type="button" onClick={() => onSelect(i)} disabled={!reachable}
-                aria-current={active ? "step" : undefined} aria-label={"Go to step " + (i + 1) + ": " + s.title}
+                aria-current={active ? "step" : undefined} aria-label={(i + 1) + " " + s.title + ", step " + (i + 1) + " of " + steps.length}
                 className={"inline-flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed " +
                   (active ? "bg-soft text-brand" : reachable ? "text-ink hover:bg-surface2" : "text-mute/60")}>
                 <span className={"flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] " +
                   (done ? "border-solid bg-solid text-white" : active ? "border-brand bg-brand text-white" : "border-line bg-surface2 text-mute")}>
                   {done ? <Icon name="Check" size={13} strokeWidth={3} /> : i + 1}
                 </span>
+                {" "}
                 <span className="hidden truncate lg:block">{s.title}</span>
               </button>
               {i < steps.length - 1 ? <span aria-hidden="true" className="h-px min-w-2 flex-1 bg-line" /> : null}
@@ -920,7 +753,7 @@ function PendingView({ info, onVerified }) {
             <dl className="grid min-w-0 gap-x-8 gap-y-4 sm:grid-cols-2">
               <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Participant</dt><dd className="mt-1 break-words text-[15px] font-medium text-ink">{info.name}</dd></div>
               <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Email</dt><dd className="mt-1 break-words text-[15px] font-medium text-ink">{info.email}</dd></div>
-              <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Schedule</dt><dd className="mt-1 text-[15px] font-medium text-ink">{info.session}</dd></div>
+              <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Schedule</dt><dd className="mt-1 text-[15px] font-medium text-ink">{publicSessionLabel(info.session)}</dd></div>
               <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Skill level</dt><dd className="mt-1 text-[15px] font-medium text-ink">{info.skill}</dd></div>
               <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Hardware</dt><dd className="mt-1 break-words text-[15px] font-medium text-ink">{info.laptop === "yes" ? "Own laptop: " + info.model : "Shared lab workstation"}</dd></div>
               <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Payment</dt><dd className="mt-1 text-[15px] font-medium text-ink">Orange Money <span className="ml-1 rounded-full bg-warn-bg px-2 py-0.5 text-xs font-medium text-warn-fg">Pending</span></dd></div>
@@ -1044,7 +877,7 @@ function CheckinQR({ url, regId, onCopy, copied }) {
         </span>
         <div className="min-w-0">
           <p className="text-sm font-semibold leading-snug text-ink">Check-in pass</p>
-          <p className="text-[11px] leading-snug text-mute">Signed QR · High error correction</p>
+          <p className="text-[11px] leading-snug text-mute">Signed QR Â· High error correction</p>
         </div>
       </div>
 
@@ -1062,7 +895,7 @@ function CheckinQR({ url, regId, onCopy, copied }) {
         </div>
         {error ? <p role="alert" className="mt-2 text-center text-xs font-medium text-red-600">{error}</p> : null}
         <p className="checkin-note no-print mt-3 text-center text-xs leading-relaxed text-mute">
-          Scan this at the venue, or print it with your pass. It contains only a signed link — no personal details.
+          Scan this at the venue, or print it with your pass. It contains only a signed link â€” no personal details.
         </p>
         <button type="button" onClick={download} disabled={!!error}
           aria-label={"Download QR PNG for " + (regId || "registration pass")}
@@ -1148,7 +981,7 @@ function Pass({ pass, meta, onReset }) {
               <PassItem label="Skill level">{pass.skill}</PassItem>
               <PassItem label="Payment">Orange Money <span className="pass-chip ml-1 rounded-full bg-ok-bg px-2 py-0.5 text-xs font-medium text-ok">Verified</span></PassItem>
               {pass.org ? <PassItem label="Department / Organization" wide>{pass.org}</PassItem> : null}
-              <PassItem label="Class schedule" wide>{pass.session}</PassItem>
+              <PassItem label="Class schedule" wide>{publicSessionLabel(pass.session)}</PassItem>
               <PassItem label="Hardware" wide>{hasLaptop ? "Own laptop: " + pass.model + (pass.os ? " (" + pass.os + ")" : "") : "Shared lab workstation (first-come, first-served)"}</PassItem>
               <div className="sm:col-span-2">
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">Target OS tracks</dt>
@@ -1564,7 +1397,7 @@ function App() {
   return (
     <div>
       <Hero />
-      <main ref={mainRef} className={"gutter mx-auto w-full scroll-mt-4 pb-16 pt-8 sm:pt-10 " + (view === "pass" ? "max-w-5xl" : "max-w-3xl")}>
+      <main id="main-content" ref={mainRef} className={"gutter mx-auto w-full scroll-mt-4 pb-16 pt-8 sm:pt-10 " + (view === "pass" ? "max-w-5xl" : "max-w-3xl")}>
         {view === "pass" && pass ? (
           <Pass pass={pass} meta={meta} onReset={reset} />
         ) : view === "pending" && pending ? (
@@ -1590,7 +1423,7 @@ function App() {
             ) : null}
             <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <p className="flex items-start gap-2.5 text-sm text-ink"><Icon name="KeyRound" size={18} className="mt-0.5 text-brand" />Already paid and received your Unique Verification Code?</p>
-              <button type="button" onClick={() => setView("unlock")} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+              <button type="button" onClick={() => setView("unlock")} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                 Enter verification code<Icon name="ArrowRight" size={15} />
               </button>
             </div>
@@ -1695,12 +1528,12 @@ function App() {
                 ) : null}
 
                 {step === 3 ? (
-                  <Section step="4" title={CONFIG.durationDays + "-Day class schedule"} subtitle={CONFIG.classDays + ". Exact session times will be confirmed by TechStuff."}>
+                  <Section step="4" title={CONFIG.durationDays + "-Day class schedule"} subtitle={CONFIG.classDays + ". Session times are shared with registered participants before the class starts."}>
                     <Curriculum />
                     <Group id="session" legend="Class schedule" required error={shown("session")}>
                       <div className="grid gap-3 sm:grid-cols-2">
                         {COHORTS.map((s) => (
-                          <OptionCard key={s.id} type="radio" name="session" value={s.id} checked={v.session === s.id} onChange={pick("session")} icon={s.icon} title={s.id} desc={s.desc} />
+                          <OptionCard key={s.id} type="radio" name="session" value={s.id} checked={v.session === s.id} onChange={pick("session")} icon={s.icon} title={CONFIG.sessionLabel} desc={s.desc} />
                         ))}
                       </div>
                     </Group>
@@ -1766,7 +1599,7 @@ function App() {
                         </div>
                       </ReviewBlock>
                       <ReviewBlock step={4} title="Class schedule" onEdit={() => goToStep(3)}>
-                        <DetailRow label="Schedule" value={v.session || "Not selected"} />
+                        <DetailRow label="Schedule" value={publicSessionLabel(v.session) || "Not selected"} />
                       </ReviewBlock>
                       <ReviewBlock step={5} title="Payment by Orange Money" onEdit={() => goToStep(4)}>
                         <DetailRow label="Class fee" value={CONFIG.fee} />
@@ -1847,7 +1680,4 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
-</script>
-</body>
-</html>
+createRoot(document.getElementById("root")).render(<App />);

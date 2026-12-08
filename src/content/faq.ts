@@ -7,7 +7,7 @@ export const faqs = [
   {
     question: 'Where is TechStuff based?',
     answer:
-      'TechStuff is based in Freetown, Sierra Leone. It began in 2022 at the University of Management and Technology. A full office address is pending confirmation.',
+      'TechStuff is based in Freetown, Sierra Leone. It began in 2022 at the University of Management and Technology.',
   },
   {
     question: 'How do I start a project?',
@@ -37,6 +37,6 @@ export const faqs = [
   {
     question: 'Can I see examples of your work?',
     answer:
-      'Verified project case studies will be published on the portfolio page as they are approved. TechStuff does not publish invented clients, testimonials or performance statistics.',
+      'Verified project case studies are published on the portfolio page once the client, scope and outcome can be shared. TechStuff does not publish invented clients, testimonials or performance statistics.',
   },
 ]

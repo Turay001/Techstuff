@@ -3,6 +3,7 @@ import { company } from '../../content/company'
 import { partnership } from '../../content/partnerships'
 import { submitEnquiry, validateEnquiry, type SubmissionOutcome } from '../../lib/enquiry'
 import { FormField } from './FormField'
+import { FormErrorSummary } from './FormErrorSummary'
 import { fieldClass } from './fieldStyles'
 
 const initialValues = {
@@ -55,11 +56,14 @@ export function PartnershipForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+      <FormErrorSummary errors={errors} />
       <FormField id="organizationName" label="Organization name" required error={errors.organizationName}>
         <input
           id="organizationName"
           name="organizationName"
           autoComplete="organization"
+          required
+          aria-required="true"
           value={values.organizationName}
           onChange={(e) => update('organizationName', e.target.value)}
           className={fieldClass(Boolean(errors.organizationName))}
@@ -74,6 +78,8 @@ export function PartnershipForm() {
           id="contactName"
           name="contactName"
           autoComplete="name"
+          required
+          aria-required="true"
           value={values.contactName}
           onChange={(e) => update('contactName', e.target.value)}
           className={fieldClass(Boolean(errors.contactName))}
@@ -89,6 +95,8 @@ export function PartnershipForm() {
           name="email"
           type="email"
           autoComplete="email"
+          required
+          aria-required="true"
           value={values.email}
           onChange={(e) => update('email', e.target.value)}
           className={fieldClass(Boolean(errors.email))}
@@ -115,6 +123,8 @@ export function PartnershipForm() {
         <select
           id="organizationType"
           name="organizationType"
+          required
+          aria-required="true"
           value={values.organizationType}
           onChange={(e) => update('organizationType', e.target.value)}
           className={fieldClass(Boolean(errors.organizationType))}
@@ -131,6 +141,8 @@ export function PartnershipForm() {
         <select
           id="partnershipInterest"
           name="partnershipInterest"
+          required
+          aria-required="true"
           value={values.partnershipInterest}
           onChange={(e) => update('partnershipInterest', e.target.value)}
           className={fieldClass(Boolean(errors.partnershipInterest))}
@@ -149,6 +161,8 @@ export function PartnershipForm() {
             id="proposal"
             name="proposal"
             rows={4}
+            required
+            aria-required="true"
             value={values.proposal}
             onChange={(e) => update('proposal', e.target.value)}
             className={fieldClass(Boolean(errors.proposal))}
@@ -186,11 +200,11 @@ export function PartnershipForm() {
         </div>
         {outcome && (
           <p
-            role="status"
+            role={outcome.status === 'error' ? 'alert' : 'status'}
             aria-live="polite"
             className={`mt-4 border px-4 py-3 text-sm leading-relaxed ${
               outcome.status === 'error'
-                ? 'border-[rgba(255,140,140,0.45)] bg-[rgba(255,140,140,0.06)] text-[#ffb4b4]'
+                ? 'border-[var(--danger-border)] bg-[rgba(255,180,180,0.08)] text-[var(--danger)]'
                 : 'border-[rgba(124,232,255,0.35)] bg-[rgba(124,232,255,0.06)] text-[var(--frost)]'
             }`}
           >

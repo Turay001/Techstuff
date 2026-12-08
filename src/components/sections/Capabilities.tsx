@@ -10,7 +10,7 @@ export function Capabilities() {
       aria-label="Technology services"
       className="section relative px-6 py-28 md:px-12 lg:px-20"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.78)] via-[rgba(8,10,12,0.56)] to-[rgba(8,10,12,0.8)]" />
+      <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">

@@ -6,4 +6,12 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   assetsInclude: ['**/*.vert', '**/*.frag', '**/*.glsl'],
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        portal: 'os-masterclass/index.html',
+      },
+    },
+  },
 })

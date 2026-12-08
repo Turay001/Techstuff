@@ -39,34 +39,28 @@ export default function ContactPage() {
                   </a>
                 </dd>
               </div>
-              <div className="border-t border-[var(--ice-line)] py-4">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Email</dt>
-                <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                  {company.email ? (
+              {company.email && (
+                <div className="border-t border-[var(--ice-line)] py-4">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Email</dt>
+                  <dd className="mt-1.5 text-sm text-[var(--frost)]">
                     <a href={`mailto:${company.email}`} className="transition-colors hover:text-[var(--cryo)]">{company.email}</a>
-                  ) : (
-                    <span className="text-[var(--muted)]">Official email to be confirmed</span>
-                  )}
-                </dd>
-              </div>
+                  </dd>
+                </div>
+              )}
               <div className="border-t border-[var(--ice-line)] py-4">
                 <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Location</dt>
                 <dd className="mt-1.5 text-sm text-[var(--frost)]">{company.location.display}</dd>
               </div>
-              <div className="border-t border-[var(--ice-line)] py-4">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Office address</dt>
-                <dd className="mt-1.5 text-sm text-[var(--muted)]">
-                  {company.location.address ?? 'Office address to be confirmed'}
-                </dd>
-              </div>
+              {company.location.address && (
+                <div className="border-t border-[var(--ice-line)] py-4">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Office address</dt>
+                  <dd className="mt-1.5 text-sm text-[var(--frost)]">{company.location.address}</dd>
+                </div>
+              )}
               <div className="border-t border-[var(--ice-line)] py-4">
                 <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Website</dt>
                 <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                  {company.website ? (
-                    <a href={company.website} className="transition-colors hover:text-[var(--cryo)]">{company.website}</a>
-                  ) : (
-                    <span className="text-[var(--muted)]">Website domain to be confirmed</span>
-                  )}
+                  <a href={company.website} className="transition-colors hover:text-[var(--cryo)]">{company.website}</a>
                 </dd>
               </div>
             </dl>

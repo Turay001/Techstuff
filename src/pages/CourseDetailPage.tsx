@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { academy, courseStatusLabels, getCourse } from '../content/academy'
 import { PageShell } from '../components/layout/PageShell'
 import { StatusBadge } from '../components/ui/StatusBadge'
-import { PendingValue } from '../components/ui/PendingValue'
 import { formatDate } from '../lib/format'
 import { company } from '../content/company'
 import { useStructuredData } from '../lib/seo'
@@ -66,14 +65,15 @@ export default function CourseDetailPage() {
     { label: 'Start date', value: formatDate(course.startDate) },
     { label: 'Maximum participants', value: course.maxParticipants ? String(course.maxParticipants) : null },
     { label: 'Session times', value: course.sessionTimes },
-  ]
+  ].filter((fact) => Boolean(fact.value))
 
   return (
     <PageShell
       eyebrow={isFlagship ? 'TechStuff Academy / Main programme' : 'TechStuff Academy'}
       title={course.name}
       intro={course.description}
-      metaDescription={`${course.name} — practical technology training from TechStuff Academy in Sierra Leone.`}
+      metaDescription={course.metaDescription}
+      noindex={course.status === 'planned'}
       breadcrumbs={[{ label: 'Academy', to: '/academy' }, { label: course.name }]}
       actions={
         <>
@@ -102,9 +102,7 @@ export default function CourseDetailPage() {
               {facts.map((fact) => (
                 <div key={fact.label} className="bg-[rgba(8,10,12,0.76)] p-4">
                   <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">{fact.label}</dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">
-                    <PendingValue value={fact.value}>To be confirmed</PendingValue>
-                  </dd>
+                  <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -145,32 +143,38 @@ export default function CourseDetailPage() {
                 <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Status</dt>
                 <dd className="mt-1 text-sm text-[var(--frost)]">{open ? 'Registration open' : courseStatusLabels[course.status]}</dd>
               </div>
-              <div className="border-t border-[var(--ice-line)] py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
-                <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={course.fee}>To be confirmed</PendingValue></dd>
-              </div>
-              <div className="border-t border-[var(--ice-line)] py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment method</dt>
-                <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={course.payment.method}>To be confirmed</PendingValue></dd>
-              </div>
-              <div className="border-t border-[var(--ice-line)] py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment number</dt>
-                <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={course.payment.number}>To be confirmed</PendingValue></dd>
-              </div>
-              <div className="border-t border-[var(--ice-line)] py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Account holder</dt>
-                <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={course.payment.accountHolder}>To be confirmed</PendingValue></dd>
-              </div>
-              <div className="border-t border-[var(--ice-line)] py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Support</dt>
-                <dd className="mt-1 text-sm text-[var(--frost)]">
-                  {course.supportPhone ? (
+              {course.fee && (
+                <div className="border-t border-[var(--ice-line)] py-3">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
+                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.fee}</dd>
+                </div>
+              )}
+              {course.payment.method && (
+                <div className="border-t border-[var(--ice-line)] py-3">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment method</dt>
+                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.payment.method}</dd>
+                </div>
+              )}
+              {course.payment.number && (
+                <div className="border-t border-[var(--ice-line)] py-3">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment number</dt>
+                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.payment.number}</dd>
+                </div>
+              )}
+              {course.payment.accountHolder && (
+                <div className="border-t border-[var(--ice-line)] py-3">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Account holder</dt>
+                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.payment.accountHolder}</dd>
+                </div>
+              )}
+              {course.supportPhone && (
+                <div className="border-t border-[var(--ice-line)] py-3">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Support</dt>
+                  <dd className="mt-1 text-sm text-[var(--frost)]">
                     <a href={`tel:${course.supportPhone}`} className="text-[var(--cryo)] hover:text-[var(--frost)]">{course.supportPhone}</a>
-                  ) : (
-                    <span className="text-[var(--muted)]">To be confirmed</span>
-                  )}
-                </dd>
-              </div>
+                  </dd>
+                </div>
+              )}
             </dl>
 
             {open && course.registrationUrl ? (

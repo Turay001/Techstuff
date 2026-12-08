@@ -4,7 +4,6 @@ import { company } from '../content/company'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { StatusBadge } from '../components/ui/StatusBadge'
-import { PendingValue } from '../components/ui/PendingValue'
 import type { ReactElement } from 'react'
 import { formatDate } from '../lib/format'
 
@@ -91,16 +90,14 @@ function CourseFacts({ course }: { course: Course }) {
     { label: 'Start date', value: formatDate(course.startDate) },
     { label: 'Maximum participants', value: course.maxParticipants ? String(course.maxParticipants) : null },
     { label: 'Session times', value: course.sessionTimes },
-  ]
+  ].filter((fact) => Boolean(fact.value))
 
   return (
     <dl className="mt-6 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] sm:grid-cols-2 lg:grid-cols-4">
       {facts.map((fact) => (
         <div key={fact.label} className="bg-[rgba(8,10,12,0.76)] p-4">
           <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">{fact.label}</dt>
-          <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">
-            <PendingValue value={fact.value}>To be confirmed</PendingValue>
-          </dd>
+          <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">{fact.value}</dd>
         </div>
       ))}
     </dl>
@@ -120,14 +117,18 @@ function CourseCard({ course }: { course: Course }) {
       </h3>
       <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{course.description}</p>
       <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--ice-line)] pt-4 text-xs">
-        <div>
-          <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
-          <dd className="mt-1 text-[var(--frost)]"><PendingValue value={course.fee}>To be confirmed</PendingValue></dd>
-        </div>
-        <div>
-          <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Starts</dt>
-          <dd className="mt-1 text-[var(--frost)]"><PendingValue value={formatDate(course.startDate)}>To be confirmed</PendingValue></dd>
-        </div>
+        {course.fee && (
+          <div>
+            <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
+            <dd className="mt-1 text-[var(--frost)]">{course.fee}</dd>
+          </div>
+        )}
+        {formatDate(course.startDate) && (
+          <div>
+            <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Starts</dt>
+            <dd className="mt-1 text-[var(--frost)]">{formatDate(course.startDate)}</dd>
+          </div>
+        )}
       </dl>
       <Link to={`/academy/${course.slug}`} className="mt-auto pt-6 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]">
         [ VIEW PROGRAMME ]
@@ -145,6 +146,7 @@ export default function AcademyPage() {
     <PageShell
       eyebrow="TechStuff Academy"
       title="Learn skills. Build capabilities. Create opportunities together."
+      metaTitle="TechStuff Academy | Practical Technology Training"
       intro={academy.intro}
       metaDescription="Practical technology training from TechStuff Academy in Sierra Leone: OS installation, AI and workflow automation, web development, maintenance and networking."
     >
@@ -179,7 +181,7 @@ export default function AcademyPage() {
       </section>
 
       <section className="mt-16" aria-labelledby="featured-course-heading">
-        <SectionHeading id="featured-course-heading" eyebrow="Flagship programme" heading="Ongoing......" intro="The OS Installation MasterClass is TechStuff Academy's primary hands-on training programme. Other programmes are listed below as they are confirmed." />
+        <SectionHeading id="featured-course-heading" eyebrow="Flagship programme" heading="The OS Installation MasterClass." intro="TechStuff Academy's primary hands-on training programme. Other programmes are listed below." />
         <article className="panel mt-6 p-6 md:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -230,28 +232,32 @@ export default function AcademyPage() {
               <div className="panel p-5 md:p-6">
                 <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">PAYMENT</p>
                 <dl className="mt-4">
-                  <div className="border-t border-[var(--ice-line)] py-3">
-                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Method</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={featured.payment.method}>To be confirmed</PendingValue></dd>
-                  </div>
-                  <div className="border-t border-[var(--ice-line)] py-3">
-                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment number</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={featured.payment.number}>To be confirmed</PendingValue></dd>
-                  </div>
-                  <div className="border-t border-[var(--ice-line)] py-3">
-                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Account holder</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]"><PendingValue value={featured.payment.accountHolder}>To be confirmed</PendingValue></dd>
-                  </div>
-                  <div className="border-t border-[var(--ice-line)] py-3">
-                    <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Support</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">
-                      {featured.supportPhone ? (
+                  {featured.payment.method && (
+                    <div className="border-t border-[var(--ice-line)] py-3">
+                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Method</dt>
+                      <dd className="mt-1 text-sm text-[var(--frost)]">{featured.payment.method}</dd>
+                    </div>
+                  )}
+                  {featured.payment.number && (
+                    <div className="border-t border-[var(--ice-line)] py-3">
+                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment number</dt>
+                      <dd className="mt-1 text-sm text-[var(--frost)]">{featured.payment.number}</dd>
+                    </div>
+                  )}
+                  {featured.payment.accountHolder && (
+                    <div className="border-t border-[var(--ice-line)] py-3">
+                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Account holder</dt>
+                      <dd className="mt-1 text-sm text-[var(--frost)]">{featured.payment.accountHolder}</dd>
+                    </div>
+                  )}
+                  {featured.supportPhone && (
+                    <div className="border-t border-[var(--ice-line)] py-3">
+                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Support</dt>
+                      <dd className="mt-1 text-sm text-[var(--frost)]">
                         <a href={`tel:${featured.supportPhone}`} className="text-[var(--cryo)] hover:text-[var(--frost)]">{featured.supportPhone}</a>
-                      ) : (
-                        <span className="text-[var(--muted)]">To be confirmed</span>
-                      )}
-                    </dd>
-                  </div>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
                 <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
                   {academy.supportNote}
@@ -281,7 +287,7 @@ export default function AcademyPage() {
           id="other-programmes-heading"
           eyebrow="Programme collection"
           heading="More ways to learn with us."
-          intro="More TechStuff Academy programmes, including AI literacy and other practical tracks. We publish schedules, fees and registration details when they are confirmed."
+          intro="More TechStuff Academy programmes, including AI literacy and other practical tracks. Schedules, fees and registration details are published here when available."
         />
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {otherCourses.map((course) => (

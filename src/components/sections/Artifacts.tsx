@@ -1,18 +1,15 @@
 import { Link } from 'react-router-dom'
 import { artifacts } from '../../data/artifacts'
 import { home } from '../../content/home'
-import { useUI } from '../../data/store'
 
 export function Artifacts() {
-  const setInspected = useUI((s) => s.setInspectedArtifact)
-
   return (
     <section
       id="divisions"
       aria-label="TechStuff divisions"
       className="section relative px-6 py-28 md:px-12 lg:px-20"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(8,10,12,0.72)] via-[rgba(8,10,12,0.52)] to-[rgba(8,10,12,0.72)]" />
+      <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -61,15 +58,6 @@ export function Artifacts() {
                 >
                   [ {artifact.links[0].label.toUpperCase()} ]
                 </Link>
-                <button
-                  type="button"
-                  data-interactive="inspect"
-                  className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--frost)]"
-                  onClick={() => setInspected(artifact.id)}
-                  aria-haspopup="dialog"
-                >
-                  INSPECT
-                </button>
               </div>
             </article>
           ))}

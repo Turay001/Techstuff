@@ -34,7 +34,7 @@ export const company = {
     /** [OFFICE ADDRESS] */
     address: null as string | null,
   },
-  /** Supplied as 9 and awaiting final confirmation. */
+  /** Team of nine people listed on the About page. */
   teamSize: 9,
   teamSizeConfirmed: false,
   /** Production website URL. Override with VITE_SITE_URL when needed. */
@@ -56,4 +56,4 @@ export const company = {
 } as const
 
 export const legalNotice =
-  'Company registration details and legal status are pending confirmation and are not published on this site.'
+  'Company registration details are not published on this site.'

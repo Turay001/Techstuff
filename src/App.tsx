@@ -1,26 +1,30 @@
+import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import { SiteLayout } from './components/layout/SiteLayout'
-import AboutPage from './pages/AboutPage'
-import ServicesPage from './pages/ServicesPage'
-import ServiceDetailPage from './pages/ServiceDetailPage'
-import ProductsPage from './pages/ProductsPage'
-import ProductDetailPage from './pages/ProductDetailPage'
-import AcademyPage from './pages/AcademyPage'
-import CourseDetailPage from './pages/CourseDetailPage'
-import PortfolioPage from './pages/PortfolioPage'
-import PartnershipsPage from './pages/PartnershipsPage'
-import ContactPage from './pages/ContactPage'
-import FaqPage from './pages/FaqPage'
-import PrivacyPage from './pages/PrivacyPage'
-import TermsPage from './pages/TermsPage'
-import AccessibilityPage from './pages/AccessibilityPage'
-import NotFoundPage from './pages/NotFoundPage'
-import LegacyDivisionRedirect from './pages/LegacyDivisionRedirect'
+import { SiteStructuredData } from './components/seo/SiteStructuredData'
+
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'))
+const ProductsPage = lazy(() => import('./pages/ProductsPage'))
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'))
+const AcademyPage = lazy(() => import('./pages/AcademyPage'))
+const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
+const PartnershipsPage = lazy(() => import('./pages/PartnershipsPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const FaqPage = lazy(() => import('./pages/FaqPage'))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
+const TermsPage = lazy(() => import('./pages/TermsPage'))
+const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const LegacyDivisionRedirect = lazy(() => import('./pages/LegacyDivisionRedirect'))
 
 export default function App() {
   return (
     <BrowserRouter>
+      <SiteStructuredData />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route element={<SiteLayout />}>

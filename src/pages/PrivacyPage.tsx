@@ -6,8 +6,8 @@ export default function PrivacyPage() {
     <PageShell
       eyebrow="Legal"
       title="Privacy"
-      intro="This draft describes how the current TechStuff website behaves. We recommend that the owner reviews it before public launch."
-      metaDescription="Privacy information for the TechStuff website, including how contact and partnership enquiries are handled."
+      intro="How TechStuff handles information you share through this website and when you contact us."
+      metaDescription="Privacy information for the TechStuff website, including how contact and partnership enquiries are handled and what choices you have."
     >
       <div className="panel max-w-3xl space-y-6 p-6 text-sm leading-relaxed text-[var(--muted)] md:p-8">
         <p>
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           Academy payment details are shown for the specific course listed. Payment verification is handled by TechStuff Academy. Please confirm current registration and payment instructions on the Academy page before making a payment.
         </p>
         <p className="border-t border-[var(--ice-line)] pt-6 text-[var(--muted)]">
-          Owner review needed: please confirm the final privacy policy, data processors, retention periods and legal contact details before publishing. See the <Link to="/contact" className="text-[var(--cryo)] hover:text-[var(--frost)]">contact page</Link> for current channels.
+          For privacy questions, use the <Link to="/contact" className="text-[var(--cryo)] hover:text-[var(--frost)]">contact page</Link>.
         </p>
       </div>
     </PageShell>
