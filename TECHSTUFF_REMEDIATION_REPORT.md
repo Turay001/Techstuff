@@ -2,7 +2,7 @@
 
 **Date:** 8 December 2026  
 **Branch:** `fix/audit-remediation` (based on `main` at `80487e1`, merged into `main` for production)  
-**Status:** Remediation implemented, committed, pushed and locally verified. Production deployment and the Render host routing change are tracked in section 9.1.  
+**Status:** Remediation implemented, deployed and verified live. Render routing and the new Apps Script deployment are covered in sections 6.7 and 9.1.  
 **Scope:** Conversion readiness, editorial credibility, performance, WCAG 2.2 AA, responsive behaviour, SEO and production routing for the TechStuff website and the OS MasterClass registration portal.
 
 ---
@@ -317,7 +317,15 @@ After commit `d3657ab` was pushed to `main`, Render rebuilt the site (new live a
 | `/0s-masterclass` | **301** to `/index.html` - still the old dashboard Redirect |
 | `/academy` | **301** to `/index.html`, then the SPA shows `<h1>Page not found</h1>` |
 
-The deployment is current; the remaining defect is exclusively the Render Dashboard catch-all rule. Changing that rule to **Rewrite** is required before deep links and the no-slash portal URL can work.
+The Render Dashboard rules were updated on 2026-12-08 and the final live checks passed:
+
+| Request | Final live result |
+| --- | --- |
+| `/os-masterclass` | **301** to `/os-masterclass/`, then **200** portal |
+| `/0s-masterclass` | **301** to `/0s-masterclass/`, which serves the static typo stub and redirects to `/os-masterclass/` |
+| `/academy`, `/services`, `/contact` | **200** and each renders its own page (no more `Page not found`) |
+| Unknown path | **200** with the SPA `Page not found` page (soft 404; Render rules cannot set a 404 status) |
+| `/os-masterclass/` | **200**, new Apps Script endpoint requested, 0 console errors |
 
 ---
 
@@ -377,8 +385,8 @@ Until these are supplied, missing values should stay omitted/neutral rather than
 
 | Item | Status | Why |
 | --- | --- | --- |
-| Live HTTP 404 for unknown routes | **Pending host change** | The live render of unknown routes is currently a 301 to `/index.html`; the Render catch-all must be changed from Redirect to Rewrite. |
-| Production host rewrite config | **Pending dashboard/Blueprint change** | Host identified as Render. `render.yaml` now records the correct rules; they must be applied in the Dashboard or by syncing the Blueprint. |
+| Live HTTP 404 for unknown routes | **Soft 404 only** | Render now serves the SPA `Page not found` page, but Render rules cannot set an HTTP 404 status. `public/404.html` remains for hosts that support it. |
+| Production host rewrite config | **Done and verified** | Host identified as Render. The Dashboard catch-all is now a Rewrite; `render.yaml` records the same routes. |
 | Real-world LCP | **Lab estimate only** | Measured locally with throttled Chromium, not field data. |
 | Visual/screenshot review | **Not performed** | No screenshot inspection was available; verification used DOM, computed styles, axe and metrics. |
 | Portal live submission | **Not exercised** | Production Apps Script is configured; submitting would create a real registration. |
@@ -391,14 +399,12 @@ No axe serious/critical violations remain, so no unmet accessibility criterion w
 
 ## 13. Recommended follow-ups
 
-1. Apply the Render routes in `render.yaml` (or the same rules under **Settings > Redirects/Rewrites**), changing the catch-all from **Redirect** to **Rewrite** and keeping `/os-masterclass` → `/os-masterclass/` above it.
-2. Confirm `VITE_SITE_URL` and `VITE_CONTACT_EMAIL` are set in the Render environment (they are also declared in `render.yaml`); rebuild; confirm absolute sitemap/robots URLs.
-3. After the deploy, verify: `/os-masterclass/` returns 200, `/os-masterclass` and `/0s-masterclass` redirect to `/os-masterclass/`, deep links return 200 without changing the URL, and legacy redirects are 301.
-4. Confirm a real registration end-to-end with the new Apps Script deployment (the health check passed; a live submit was intentionally not created during remediation).
-5. Supply the owner facts in section 11 and update the content files; remove the corresponding rows from `TECHSTUFF_PLACEHOLDER_REGISTER.md`.
-6. Run a manual screen-reader pass (NVDA/VoiceOver) on `/`, `/contact`, `/academy` and `/os-masterclass/`.
-7. Keep an eye on homepage CLS (**0.084**, still within the 0.1 “good” threshold) if more above-fold content is added; the current shift comes from lazy-loaded below-fold sections.
-8. Consider deleting the legacy `public/os-masterclass.html` stub once host routing is confirmed; the real portal is built at `/os-masterclass/`.
+1. Confirm a real registration end-to-end with the new Apps Script deployment (the health check passed; a live submit was intentionally not created during remediation).
+2. Decide whether the soft 404 for unknown routes is acceptable on Render, or move to a host that supports a real 404 status.
+3. Supply the owner facts in section 11 and update the content files; remove the corresponding rows from `TECHSTUFF_PLACEHOLDER_REGISTER.md`.
+4. Run a manual screen-reader pass (NVDA/VoiceOver) on `/`, `/contact`, `/academy` and `/os-masterclass/`.
+5. Keep an eye on homepage CLS (**0.084**, still within the 0.1 “good” threshold) if more above-fold content is added; the current shift comes from lazy-loaded below-fold sections.
+6. Consider deleting the legacy `public/os-masterclass.html` stub once host routing is confirmed; the real portal is built at `/os-masterclass/`.
 
 ---
 
