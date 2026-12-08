@@ -307,6 +307,18 @@ The host catch-all is therefore misconfigured as a permanent redirect. It must b
 
 `render.yaml` now records the correct Render routes (specific redirects first, SPA catch-all last, catch-all type `rewrite`). Apply it through a Render Blueprint, or enter the same rules manually under **Settings > Redirects/Rewrites**. Until that host change is made, `/os-masterclass/` works but `/os-masterclass` and `/0s-masterclass` will keep landing on the not-found page.
 
+After commit `d3657ab` was pushed to `main`, Render rebuilt the site (new live asset `main-iABZq70z.js`, and the live `/_redirects` now matches the new file). Live re-check on the new build:
+
+| Request | Result |
+| --- | --- |
+| `/` | **200** - standard theme confirmed: sticky header, `main.page-bg`, 0 `<canvas>` elements, 0 console errors |
+| `/os-masterclass/` | **200** - portal title and `<h1>` load correctly |
+| `/os-masterclass` | **301** to `/index.html` - still the old dashboard Redirect |
+| `/0s-masterclass` | **301** to `/index.html` - still the old dashboard Redirect |
+| `/academy` | **301** to `/index.html`, then the SPA shows `<h1>Page not found</h1>` |
+
+The deployment is current; the remaining defect is exclusively the Render Dashboard catch-all rule. Changing that rule to **Rewrite** is required before deep links and the no-slash portal URL can work.
+
 ---
 
 ## 10. Files changed
