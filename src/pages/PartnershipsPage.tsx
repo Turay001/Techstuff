@@ -1,8 +1,8 @@
+import { Link } from 'react-router-dom'
 import { partnership } from '../content/partnerships'
 import { company } from '../content/company'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { PartnershipForm } from '../components/forms/PartnershipForm'
 
 export default function PartnershipsPage() {
   return (
@@ -12,7 +12,7 @@ export default function PartnershipsPage() {
       intro={partnership.description}
       metaDescription="Explore corporate, sponsorship, institutional, training and strategic partnership opportunities with TechStuff and our partners."
       actions={
-        <a href="#partnership-form" className="btn-primary">[ PARTNER WITH TECHSTUFF ]</a>
+        <Link to="/partnerships/enquiry" className="btn-primary">[ PARTNER WITH TECHSTUFF ]</Link>
       }
     >
       <section aria-labelledby="partnership-opportunities-heading">
@@ -50,13 +50,36 @@ export default function PartnershipsPage() {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="panel p-6 md:p-8">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-[var(--frost)] md:text-3xl">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--cryo)]">
+                Start a conversation
+              </p>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--frost)] md:text-3xl">
                 {partnership.form.heading}
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{partnership.form.intro}</p>
-              <div className="mt-7">
-                <PartnershipForm />
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                Our partnership enquiry form collects the essentials first — the type of collaboration,
+                your organisation, and an outline of the proposal — so we can respond with a considered
+                next step rather than a generic reply.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link to="/partnerships/enquiry" className="btn-primary">
+                  [ OPEN PARTNERSHIP ENQUIRY ]
+                </Link>
+                <a
+                  href={`https://wa.me/${company.phone.whatsapp}?text=${encodeURIComponent('Hello TechStuff, I would like to discuss a partnership opportunity.')}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-secondary"
+                >
+                  [ WHATSAPP US ]
+                </a>
               </div>
+              <p className="mt-5 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
+                The enquiry takes a few minutes. You can review every answer before submitting, and you
+                will receive a reference number by email. Your information is used only to respond to
+                your partnership enquiry.
+              </p>
             </div>
           </div>
           <aside className="h-fit space-y-5 lg:col-span-5">
@@ -67,13 +90,14 @@ export default function PartnershipsPage() {
                   WhatsApp {company.phone.display}
                 </a>
                 {company.email && (
-                  <a href={`mailto:${company.email}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
+                  <a href={`mailto:${company.emailHref}`} className="break-all transition-colors hover:text-[var(--frost)]">{company.email}</a>
                 )}
                 <span>{company.location.display}</span>
               </div>
             </div>
             <p className="border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
-              Nothing is submitted automatically unless a form endpoint is configured. Otherwise the form prepares an email or WhatsApp message for you to send.
+              Partnership enquiries are reviewed by the TechStuff team. If email delivery is unavailable,
+              the form gives you a clearly labelled option to send the same details from your own mail app.
             </p>
           </aside>
         </div>

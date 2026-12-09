@@ -202,6 +202,9 @@ export default function AcademyPage() {
                   <a href={featured.registrationUrl} className="btn-primary">
                     [ REGISTER NOW ]
                   </a>
+                  <Link to="/academy/enquiry" className="font-mono text-[10px] tracking-[0.12em] text-[var(--cryo)] underline decoration-[var(--ice-line)] underline-offset-4 transition-colors hover:text-[var(--frost)]">
+                    Ask a question or request support
+                  </Link>
                   <a href={featured.registrationUrl} className="font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] underline decoration-[var(--ice-line)] underline-offset-4 transition-colors hover:text-[var(--frost)]">
                     Official registration portal
                   </a>
@@ -311,11 +314,17 @@ export default function AcademyPage() {
               Reach out to TechStuff Academy for course availability, registration support or payment verification.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/academy/enquiry" className="btn-primary">[ ACADEMY ENQUIRY ]</Link>
               <a href={`https://wa.me/${company.phone.whatsapp}`} target="_blank" rel="noreferrer noopener" className="btn-secondary">
                 [ WHATSAPP ACADEMY ]
               </a>
               <Link to="/contact" className="btn-secondary">[ CONTACT PAGE ]</Link>
             </div>
+            <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
+              Use the enquiry form for course availability, registration support, payment
+              verification or a custom training request. If email delivery is unavailable, you will
+              be given a clearly labelled option to send the same details from your own mail app.
+            </p>
           </div>
         </div>
       </section>

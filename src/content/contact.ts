@@ -1,8 +1,8 @@
 export const contact = {
   eyebrow: 'Contact',
-  heading: 'Start a conversation.',
+  heading: 'How Can We Help You?',
   intro:
-    'Do you have a project in mind, a system that needs attention, a product question, or an Academy enquiry? Share what you are hoping to achieve, and we will explore the next step together.',
+    'Choose the path that best matches what you need. Each option leads to a focused request journey for the right TechStuff team, so you do not have to work out who to ask.',
   formHeading: 'Send us a message',
   formIntro:
     'Complete the form and we will help prepare your message. If a form endpoint is configured, it is submitted securely; otherwise it opens in your email app or WhatsApp so you can send it when you are ready.',

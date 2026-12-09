@@ -117,6 +117,7 @@ export default function ProductDetailPage() {
               )}
             </dl>
             <Link to="/contact" className="btn-primary mt-6 w-full">[ ASK ABOUT THIS PRODUCT ]</Link>
+            <Link to="/request-product" className="btn-secondary mt-3 w-full">[ REQUEST A PRODUCT ]</Link>
           </div>
           <p className="border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
             Product status is shown exactly as configured. A product described here is not necessarily publicly available.

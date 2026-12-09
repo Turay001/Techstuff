@@ -10,6 +10,12 @@ const check = (name, condition, detail = '') => {
   if (!condition) issues.push(`${name}${detail ? ` — ${detail}` : ''}`)
 }
 
+// Accept the journey "leave without submitting" confirmation and beforeunload
+// prompts so navigation between sections can continue.
+page.on('dialog', (dialog) => {
+  void dialog.accept()
+})
+
 // --- Home experience ---
 await page.goto(base + '/', { waitUntil: 'networkidle' })
 await page.waitForTimeout(1200)
@@ -32,66 +38,130 @@ if (await themeToggle.count()) {
   await page.waitForTimeout(200)
 }
 
-// --- Contact form validation + handoff ---
+// --- Contact portal ---
 await page.goto(base + '/contact', { waitUntil: 'networkidle' })
 await page.waitForTimeout(600)
-await page.getByRole('button', { name: '[ PREPARE MESSAGE ]' }).click()
-await page.waitForTimeout(300)
-const invalidCount = await page.locator('[aria-invalid="true"]').count()
-check('contact empty submit flags required fields', invalidCount === 3, `aria-invalid=${invalidCount}`)
-const focused = await page.evaluate(() => document.activeElement?.id)
-check('contact focus moves to first invalid field', focused === 'fullName', `focused=${focused}`)
-const errorCount = await page.locator('[id$="-error"]').count()
-check('contact renders inline error messages', errorCount === 3, `errors=${errorCount}`)
+const contactHeading = (await page.locator('h1').first().innerText().catch(() => '')).trim()
+check('contact uses the portal heading', contactHeading === 'How Can We Help You?', contactHeading)
+const portalLinks = await page.locator('section[aria-labelledby="contact-options-heading"] a').evaluateAll((links) =>
+  links.map((link) => ({ text: link.textContent?.trim() ?? '', href: link.getAttribute('href') ?? '' })),
+)
+for (const journey of [
+  '/request-product',
+  '/request-service',
+  '/academy/enquiry',
+  '/partnerships/enquiry',
+]) {
+  check(`contact exposes ${journey}`, portalLinks.some((link) => link.href === journey))
+}
+const whatsappPortal = portalLinks.find((link) => link.href.includes('wa.me/23274260405'))
+check('contact WhatsApp option prefills the number', Boolean(whatsappPortal))
+check(
+  'contact WhatsApp option prefills a greeting',
+  Boolean(whatsappPortal && /%20|Hello|text=/.test(whatsappPortal.href)),
+  whatsappPortal?.href.slice(0, 90),
+)
+const displayEmail = await page
+  .locator('a', { hasText: 'kynxjones@gmail.com' })
+  .first()
+  .getAttribute('href')
+  .catch(() => null)
+check(
+  'support email is displayed and routes to the monitored inbox',
+  displayEmail === 'mailto:kynxjones@gmail.com',
+  displayEmail ?? 'missing',
+)
+const floatingCards = await page
+  .locator('section[aria-labelledby="contact-options-heading"] .panel')
+  .count()
+check('contact options render as floating cards', floatingCards >= 6, `cards=${floatingCards}`)
 
+// --- Product request uses the same percentage-only progress pattern ---
+await page.goto(base + '/request-product', { waitUntil: 'networkidle' })
+await page.waitForTimeout(500)
+const productProgress = page.getByRole('progressbar', { name: 'Request completion' })
+check('product request shows a percentage progress bar', (await productProgress.count()) === 1)
+const productInitialProgress = Number(await productProgress.getAttribute('aria-valuenow'))
+check('product request progress starts at 0%', productInitialProgress === 0, `${productInitialProgress}%`)
+const productStepCount = await page.getByText(/STEP\s+0?\d+\s*\/\s*0?\d+/i).count()
+check('product request hides the step count', productStepCount === 0)
+
+// --- Service journey validation + progress ---
+await page.goto(base + '/request-service', { waitUntil: 'networkidle' })
+await page.waitForTimeout(600)
+const serviceHeading = (await page.locator('h1').first().innerText().catch(() => '')).trim()
+check('service journey loads', /Tell us what you need/i.test(serviceHeading), serviceHeading)
+const serviceProgress = page.getByRole('progressbar', { name: 'Request completion' })
+check('service journey shows a percentage progress bar', (await serviceProgress.count()) === 1)
+const initialProgress = Number(await serviceProgress.getAttribute('aria-valuenow'))
+check('service progress starts at 0%', initialProgress === 0, `${initialProgress}%`)
+const stepCountVisible = await page.getByText(/STEP\s+0?\d+\s*\/\s*0?\d+/i).count()
+check('service journey hides the step count', stepCountVisible === 0)
+await page.getByRole('button', { name: '[ CONTINUE ]' }).click()
+await page.waitForTimeout(300)
+const serviceInvalid = await page.locator('[aria-invalid="true"]').count()
+check('service journey flags a missing service', serviceInvalid >= 1, `aria-invalid=${serviceInvalid}`)
+const serviceFocused = await page.evaluate(() => document.activeElement?.id)
+check('service journey focuses the first invalid field', serviceFocused === 'serviceCategory', `focused=${serviceFocused}`)
+const serviceError = await page.locator('#serviceCategory-error').textContent().catch(() => '')
+check('service journey renders an inline error', Boolean(serviceError?.trim()), serviceError?.trim())
+await page.getByRole('radio', { name: /Website Development/i }).check()
+const selectedProgress = Number(await serviceProgress.getAttribute('aria-valuenow'))
+check(
+  'service progress increases when a field is answered',
+  selectedProgress > initialProgress,
+  `${initialProgress}% -> ${selectedProgress}%`,
+)
+await page.getByRole('button', { name: '[ CONTINUE ]' }).click()
+await page.waitForTimeout(400)
+check('service journey advances to requirement', /Tell us about the requirement/i.test(await page.locator('h2').first().innerText()))
+await page.fill('#description', 'Automated QA walkthrough of the service request journey requirements.')
+await page.getByRole('button', { name: '[ CONTINUE ]' }).click()
+await page.waitForTimeout(300)
+check('service journey reaches uploads', (await page.getByRole('button', { name: '[ BROWSE FILES ]' }).count()) === 1)
+await page.getByRole('button', { name: '[ CONTINUE ]' }).click()
+await page.waitForTimeout(300)
+await page.getByRole('button', { name: '[ CONTINUE ]' }).click()
+await page.waitForTimeout(300)
 await page.fill('#fullName', 'QA Tester')
 await page.fill('#email', 'qa@example.com')
-await page.fill('#message', 'This is an automated QA message. Please ignore.')
-const popupPromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null)
-await page.getByRole('button', { name: '[ PREPARE MESSAGE ]' }).click()
-const popup = await popupPromise
-await page.waitForTimeout(500)
-const status = await page.getByRole('status').textContent().catch(() => '')
-check('contact form explains handoff', /Nothing is submitted/i.test(status ?? ''), status?.trim())
-if (/whatsapp/i.test(status ?? '')) {
-  if (popup) {
-    const url = popup.url()
-    check('contact handoff opens WhatsApp', /whatsapp\.com/.test(url) && url.includes('23274260405'), url.slice(0, 80))
-    await popup.close()
-  } else {
-    check('contact handoff opens WhatsApp', false, 'no popup opened')
-  }
-} else {
-  check('contact handoff opens email client', /email app/i.test(status ?? ''), status?.trim())
-}
+await page.fill('#phone', '076123456')
+await page.getByRole('button', { name: '[ CONTINUE ]' }).click()
+await page.waitForTimeout(400)
+const serviceSubmit = page.getByRole('button', { name: /\[ SUBMIT SERVICE REQUEST \]/ })
+check('service journey reaches review with a submit action', (await serviceSubmit.count()) === 1)
 
-// --- Partnership form validation + handoff ---
+// --- Partnership CTA replaces the inline form ---
 await page.goto(base + '/partnerships', { waitUntil: 'networkidle' })
 await page.waitForTimeout(600)
-await page.getByRole('button', { name: '[ PREPARE ENQUIRY ]' }).click()
-await page.waitForTimeout(300)
-const partnerInvalid = await page.locator('[aria-invalid="true"]').count()
-check('partnership empty submit flags required fields', partnerInvalid === 4, `aria-invalid=${partnerInvalid}`)
-await page.fill('#organizationName', 'QA Org')
-await page.fill('#contactName', 'QA Tester')
-await page.fill('#email', 'qa@example.com')
-await page.fill('#proposal', 'Automated QA collaboration proposal.')
-const partnerPopupPromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null)
-await page.getByRole('button', { name: '[ PREPARE ENQUIRY ]' }).click()
-const partnerPopup = await partnerPopupPromise
-await page.waitForTimeout(500)
-const partnerStatus = await page.getByRole('status').textContent().catch(() => '')
-check('partnership form explains handoff', /Nothing is submitted/i.test(partnerStatus ?? ''), partnerStatus?.trim())
-if (/whatsapp/i.test(partnerStatus ?? '')) {
-  if (partnerPopup) {
-    check('partnership handoff opens WhatsApp', /whatsapp\.com/.test(partnerPopup.url()) && partnerPopup.url().includes('23274260405'), partnerPopup.url().slice(0, 80))
-    await partnerPopup.close()
-  } else {
-    check('partnership handoff opens WhatsApp', false, 'no popup opened')
-  }
-} else {
-  check('partnership handoff opens email client', /email app/i.test(partnerStatus ?? ''), partnerStatus?.trim())
-}
+const partnershipCta = page.getByRole('link', { name: /\[ OPEN PARTNERSHIP ENQUIRY \]/ })
+check('partnership page links to the full enquiry journey', (await partnershipCta.count()) === 1)
+const partnershipCtaHref = await partnershipCta.getAttribute('href').catch(() => null)
+check('partnership CTA targets /partnerships/enquiry', partnershipCtaHref === '/partnerships/enquiry', partnershipCtaHref ?? '')
+check(
+  'partnership page no longer renders the inline form',
+  (await page.getByRole('button', { name: '[ PREPARE ENQUIRY ]' }).count()) === 0,
+)
+await page.goto(base + '/partnerships/enquiry', { waitUntil: 'networkidle' })
+await page.waitForTimeout(600)
+check(
+  'partnership journey loads',
+  /explore what we can build together/i.test(await page.locator('h1').first().innerText()),
+)
+
+// --- Academy CTA to the enquiry journey ---
+await page.goto(base + '/academy', { waitUntil: 'networkidle' })
+await page.waitForTimeout(600)
+check(
+  'Academy page links to the enquiry journey',
+  (await page.getByRole('link', { name: /\[ ACADEMY ENQUIRY \]/ }).count()) === 1,
+)
+await page.goto(base + '/academy/enquiry', { waitUntil: 'networkidle' })
+await page.waitForTimeout(600)
+check(
+  'Academy journey loads',
+  /find the right programme/i.test(await page.locator('h1').first().innerText()),
+)
 
 // --- Mobile navigation ---
 await page.setViewportSize({ width: 390, height: 844 })

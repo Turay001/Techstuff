@@ -53,6 +53,41 @@ export default function ProductsPage() {
         ))}
       </div>
 
+      <section
+        className="panel mt-14 p-6 md:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8"
+        aria-labelledby="product-sourcing-heading"
+      >
+        <div className="max-w-2xl">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--cryo)]">
+            Product sourcing
+          </p>
+          <h2
+            id="product-sourcing-heading"
+            className="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-[var(--frost)] md:text-3xl"
+          >
+            Need something that is not listed?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+            Tell us what you are looking for — a laptop, phone, network device, accessory or
+            software licence. You do not need a model number or technical specification. Describe
+            the need in your own words, add a photo or document if you have one, and our team will
+            check availability and prepare a quotation.
+          </p>
+          <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
+            Budget and reference files are optional. Requests are private and are reviewed by the
+            TechStuff team only.
+          </p>
+        </div>
+        <div className="mt-6 flex shrink-0 flex-wrap gap-3 lg:mt-0">
+          <Link to="/request-product" className="btn-primary">
+            [ REQUEST A PRODUCT ]
+          </Link>
+          <Link to="/contact" className="btn-secondary">
+            [ ASK A QUESTION ]
+          </Link>
+        </div>
+      </section>
+
       <section className="mt-20" aria-labelledby="future-products-heading">
         <SectionHeading
           id="future-products-heading"

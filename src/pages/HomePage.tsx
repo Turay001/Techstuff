@@ -31,7 +31,7 @@ export default function HomePage() {
           <p>{company.tagline}</p>
           <p>{company.description}</p>
           <p>WhatsApp: {company.phone.display}</p>
-          {company.email ? <p><a href={`mailto:${company.email}`}>{company.email}</a></p> : null}
+          {company.email ? <p><a href={`mailto:${company.emailHref}`}>{company.email}</a></p> : null}
         </div>
       </noscript>
     </div>

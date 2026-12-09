@@ -1,59 +1,85 @@
-# Render Blueprint for the TechStuff static site.
+# Render Blueprint for the TechStuff website and product request desk.
 #
-# techstuff.tech is hosted on Render. Render does not read public/_redirects,
-# so the production routes below are the source of truth for deep links,
-# the OS MasterClass portal and legacy redirects.
+# The site is served by a small Node/Express API that also stores product
+# requests, private uploads and admin sessions. The Express app handles the
+# legacy redirects and the SPA fallback previously listed as Render routes.
 #
 # If this Render service was created from the Dashboard rather than from a
-# Blueprint, apply the same rules under Settings > Redirects/Rewrites.
-# Do not create a second service just to use this file. If the existing
-# service has a different name, change `name` below before syncing.
+# Blueprint, apply the same values under Settings. Do not create a second
+# service just to use this file. If the existing service has a different name,
+# change `name` below before syncing.
+#
+# The disk is required: the SQLite database and private uploads live in
+# /var/data and must survive deploys/restarts.
 
 services:
   - type: web
     name: techstuff
-    runtime: static
+    runtime: node
+    plan: starter
     buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+
+      # Public site build values (inlined into the Vite bundle).
       - key: VITE_SITE_URL
         value: https://techstuff.tech
-      - key: VITE_CONTACT_EMAIL
-        value: techstuff.tech@gmail.com
-    routes:
-      # Portal: serve the built static page at the trailing-slash URL.
-      - type: redirect
-        source: /os-masterclass
-        destination: /os-masterclass/
-      # Common typo: a zero instead of the letter "o".
-      - type: redirect
-        source: /0s-masterclass
-        destination: /os-masterclass/
-      - type: redirect
-        source: /0s-masterclass/*
-        destination: /os-masterclass/
-      # Legacy Academy URL.
-      - type: redirect
-        source: /academy/os-masterclass
-        destination: /os-masterclass/
 
-      # Legacy site paths.
-      - type: redirect
-        source: /divisions
-        destination: /services
-      - type: redirect
-        source: /divisions/*
-        destination: /services
-      - type: redirect
-        source: /projects
-        destination: /portfolio
-      - type: redirect
-        source: /shop
-        destination: /products
+      # Browser origin used for same-origin checks on admin mutations and for
+      # links in notification emails. Must match the address staff use.
+      - key: APP_ORIGIN
+        value: https://techstuff.tech
 
-      # SPA fallback. Must be a Rewrite so the browser keeps the requested
-      # path and React Router can render it. A Redirect here would send every
-      # deep link to /index.html and show the homepage instead.
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      # SQLite database and private uploads. Keep on the persistent disk.
+      - key: DATA_DIR
+        value: /var/data
+
+      # Render terminates TLS and forwards the client IP.
+      - key: TRUST_PROXY
+        value: "1"
+
+      # First-run admin bootstrap. It only creates an account when the
+      # admin_users table is empty. The password must be at least 10 characters.
+      # Set these in the Render dashboard; do not commit real values.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_NAME
+        value: TechStuff Admin
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      # Optional notifications. Requests are always stored even when these
+      # are blank or the providers fail.
+      - key: ADMIN_NOTIFICATION_EMAILS
+        sync: false
+      - key: JOURNEY_NOTIFICATION_EMAIL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFICATION_FROM_EMAIL
+        sync: false
+      - key: NOTIFICATION_WEBHOOK_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+
+      # Optional AI document review. Leave blank to disable it; manual uploads
+      # and requests continue to work.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+
+    disk:
+      name: techstuff-data
+      mountPath: /var/data
+      sizeGB: 1

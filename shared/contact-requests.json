@@ -1,0 +1,916 @@
+{
+  "version": 1,
+  "attachments": {
+    "maxFiles": 5,
+    "maxFileSizeBytes": 10485760,
+    "allowedExtensions": ["pdf", "png", "jpg", "jpeg", "webp", "doc", "docx", "xls", "xlsx", "csv", "txt"],
+    "accept": ".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.csv,.txt"
+  },
+  "currencies": [
+    { "id": "NLE", "label": "NLe", "name": "Sierra Leonean Leone" },
+    { "id": "USD", "label": "USD", "name": "United States Dollar" }
+  ],
+  "statuses": [
+    { "id": "new", "label": "New / unopened" },
+    { "id": "in-review", "label": "In review" },
+    { "id": "awaiting-client", "label": "Awaiting client" },
+    { "id": "in-progress", "label": "In progress" },
+    { "id": "resolved", "label": "Resolved" },
+    { "id": "closed", "label": "Closed" }
+  ],
+  "journeys": {
+    "service": {
+      "id": "service",
+      "label": "Service Request",
+      "eyebrow": "Technical services",
+      "title": "Tell us what you need.",
+      "intro": "Whether something needs building, fixing, installing or improving, describe the situation in your own words. We will review it and come back with a practical next step.",
+      "metaTitle": "Service Request | TechStuff",
+      "metaDescription": "Request website development, software, IT support, computer repair, operating system installation, networking, graphics, automation or AI services from TechStuff.",
+      "referencePrefix": "TS-SR",
+      "subjectPrefix": "[SERVICE REQUEST]",
+      "subjectField": "serviceCategory",
+      "theme": "service",
+      "kicker": "Technical intake",
+      "steps": [
+        {
+          "id": "service",
+          "label": "Service",
+          "description": "Choose an area",
+          "title": "What can we help you with?",
+          "intro": "Choose the service closest to your need. You can explain the details in the next step.",
+          "fields": [
+            {
+              "id": "serviceCategory",
+              "label": "Service needed",
+              "type": "cards",
+              "required": true,
+              "options": [
+                { "id": "website-development", "label": "Website Development", "description": "Business sites, institutional platforms and web presence." },
+                { "id": "software-development", "label": "Software Development", "description": "Custom tools, portals, APIs and internal systems." },
+                { "id": "it-support", "label": "IT Support", "description": "Troubleshooting, software setup and everyday technical help." },
+                { "id": "computer-repair", "label": "Computer Repair", "description": "Diagnostics, hardware faults and device recovery." },
+                { "id": "os-installation", "label": "Operating System Installation", "description": "Windows, Linux, dual-boot and post-install setup." },
+                { "id": "networking", "label": "Networking", "description": "Office connectivity, Wi-Fi, cabling and network setup." },
+                { "id": "graphics-branding", "label": "Graphics & Branding", "description": "Visual identity, design assets and communication materials." },
+                { "id": "automation", "label": "Automation", "description": "Repeatable workflows, integrations and process improvement." },
+                { "id": "ai-solutions", "label": "AI Solutions", "description": "Practical AI features, assistants and intelligent tools." },
+                { "id": "google-business-profile", "label": "Google Business Profile", "description": "Setup, verification and improvement of your business listing." },
+                { "id": "other", "label": "Other Technical Service", "description": "Something else that needs technical attention." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "requirement",
+          "label": "Requirement",
+          "description": "Details and context",
+          "title": "Tell us about the requirement.",
+          "intro": "A short, plain-language description is enough. The questions below change to match the service you selected.",
+          "fields": [
+            {
+              "id": "description",
+              "label": "Describe what you need",
+              "type": "textarea",
+              "required": true,
+              "minLength": 10,
+              "rows": 6,
+              "width": "full",
+              "placeholder": "What needs to be built, fixed, installed or improved? Include anything that will help us understand the situation.",
+              "hint": "Avoid sharing passwords or sensitive account details in this form."
+            },
+            {
+              "id": "organisation",
+              "label": "Business or organisation name",
+              "type": "text",
+              "width": "half",
+              "placeholder": "Optional",
+              "showIf": { "field": "serviceCategory", "in": ["website-development", "software-development", "it-support", "networking", "graphics-branding", "automation", "ai-solutions", "google-business-profile"] }
+            },
+            {
+              "id": "websiteType",
+              "label": "Type of website",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a type",
+              "options": [
+                { "id": "business-website", "label": "Business website" },
+                { "id": "institutional-website", "label": "Institutional website" },
+                { "id": "ecommerce", "label": "Online shop" },
+                { "id": "web-application", "label": "Web application or portal" },
+                { "id": "portfolio", "label": "Portfolio or personal site" },
+                { "id": "redesign", "label": "Redesign of an existing site" },
+                { "id": "not-sure", "label": "Not sure yet" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["website-development"] }
+            },
+            {
+              "id": "projectPurpose",
+              "label": "Purpose of the website",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "What should the website help you achieve?",
+              "showIf": { "field": "serviceCategory", "in": ["website-development"] }
+            },
+            {
+              "id": "pageCount",
+              "label": "Approximate number of pages",
+              "type": "number",
+              "width": "half",
+              "min": 1,
+              "max": 10000,
+              "placeholder": "e.g. 8",
+              "showIf": { "field": "serviceCategory", "in": ["website-development"] }
+            },
+            {
+              "id": "existingWebsite",
+              "label": "Existing website URL",
+              "type": "url",
+              "width": "half",
+              "placeholder": "https://",
+              "showIf": { "field": "serviceCategory", "in": ["website-development", "graphics-branding", "google-business-profile"] }
+            },
+            {
+              "id": "features",
+              "label": "Required features",
+              "type": "checkboxes",
+              "width": "full",
+              "hint": "Select any that apply. You can add more detail in the description.",
+              "options": [
+                { "id": "contact-forms", "label": "Contact forms" },
+                { "id": "payments", "label": "Online payments" },
+                { "id": "blog-news", "label": "News or blog" },
+                { "id": "user-accounts", "label": "User accounts" },
+                { "id": "dashboard", "label": "Admin dashboard" },
+                { "id": "booking", "label": "Bookings or appointments" },
+                { "id": "multilingual", "label": "Multiple languages" },
+                { "id": "search", "label": "Search" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["website-development", "software-development"] }
+            },
+            {
+              "id": "referenceWebsites",
+              "label": "Reference websites or examples",
+              "type": "textarea",
+              "rows": 2,
+              "width": "full",
+              "placeholder": "Describe the style or features, or paste links.",
+              "showIf": { "field": "serviceCategory", "in": ["website-development", "graphics-branding"] }
+            },
+            {
+              "id": "preferredTechnology",
+              "label": "Preferred technology, if known",
+              "type": "text",
+              "width": "half",
+              "placeholder": "Optional — e.g. WordPress, React, Python",
+              "showIf": { "field": "serviceCategory", "in": ["website-development", "software-development"] }
+            },
+            {
+              "id": "softwareType",
+              "label": "Type of software",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a type",
+              "options": [
+                { "id": "web-application", "label": "Web application" },
+                { "id": "mobile-app", "label": "Mobile application" },
+                { "id": "desktop-app", "label": "Desktop application" },
+                { "id": "api-integration", "label": "API or integration" },
+                { "id": "internal-tool", "label": "Internal business tool" },
+                { "id": "other", "label": "Other" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["software-development"] }
+            },
+            {
+              "id": "platforms",
+              "label": "Platforms or systems involved",
+              "type": "text",
+              "width": "half",
+              "placeholder": "e.g. web browser, Windows, Android",
+              "showIf": { "field": "serviceCategory", "in": ["software-development"] }
+            },
+            {
+              "id": "users",
+              "label": "Approximate number of users",
+              "type": "number",
+              "width": "half",
+              "min": 1,
+              "max": 10000000,
+              "placeholder": "e.g. 25",
+              "showIf": { "field": "serviceCategory", "in": ["software-development", "networking", "automation", "ai-solutions"] }
+            },
+            {
+              "id": "existingSystem",
+              "label": "Existing system or tools",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "What is in place now?",
+              "showIf": { "field": "serviceCategory", "in": ["software-development", "automation", "ai-solutions"] }
+            },
+            {
+              "id": "problemNature",
+              "label": "Nature of the problem",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select the closest match",
+              "options": [
+                { "id": "not-starting", "label": "Device will not start" },
+                { "id": "slow", "label": "Slow or unstable" },
+                { "id": "software-error", "label": "Software error" },
+                { "id": "hardware-fault", "label": "Suspected hardware fault" },
+                { "id": "virus", "label": "Virus or security concern" },
+                { "id": "network", "label": "Network or internet problem" },
+                { "id": "other", "label": "Other" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["it-support", "computer-repair"] }
+            },
+            {
+              "id": "deviceType",
+              "label": "Device type",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a device",
+              "options": [
+                { "id": "laptop", "label": "Laptop" },
+                { "id": "desktop", "label": "Desktop computer" },
+                { "id": "tablet", "label": "Tablet" },
+                { "id": "phone", "label": "Phone" },
+                { "id": "printer", "label": "Printer" },
+                { "id": "other", "label": "Other device" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["computer-repair", "os-installation"] }
+            },
+            {
+              "id": "deviceMakeModel",
+              "label": "Manufacturer and model",
+              "type": "text",
+              "width": "half",
+              "placeholder": "e.g. HP EliteBook 840 G8",
+              "showIf": { "field": "serviceCategory", "in": ["computer-repair", "os-installation"] }
+            },
+            {
+              "id": "powersOn",
+              "label": "Does the device power on?",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an answer",
+              "options": [
+                { "id": "yes", "label": "Yes" },
+                { "id": "no", "label": "No" },
+                { "id": "sometimes", "label": "Sometimes" },
+                { "id": "not-sure", "label": "Not sure" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["computer-repair"] }
+            },
+            {
+              "id": "deviceCondition",
+              "label": "Device condition",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a condition",
+              "options": [
+                { "id": "good", "label": "Good" },
+                { "id": "fair", "label": "Fair" },
+                { "id": "damaged", "label": "Physically damaged" },
+                { "id": "not-sure", "label": "Not sure" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["computer-repair"] }
+            },
+            {
+              "id": "errorMessages",
+              "label": "Error messages shown",
+              "type": "textarea",
+              "rows": 2,
+              "width": "full",
+              "placeholder": "Paste or describe any error message exactly as it appears.",
+              "showIf": { "field": "serviceCategory", "in": ["it-support", "computer-repair"] }
+            },
+            {
+              "id": "troubleshootingAttempted",
+              "label": "Troubleshooting already attempted",
+              "type": "textarea",
+              "rows": 2,
+              "width": "full",
+              "placeholder": "What have you already tried?",
+              "showIf": { "field": "serviceCategory", "in": ["it-support", "computer-repair"] }
+            },
+            {
+              "id": "operatingSystem",
+              "label": "Operating system",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an option",
+              "options": [
+                { "id": "windows-11", "label": "Windows 11" },
+                { "id": "windows-10", "label": "Windows 10" },
+                { "id": "linux", "label": "Linux" },
+                { "id": "dual-boot", "label": "Windows and Linux (dual-boot)" },
+                { "id": "other", "label": "Other" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["os-installation"] }
+            },
+            {
+              "id": "dataBackup",
+              "label": "Do you need data backed up first?",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an answer",
+              "options": [
+                { "id": "yes", "label": "Yes" },
+                { "id": "no", "label": "No" },
+                { "id": "advice", "label": "I need advice" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["os-installation"] }
+            },
+            {
+              "id": "siteType",
+              "label": "Site or environment type",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a site type",
+              "options": [
+                { "id": "office", "label": "Office" },
+                { "id": "school", "label": "School or campus" },
+                { "id": "home", "label": "Home" },
+                { "id": "public-space", "label": "Public or shared space" },
+                { "id": "other", "label": "Other" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["networking"] }
+            },
+            {
+              "id": "coverageArea",
+              "label": "Coverage or capacity needed",
+              "type": "text",
+              "width": "half",
+              "placeholder": "e.g. two floors, 30 users, outdoor area",
+              "showIf": { "field": "serviceCategory", "in": ["networking"] }
+            },
+            {
+              "id": "currentSetup",
+              "label": "Current network setup",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "What equipment or internet connection is in place now?",
+              "showIf": { "field": "serviceCategory", "in": ["networking"] }
+            },
+            {
+              "id": "projectType",
+              "label": "Design project type",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a project type",
+              "options": [
+                { "id": "brand-identity", "label": "Brand identity" },
+                { "id": "logo", "label": "Logo design" },
+                { "id": "graphics", "label": "Graphics and marketing materials" },
+                { "id": "ui-design", "label": "Product or interface design" },
+                { "id": "other", "label": "Other" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["graphics-branding"] }
+            },
+            {
+              "id": "brandAssets",
+              "label": "Existing brand assets",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an option",
+              "options": [
+                { "id": "complete", "label": "Logo and guidelines exist" },
+                { "id": "some", "label": "Some assets exist" },
+                { "id": "none", "label": "Starting from scratch" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["graphics-branding"] }
+            },
+            {
+              "id": "stylePreferences",
+              "label": "Style preferences",
+              "type": "textarea",
+              "rows": 2,
+              "width": "full",
+              "placeholder": "Colours, moods, references or things to avoid.",
+              "showIf": { "field": "serviceCategory", "in": ["graphics-branding"] }
+            },
+            {
+              "id": "currentWorkflow",
+              "label": "Current workflow",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "Describe the task or process as it works today.",
+              "showIf": { "field": "serviceCategory", "in": ["automation", "ai-solutions"] }
+            },
+            {
+              "id": "desiredAutomation",
+              "label": "What would you like automated or improved?",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "Describe the ideal outcome.",
+              "showIf": { "field": "serviceCategory", "in": ["automation", "ai-solutions"] }
+            },
+            {
+              "id": "businessName",
+              "label": "Business name",
+              "type": "text",
+              "width": "half",
+              "placeholder": "Name shown on the listing",
+              "showIf": { "field": "serviceCategory", "in": ["google-business-profile"] }
+            },
+            {
+              "id": "businessCategory",
+              "label": "Business category",
+              "type": "text",
+              "width": "half",
+              "placeholder": "e.g. electronics retailer, school, consultancy",
+              "showIf": { "field": "serviceCategory", "in": ["google-business-profile"] }
+            },
+            {
+              "id": "businessLocation",
+              "label": "Business location",
+              "type": "text",
+              "width": "half",
+              "placeholder": "Area, town or address",
+              "showIf": { "field": "serviceCategory", "in": ["google-business-profile"] }
+            },
+            {
+              "id": "existingListing",
+              "label": "Is there an existing listing?",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an answer",
+              "options": [
+                { "id": "yes", "label": "Yes, it needs improvement" },
+                { "id": "no", "label": "No, start a new one" },
+                { "id": "not-sure", "label": "Not sure" }
+              ],
+              "showIf": { "field": "serviceCategory", "in": ["google-business-profile"] }
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "label": "Files",
+          "description": "Supporting material",
+          "title": "Add supporting files, if you have any.",
+          "intro": "Photos of a faulty device, screenshots, error messages, a brief or a specification document can help us understand the request faster.",
+          "upload": true,
+          "fields": [
+            {
+              "id": "referenceLinks",
+              "label": "Reference links",
+              "type": "textarea",
+              "rows": 2,
+              "width": "full",
+              "placeholder": "Optional — paste any relevant links, one per line."
+            }
+          ]
+        },
+        {
+          "id": "project",
+          "label": "Project",
+          "description": "Budget and timing",
+          "title": "Budget, timing and priority.",
+          "intro": "These details are optional. They help us respond with a useful, realistic proposal.",
+          "fields": [
+            {
+              "id": "estimatedBudget",
+              "label": "Estimated budget",
+              "type": "number",
+              "width": "half",
+              "min": 0,
+              "placeholder": "Leave blank if you would like advice"
+            },
+            {
+              "id": "currency",
+              "label": "Currency",
+              "type": "select",
+              "width": "half",
+              "default": "NLE",
+              "options": [
+                { "id": "NLE", "label": "NLe — Sierra Leonean Leone" },
+                { "id": "USD", "label": "USD — United States Dollar" }
+              ]
+            },
+            {
+              "id": "timeline",
+              "label": "Expected timeline",
+              "type": "select",
+              "width": "half",
+              "placeholder": "No preference",
+              "options": [
+                { "id": "asap", "label": "As soon as possible" },
+                { "id": "within-one-week", "label": "Within one week" },
+                { "id": "within-one-month", "label": "Within one month" },
+                { "id": "one-to-three-months", "label": "One to three months" },
+                { "id": "flexible", "label": "Flexible" }
+              ]
+            },
+            {
+              "id": "priority",
+              "label": "Project priority",
+              "type": "select",
+              "width": "half",
+              "default": "standard",
+              "options": [
+                { "id": "urgent", "label": "Urgent" },
+                { "id": "high", "label": "High" },
+                { "id": "standard", "label": "Standard" },
+                { "id": "low", "label": "Low — exploring options" }
+              ]
+            },
+            {
+              "id": "additionalRequirements",
+              "label": "Additional requirements",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "Anything else we should know before reviewing the request?"
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "label": "Contact",
+          "description": "How we reach you",
+          "title": "How should we contact you?",
+          "intro": "We use these details only to review your request and respond. Your information is not published.",
+          "fields": [
+            { "id": "fullName", "label": "Full name", "type": "text", "required": true, "width": "half", "autoComplete": "name" },
+            { "id": "organization", "label": "Organization / company", "type": "text", "width": "half", "autoComplete": "organization", "placeholder": "Optional" },
+            { "id": "email", "label": "Email address", "type": "email", "required": true, "width": "half", "autoComplete": "email", "placeholder": "you@example.com" },
+            { "id": "phone", "label": "Phone number", "type": "tel", "required": true, "width": "half", "autoComplete": "tel", "placeholder": "+232 ...", "hint": "Sierra Leone: 076 123456 or +232 76 123456." },
+            { "id": "location", "label": "Location", "type": "text", "width": "full", "autoComplete": "address-level2", "placeholder": "Area, town or city" },
+            {
+              "id": "contactPreference",
+              "label": "Preferred contact method",
+              "type": "select",
+              "required": true,
+              "width": "half",
+              "default": "whatsapp",
+              "options": [
+                { "id": "phone", "label": "Phone call" },
+                { "id": "whatsapp", "label": "WhatsApp" },
+                { "id": "email", "label": "Email" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "description": "Check and submit",
+          "title": "Review your service request.",
+          "intro": "Check the details below before submitting. You can edit any section without losing the rest of the request.",
+          "review": true,
+          "fields": []
+        }
+      ],
+      "confirmation": {
+        "heading": "Your service request has been received.",
+        "body": "Thank you for contacting TechStuff. Our team will review the request and respond with feedback, clarifying questions or a practical next step.",
+        "nextSteps": [
+          "We review the request and any supporting files you uploaded.",
+          "We may contact you to clarify the requirement or arrange a short discussion.",
+          "We respond with scope, timing and next steps."
+        ]
+      },
+      "aside": {
+        "heading": "How this works",
+        "points": [
+          "Describe the situation in everyday language. Technical detail is helpful, but not required.",
+          "The questions adapt to the service you choose.",
+          "Uploads are optional. Photos and screenshots often save time.",
+          "Budget and timing are optional and never a condition of submitting."
+        ],
+        "privacy": "Your request and files are stored privately and are only available to the TechStuff team. They are never published on the website."
+      }
+    },
+    "academy": {
+      "id": "academy",
+      "label": "Academy Enquiry",
+      "eyebrow": "TechStuff Academy",
+      "title": "Let's find the right programme for you.",
+      "intro": "Tell us what you would like to learn and how you prefer to learn. Our Academy team will help you choose a programme and understand the next registration step.",
+      "metaTitle": "Academy Enquiry | TechStuff Academy",
+      "metaDescription": "Enquire about TechStuff Academy programmes, including the OS Installation MasterClass, AI literacy, web development, networking and digital skills.",
+      "referencePrefix": "TS-AE",
+      "subjectPrefix": "[ACADEMY ENQUIRY]",
+      "subjectField": "course",
+      "theme": "academy",
+      "kicker": "Learning with TechStuff",
+      "steps": [
+        {
+          "id": "course",
+          "label": "Programme",
+          "description": "Choose a course",
+          "title": "Which programme are you interested in?",
+          "intro": "Choose a programme below. If you are not sure yet, select the general enquiry option and we will guide you.",
+          "fields": [
+            {
+              "id": "course",
+              "label": "Programme of interest",
+              "type": "cards",
+              "required": true,
+              "options": [
+                { "id": "os-installation-masterclass", "label": "OS Installation MasterClass", "description": "Flagship hands-on programme covering Windows, Linux, dual-boot and recovery." },
+                { "id": "ai-literacy", "label": "AI Literacy Programme", "description": "A practical introduction to using artificial intelligence responsibly." },
+                { "id": "ai-workflow-automation-masterclass", "label": "AI Workflow Automation MasterClass", "description": "Applying AI tools and automation to practical workflows." },
+                { "id": "web-development-training", "label": "Web Development Training", "description": "Foundations of building for the web, from HTML to project practice." },
+                { "id": "computer-maintenance", "label": "Computer Maintenance", "description": "Hardware basics, preventive maintenance and practical repair." },
+                { "id": "networking", "label": "Networking", "description": "Network setup, configuration and troubleshooting." },
+                { "id": "digital-skills-essentials", "label": "Digital Skills Essentials", "description": "Everyday digital confidence for school, work and business." },
+                { "id": "other", "label": "Other or not sure yet", "description": "Tell us what you want to learn and we will advise." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "about",
+          "label": "About you",
+          "description": "Your details",
+          "title": "Tell us a little about yourself.",
+          "intro": "This helps us understand your starting point and recommend the right learning arrangement.",
+          "fields": [
+            { "id": "fullName", "label": "Full name", "type": "text", "required": true, "width": "half", "autoComplete": "name" },
+            { "id": "email", "label": "Email address", "type": "email", "required": true, "width": "half", "autoComplete": "email", "placeholder": "you@example.com" },
+            { "id": "phone", "label": "Phone number", "type": "tel", "required": true, "width": "half", "autoComplete": "tel", "placeholder": "+232 ..." },
+            { "id": "location", "label": "Location", "type": "text", "width": "half", "autoComplete": "address-level2", "placeholder": "Area, town or city" },
+            {
+              "id": "background",
+              "label": "Current background",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an option",
+              "options": [
+                { "id": "student", "label": "Student" },
+                { "id": "graduate", "label": "Graduate" },
+                { "id": "professional", "label": "Working professional" },
+                { "id": "business-owner", "label": "Business owner" },
+                { "id": "other", "label": "Other" }
+              ]
+            },
+            {
+              "id": "learningArrangement",
+              "label": "Preferred learning arrangement",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select a preference",
+              "options": [
+                { "id": "in-person", "label": "In person" },
+                { "id": "online", "label": "Online" },
+                { "id": "hybrid", "label": "Hybrid" },
+                { "id": "not-sure", "label": "Not sure yet" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Learning goals",
+          "description": "Experience and questions",
+          "title": "What would you like to get from the programme?",
+          "intro": "Share your goals, any relevant experience and the questions you would like answered. You can also attach a document if it helps.",
+          "upload": true,
+          "fields": [
+            {
+              "id": "computerConfidence",
+              "label": "How would you describe your computer experience?",
+              "type": "select",
+              "width": "half",
+              "placeholder": "Select an option",
+              "options": [
+                { "id": "none", "label": "Complete beginner" },
+                { "id": "basic", "label": "Basic everyday use" },
+                { "id": "comfortable", "label": "Comfortable with most tasks" },
+                { "id": "advanced", "label": "Advanced" }
+              ],
+              "showIf": { "field": "course", "in": ["os-installation-masterclass"] }
+            },
+            {
+              "id": "previousTraining",
+              "label": "Previous technical training",
+              "type": "text",
+              "width": "half",
+              "placeholder": "Optional — course, school or self-taught",
+              "showIf": { "field": "course", "in": ["os-installation-masterclass"] }
+            },
+            {
+              "id": "topicsToLearn",
+              "label": "Topics you would like to learn",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "What skills or topics matter most to you?"
+            },
+            {
+              "id": "questions",
+              "label": "Questions or areas requiring clarification",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "Fees, schedule, requirements, payment or anything else."
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "description": "Check and submit",
+          "title": "Review your Academy enquiry.",
+          "intro": "Check the details below before submitting. You can edit any section without losing the rest of the enquiry.",
+          "review": true,
+          "fields": []
+        }
+      ],
+      "confirmation": {
+        "heading": "Your Academy enquiry has been received.",
+        "body": "Thank you for reaching out to TechStuff Academy. Our team will review your enquiry and help with programme details, schedules and the next registration step.",
+        "nextSteps": [
+          "We review your programme interest and your learning goals.",
+          "We contact you with available dates, fees and registration guidance.",
+          "If you are ready to register, we direct you to the official Academy registration process."
+        ]
+      },
+      "aside": {
+        "heading": "Before you submit",
+        "points": [
+          "The OS Installation MasterClass is the current flagship programme.",
+          "Planned programmes are listed so you can register interest early.",
+          "Registration is only confirmed after the Academy verifies it.",
+          "You can ask about fees, schedules and requirements here."
+        ],
+        "privacy": "Your enquiry and any uploaded documents are stored privately and used only to respond to your Academy enquiry."
+      }
+    },
+    "partnership": {
+      "id": "partnership",
+      "label": "Partnership Enquiry",
+      "eyebrow": "Partnerships",
+      "title": "Let's explore what we can build together.",
+      "intro": "Share your organisation, the type of partnership you have in mind and the outcome you hope to achieve. This is a confidential first conversation, not a commitment.",
+      "metaTitle": "Partnership Enquiry | TechStuff",
+      "metaDescription": "Submit a corporate, sponsorship, institutional, technology, project or investment partnership enquiry to TechStuff.",
+      "referencePrefix": "TS-PN",
+      "subjectPrefix": "[PARTNERSHIP]",
+      "subjectField": "partnershipType",
+      "theme": "partnership",
+      "kicker": "Partnership proposal",
+      "steps": [
+        {
+          "id": "type",
+          "label": "Partnership",
+          "description": "Choose a type",
+          "title": "What kind of partnership are you exploring?",
+          "intro": "Choose the closest fit. You can explain the exact idea in the proposal section.",
+          "fields": [
+            {
+              "id": "partnershipType",
+              "label": "Partnership type",
+              "type": "cards",
+              "required": true,
+              "options": [
+                { "id": "sponsorship", "label": "Sponsorship", "description": "Support a programme, initiative or technology project." },
+                { "id": "corporate", "label": "Corporate Partnership", "description": "Long-term delivery, services or market collaboration." },
+                { "id": "institutional", "label": "Institutional Collaboration", "description": "Work with a school, university or institution." },
+                { "id": "technology", "label": "Technology Partnership", "description": "Combine platforms, products or technical capability." },
+                { "id": "project", "label": "Project Collaboration", "description": "Deliver a specific project or initiative together." },
+                { "id": "investment", "label": "Investment", "description": "Explore investment or strategic funding." },
+                { "id": "other", "label": "Other", "description": "A different form of collaboration." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "organisation",
+          "label": "Organisation",
+          "description": "Who you represent",
+          "title": "Tell us about your organisation.",
+          "intro": "These details help us understand your context before reviewing the proposal.",
+          "fields": [
+            { "id": "organizationName", "label": "Organisation name", "type": "text", "required": true, "width": "half", "autoComplete": "organization" },
+            { "id": "organizationWebsite", "label": "Organisation website", "type": "url", "width": "half", "placeholder": "https://" },
+            { "id": "industry", "label": "Industry or sector", "type": "text", "width": "half", "placeholder": "e.g. education, finance, technology" },
+            { "id": "organizationLocation", "label": "Organisation location", "type": "text", "width": "half", "placeholder": "Town, city or country" },
+            { "id": "fullName", "label": "Contact person's name", "type": "text", "required": true, "width": "half", "autoComplete": "name" },
+            { "id": "position", "label": "Position or designation", "type": "text", "width": "half", "placeholder": "e.g. Partnerships Lead" }
+          ]
+        },
+        {
+          "id": "proposal",
+          "label": "Proposal",
+          "description": "The idea",
+          "title": "Describe the proposed partnership.",
+          "intro": "A clear outline is enough. We will use this to decide whether there is a useful fit and what the next conversation should cover.",
+          "fields": [
+            {
+              "id": "proposal",
+              "label": "Description of the proposed partnership",
+              "type": "textarea",
+              "required": true,
+              "minLength": 20,
+              "rows": 5,
+              "width": "full",
+              "placeholder": "What are you proposing, and why is it a good fit?"
+            },
+            {
+              "id": "expectedOutcomes",
+              "label": "Expected outcomes",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "What should be different or achieved if this works?"
+            },
+            {
+              "id": "mutualInterests",
+              "label": "Areas of mutual interest",
+              "type": "textarea",
+              "rows": 3,
+              "width": "half",
+              "placeholder": "Shared goals, audiences or capabilities."
+            },
+            {
+              "id": "proposedContribution",
+              "label": "Proposed contribution or support",
+              "type": "textarea",
+              "rows": 3,
+              "width": "half",
+              "placeholder": "Funding, expertise, equipment, access or another contribution."
+            },
+            {
+              "id": "additionalInformation",
+              "label": "Additional information",
+              "type": "textarea",
+              "rows": 3,
+              "width": "full",
+              "placeholder": "Anything else the team should know."
+            }
+          ]
+        },
+        {
+          "id": "documents",
+          "label": "Documents",
+          "description": "Supporting files",
+          "title": "Attach supporting documents.",
+          "intro": "You may upload a partnership proposal, sponsorship document, company profile or project proposal. Files are optional.",
+          "upload": true,
+          "fields": []
+        },
+        {
+          "id": "contact",
+          "label": "Contact",
+          "description": "How we reach you",
+          "title": "How should we contact you?",
+          "intro": "We use these details only to review the proposal and respond. Your documents are treated as confidential.",
+          "fields": [
+            { "id": "email", "label": "Email address", "type": "email", "required": true, "width": "half", "autoComplete": "email", "placeholder": "you@example.com" },
+            { "id": "phone", "label": "Phone number", "type": "tel", "required": true, "width": "half", "autoComplete": "tel", "placeholder": "+232 ..." },
+            {
+              "id": "contactPreference",
+              "label": "Preferred contact method",
+              "type": "select",
+              "required": true,
+              "width": "half",
+              "default": "email",
+              "options": [
+                { "id": "phone", "label": "Phone call" },
+                { "id": "whatsapp", "label": "WhatsApp" },
+                { "id": "email", "label": "Email" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "description": "Check and submit",
+          "title": "Review your partnership proposal.",
+          "intro": "Check the details below before submitting. You can edit any section without losing the rest of the proposal.",
+          "review": true,
+          "fields": []
+        }
+      ],
+      "confirmation": {
+        "heading": "Your partnership enquiry has been received.",
+        "body": "Thank you for taking the time to share the proposal. The TechStuff team will review it and respond with a considered next step.",
+        "nextSteps": [
+          "We review the organisation, proposal and any supporting documents.",
+          "We assess the fit with our current work and priorities.",
+          "We contact you to arrange a focused conversation or explain next steps."
+        ]
+      },
+      "aside": {
+        "heading": "Partnership principles",
+        "points": [
+          "We begin with a conversation, not a commitment.",
+          "Proposals are reviewed confidentially.",
+          "A useful partnership needs clear value for both sides.",
+          "Supporting documents help, but are not required."
+        ],
+        "privacy": "Your proposal and uploaded documents are stored privately and are only available to authorised TechStuff staff."
+      }
+    }
+  }
+}

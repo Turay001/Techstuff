@@ -1,0 +1,66 @@
+{
+  "categories": [
+    { "id": "computers-laptops", "label": "Computers and Laptops" },
+    { "id": "phones-tablets", "label": "Phones and Tablets" },
+    { "id": "computer-accessories", "label": "Computer Accessories" },
+    { "id": "networking-equipment", "label": "Networking Equipment" },
+    { "id": "storage-devices", "label": "Storage Devices" },
+    { "id": "printers-office", "label": "Printers and Office Equipment" },
+    { "id": "electronics", "label": "Electronics" },
+    { "id": "software-digital", "label": "Software and Digital Products" },
+    { "id": "computer-components", "label": "Computer Components" },
+    { "id": "other", "label": "Other / Not Listed" }
+  ],
+  "conditions": [
+    { "id": "brand-new", "label": "Brand New" },
+    { "id": "used", "label": "Used" },
+    { "id": "refurbished", "label": "Refurbished" },
+    { "id": "no-preference", "label": "No Preference" }
+  ],
+  "timelines": [
+    { "id": "asap", "label": "As soon as possible" },
+    { "id": "within-one-week", "label": "Within one week" },
+    { "id": "within-two-weeks", "label": "Within two weeks" },
+    { "id": "within-one-month", "label": "Within one month" },
+    { "id": "flexible", "label": "Flexible" }
+  ],
+  "contactPreferences": [
+    { "id": "phone", "label": "Phone Call" },
+    { "id": "whatsapp", "label": "WhatsApp" },
+    { "id": "email", "label": "Email" }
+  ],
+  "statuses": [
+    { "id": "new", "label": "New" },
+    { "id": "under-review", "label": "Under Review" },
+    { "id": "awaiting-clarification", "label": "Awaiting Clarification" },
+    { "id": "sourcing", "label": "Sourcing" },
+    { "id": "quotation-prepared", "label": "Quotation Prepared" },
+    { "id": "quotation-sent", "label": "Quotation Sent" },
+    { "id": "approved", "label": "Approved" },
+    { "id": "fulfilled", "label": "Fulfilled" },
+    { "id": "rejected", "label": "Rejected" },
+    { "id": "cancelled", "label": "Cancelled" }
+  ],
+  "currencies": [
+    { "id": "NLE", "label": "NLe", "name": "Sierra Leonean Leone" },
+    { "id": "USD", "label": "USD", "name": "United States Dollar" }
+  ],
+  "attachments": {
+    "maxFiles": 5,
+    "maxFileSizeBytes": 10485760,
+    "allowedExtensions": [
+      "pdf",
+      "png",
+      "jpg",
+      "jpeg",
+      "webp",
+      "doc",
+      "docx",
+      "xls",
+      "xlsx",
+      "csv",
+      "txt"
+    ],
+    "accept": ".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.csv,.txt"
+  }
+}

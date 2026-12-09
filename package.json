@@ -5,12 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "node --watch server/index.mjs",
     "build": "tsc -b && vite build",
     "postbuild": "node scripts/generate-seo.mjs",
+    "start": "node server/index.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:api": "node --test tests/api.test.mjs tests/journeys.test.mjs",
+    "admin:create": "node server/create-admin.mjs"
   },
   "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"

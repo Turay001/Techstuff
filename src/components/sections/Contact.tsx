@@ -36,7 +36,7 @@ export function Contact() {
               WHATSAPP {company.phone.display}
             </a>
             {company.email && (
-              <a href={`mailto:${company.email}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
+              <a href={`mailto:${company.emailHref}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
             )}
             <Link to="/contact" className="transition-colors hover:text-[var(--frost)]">[ CONTACT PAGE ]</Link>
           </div>

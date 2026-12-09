@@ -90,7 +90,7 @@ export async function submitEnquiry(kind: EnquiryKind, values: EnquiryValues): P
   const message = formatMessage(kind, values)
 
   if (company.email) {
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`
+    window.location.href = `mailto:${company.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`
     return {
       status: 'handoff',
       message:

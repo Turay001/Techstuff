@@ -49,7 +49,7 @@ export function SiteFooter() {
               WhatsApp {company.phone.display}
             </a>
             {company.email && (
-              <a href={`mailto:${company.email}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
+              <a href={`mailto:${company.emailHref}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
             )}
             <span>{company.location.display}</span>
             <a href={company.website} className="transition-colors hover:text-[var(--frost)]">{company.website.replace(/^https?:\/\//, '')}</a>

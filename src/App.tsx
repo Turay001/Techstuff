@@ -1,8 +1,10 @@
 import { lazy } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import { SiteLayout } from './components/layout/SiteLayout'
 import { SiteStructuredData } from './components/seo/SiteStructuredData'
+import { AdminAuthProvider, RequireAdmin } from './components/admin/AdminAuth'
+import { AdminLayout } from './components/admin/AdminLayout'
 
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
@@ -20,6 +22,15 @@ const TermsPage = lazy(() => import('./pages/TermsPage'))
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const LegacyDivisionRedirect = lazy(() => import('./pages/LegacyDivisionRedirect'))
+const RequestProductPage = lazy(() => import('./pages/RequestProductPage'))
+const ServiceRequestPage = lazy(() => import('./pages/ServiceRequestPage'))
+const AcademyEnquiryPage = lazy(() => import('./pages/AcademyEnquiryPage'))
+const PartnershipEnquiryPage = lazy(() => import('./pages/PartnershipEnquiryPage'))
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'))
+const AdminRequestsPage = lazy(() => import('./pages/AdminRequestsPage'))
+const AdminRequestDetailPage = lazy(() => import('./pages/AdminRequestDetailPage'))
+const AdminEnquiriesPage = lazy(() => import('./pages/AdminEnquiriesPage'))
+const AdminEnquiryDetailPage = lazy(() => import('./pages/AdminEnquiryDetailPage'))
 
 export default function App() {
   return (
@@ -33,10 +44,14 @@ export default function App() {
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
+          <Route path="/request-product" element={<RequestProductPage />} />
+          <Route path="/request-service" element={<ServiceRequestPage />} />
           <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/academy/enquiry" element={<AcademyEnquiryPage />} />
           <Route path="/academy/:slug" element={<CourseDetailPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/partnerships" element={<PartnershipsPage />} />
+          <Route path="/partnerships/enquiry" element={<PartnershipEnquiryPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
@@ -50,6 +65,28 @@ export default function App() {
           <Route path="/shop" element={<Navigate to="/products" replace />} />
 
           <Route path="*" element={<NotFoundPage />} />
+        </Route>
+
+        {/* Private staff request desk. Kept outside the public site layout. */}
+        <Route
+          path="/admin"
+          element={
+            <AdminAuthProvider>
+              <Outlet />
+            </AdminAuthProvider>
+          }
+        >
+          <Route path="login" element={<AdminLoginPage />} />
+          <Route element={<RequireAdmin />}>
+            <Route element={<AdminLayout />}>
+              <Route index element={<Navigate to="requests" replace />} />
+              <Route path="requests" element={<AdminRequestsPage />} />
+              <Route path="requests/:id" element={<AdminRequestDetailPage />} />
+              <Route path="enquiries" element={<AdminEnquiriesPage />} />
+              <Route path="enquiries/:id" element={<AdminEnquiryDetailPage />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<Navigate to="/admin/requests" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>

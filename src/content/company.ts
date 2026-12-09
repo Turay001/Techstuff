@@ -10,7 +10,6 @@
  * The UI renders a deliberate fallback instead of leaking an internal
  * placeholder token. See TECHSTUFF_PLACEHOLDER_REGISTER.md.
  */
-const envEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim()
 const envWebsite = import.meta.env.VITE_SITE_URL?.trim()
 
 export const company = {
@@ -39,8 +38,10 @@ export const company = {
   teamSizeConfirmed: false,
   /** Production website URL. Override with VITE_SITE_URL when needed. */
   website: envWebsite || 'https://techstuff.tech',
-  /** [OFFICIAL EMAIL] - set VITE_CONTACT_EMAIL in production. */
-  email: envEmail || null,
+  /** Public support address shown on the site. */
+  email: 'kynxjones@gmail.com',
+  /** Inbox that receives mailto links and structured request notifications. */
+  emailHref: 'kynxjones@gmail.com',
   phone: {
     display: '+232 74 260 405',
     tel: '+23274260405',
