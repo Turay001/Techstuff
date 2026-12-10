@@ -26,13 +26,22 @@ async function readEnvFile(name) {
   }
 }
 
+function isOnrenderHost(value) {
+  try {
+    return /\.onrender\.com$/i.test(new URL(value).hostname)
+  } catch {
+    return false
+  }
+}
+
 async function resolveSiteUrl() {
-  if (process.env.VITE_SITE_URL?.trim()) return process.env.VITE_SITE_URL.trim()
+  const envUrl = process.env.VITE_SITE_URL?.trim()
+  if (envUrl && !isOnrenderHost(envUrl)) return envUrl
   for (const file of ['.env', '.env.local', '.env.production', '.env.production.local']) {
     const values = await readEnvFile(file)
-    if (values.VITE_SITE_URL) return values.VITE_SITE_URL
+    if (values.VITE_SITE_URL && !isOnrenderHost(values.VITE_SITE_URL)) return values.VITE_SITE_URL
   }
-  return ''
+  return 'https://techstuff.tech'
 }
 
 const siteUrl = (await resolveSiteUrl()).replace(/\/+$/, '')

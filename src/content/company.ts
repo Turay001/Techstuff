@@ -11,6 +11,7 @@
  * placeholder token. See TECHSTUFF_PLACEHOLDER_REGISTER.md.
  */
 const envWebsite = import.meta.env.VITE_SITE_URL?.trim()
+const canonicalWebsite = 'https://techstuff.tech'
 
 export const company = {
   name: 'TechStuff',
@@ -37,7 +38,10 @@ export const company = {
   teamSize: 9,
   teamSizeConfirmed: false,
   /** Production website URL. Override with VITE_SITE_URL when needed. */
-  website: envWebsite || 'https://techstuff.tech',
+  website:
+    envWebsite && !/\.onrender\.com$/i.test(new URL(envWebsite).hostname)
+      ? envWebsite
+      : canonicalWebsite,
   /** Public support address shown on the site. */
   email: 'kynxjones@gmail.com',
   /** Inbox that receives mailto links and structured request notifications. */
