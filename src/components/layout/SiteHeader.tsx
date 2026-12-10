@@ -50,8 +50,8 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `relative inline-flex min-h-[44px] items-center font-mono text-[10px] tracking-[0.14em] transition-colors ${
-                  isActive ? 'text-[var(--cryo)]' : 'text-[var(--muted)] hover:text-[var(--frost)]'
+                `relative inline-flex min-h-[44px] items-center font-mono text-[11px] tracking-[0.14em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--cryo)] after:transition-transform after:duration-200 ${
+                  isActive ? 'text-[var(--cryo)] after:scale-x-100' : 'text-[var(--muted)] hover:text-[var(--frost)] hover:after:scale-x-100'
                 }`
               }
             >
@@ -61,18 +61,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            to="/about"
-            className="hidden min-h-[44px] items-center px-2 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--frost)] xl:inline-flex"
-          >
-            [ STANDARD SITE ]
-          </Link>
-
           <ThemeToggle className="min-h-[44px] min-w-[44px] justify-center px-2 text-[var(--muted)]" />
 
           <Link
             to="/contact"
-            className="hidden min-h-[44px] items-center border border-[var(--ice-line)] px-4 font-mono text-[10px] tracking-[0.14em] text-[var(--frost)] transition-colors hover:border-[var(--cryo)] hover:text-[var(--cryo)] sm:inline-flex"
+            className="hidden min-h-[44px] items-center border border-[var(--ice-line)] px-4 font-mono text-[11px] tracking-[0.14em] text-[var(--frost)] transition-colors hover:border-[var(--cryo)] hover:text-[var(--cryo)] sm:inline-flex"
           >
             START A PROJECT
           </Link>
@@ -114,12 +107,6 @@ export function SiteHeader() {
           </ul>
           <Link to="/contact" className="btn-primary mt-4 w-full">
             [ START A PROJECT ]
-          </Link>
-          <Link
-            to="/about"
-            className="mt-3 inline-flex min-h-[44px] items-center font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]"
-          >
-            [ STANDARD SITE ]
           </Link>
         </nav>
       </div>

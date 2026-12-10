@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { company } from '../../content/company'
 import { home } from '../../content/home'
+import { Reveal } from '../ui/Reveal'
 
 export function Contact() {
   const whatsapp = `https://wa.me/${company.phone.whatsapp}`
@@ -13,7 +14,7 @@ export function Contact() {
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 grid w-full max-w-7xl lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <Reveal className="lg:col-span-7">
           <p className="mb-5 font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)] md:text-[11px]">
             {home.contact.eyebrow}
           </p>
@@ -50,7 +51,7 @@ export function Contact() {
               [ BACK TO TOP ]
             </button>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
