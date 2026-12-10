@@ -52,7 +52,6 @@ export function SiteFooter() {
               <a href={`mailto:${company.emailHref}`} className="transition-colors hover:text-[var(--frost)]">{company.email}</a>
             )}
             <span>{company.location.display}</span>
-            <a href={company.website} className="transition-colors hover:text-[var(--frost)]">{company.website.replace(/^https?:\/\//, '')}</a>
           </div>
         </div>
       </div>
