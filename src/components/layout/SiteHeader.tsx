@@ -100,7 +100,7 @@ export function SiteHeader() {
 
                 {hasChildren && (
                   <div className="invisible absolute left-0 top-full z-50 min-w-[260px] pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <div className="border border-[var(--ice-line)] bg-[var(--bg)]/96 p-2 shadow-xl backdrop-blur">
+                    <div className="border border-[var(--ice-line)] bg-[var(--void)] p-2 shadow-xl">
                       <p className="px-3 pb-2 pt-2 font-mono text-[9px] tracking-[0.16em] text-[var(--muted)]">{item.label.toUpperCase()}</p>
                       <ul className="flex flex-col">
                         {item.children!.map((child) => (
