@@ -43,7 +43,7 @@ export const company = {
       ? envWebsite
       : canonicalWebsite,
   /** Public support address shown on the site. */
-  email: 'kynxjones@gmail.com',
+  email: 'mail.techstuff.tech',
   /** Inbox that receives mailto links and structured request notifications. */
   emailHref: 'kynxjones@gmail.com',
   phone: {

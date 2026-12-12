@@ -4,13 +4,18 @@
   --frost: #e8eef2;
   --cryo: #7ce8ff;
   --ice-line: rgba(232, 238, 242, 0.14);
-  --muted: #b3bdc7; /* lightened for readable contrast over the 3D canvas */
+  --muted: #b6c2cc; /* readable over dark surfaces */
   --danger: #ffb4b4;
   --danger-border: rgba(255, 180, 180, 0.55);
   --reading-surface: rgba(8, 10, 12, 0.94);
-  --header-bg: rgba(8, 10, 12, 0.88);
+  --header-bg: rgba(8, 10, 12, 0.9);
   --font-display: 'Syne', 'Arial Black', sans-serif;
+  --font-body: 'Segoe UI', 'Helvetica Neue', Arial, system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', 'Consolas', monospace;
+
+  --radius: 2px;
+  --transition: 180ms ease;
+  --content-max: 80rem;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
@@ -24,11 +29,11 @@
   --frost: #18212b;
   --cryo: #007a9e;
   --ice-line: rgba(24, 33, 43, 0.14);
-  --muted: #4f5f6d;
+  --muted: #4a5a68;
   --danger: #a11212;
   --danger-border: rgba(161, 18, 18, 0.45);
   --reading-surface: rgba(244, 247, 250, 0.97);
-  --header-bg: rgba(244, 247, 250, 0.92);
+  --header-bg: rgba(244, 247, 250, 0.94);
 }
 
 @theme {

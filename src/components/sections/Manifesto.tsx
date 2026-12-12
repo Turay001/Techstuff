@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { home } from '../../content/home'
+import { Reveal } from '../ui/Reveal'
 
 export function Manifesto() {
   return (
@@ -10,7 +11,7 @@ export function Manifesto() {
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 grid w-full max-w-7xl lg:grid-cols-12">
-        <div className="lg:col-span-7 lg:col-start-6">
+        <Reveal className="lg:col-span-7 lg:col-start-6">
           <p className="mb-5 font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)] md:text-[11px]">
             {home.purpose.eyebrow}
           </p>
@@ -34,7 +35,7 @@ export function Manifesto() {
               [ {home.purpose.cta.label} ]
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

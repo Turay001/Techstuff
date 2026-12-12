@@ -3,6 +3,7 @@ import { academy } from '../../content/academy'
 import { home } from '../../content/home'
 import { products } from '../../content/products'
 import { formatDate } from '../../lib/format'
+import { Reveal } from '../ui/Reveal'
 import { StatusBadge } from '../ui/StatusBadge'
 
 export function HomeProducts() {
@@ -18,7 +19,7 @@ export function HomeProducts() {
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <p className="mb-5 font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)] md:text-[11px]">
             {home.products.eyebrow}
           </p>
@@ -28,7 +29,7 @@ export function HomeProducts() {
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--muted)] md:text-base">
             {home.products.intro}
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
