@@ -10,7 +10,7 @@ export function Contact() {
     <section
       id="contact"
       aria-label="Contact TechStuff"
-      className="section relative flex min-h-[92svh] items-center px-6 py-24 md:px-12 lg:px-20"
+      className="section relative flex min-h-0 items-center px-5 py-20 sm:px-6 sm:py-24 md:min-h-[92svh] md:px-12 lg:px-20"
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 grid w-full max-w-7xl lg:grid-cols-12">

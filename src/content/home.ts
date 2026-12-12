@@ -7,58 +7,51 @@ export const home = {
   hero: {
     eyebrow: 'TECHSTUFF // TECHNOLOGY COMPANY',
     title: 'SMART TOOLS.\nREAL IMPACT.',
-    support: 'Together, we build technology that solves real problems.',
+    support: 'Practical technology, built with you.',
     description:
-      'From software development and AI-powered solutions to IT services and practical technology education, we work alongside individuals, businesses and institutions to turn ideas into meaningful digital solutions.',
+      'Software, AI, IT services, and practical tech education for people and businesses in Sierra Leone.',
     primary: { label: 'Explore our services', to: '/services' },
     secondary: { label: 'Discover our products', to: '/products' },
     tertiary: { label: 'Work with us', to: '/contact' },
   },
   purpose: {
-    eyebrow: '01 // Technology with purpose',
-    heading: 'Technology with purpose, built together.',
+    eyebrow: '01 // WHY TECHSTUFF',
+    heading: 'Technology that solves real problems.',
     paragraphs: [
-      'At TechStuff, we believe technology should do more than look impressive. It should solve real problems, simplify everyday processes and open up opportunities for our people and communities.',
-      'Founded in 2022 in Sierra Leone, TechStuff is a technology startup focused on building practical digital solutions, delivering dependable technology services and growing technical capability together.',
-      'By combining software engineering, creativity and problem-solving, we work to address real-world challenges and contribute to our shared progress.',
+      'Founded in 2022 in Sierra Leone, TechStuff builds practical digital solutions, delivers reliable tech services, and helps people grow real technical skills.',
     ],
     points: [
-      'Founded in 2022 at UNIMTECH, Sierra Leone',
-      'Services, products and technology education',
-      'Based in Freetown, serving communities near and beyond',
+      'Founded in 2022 at UNIMTECH',
+      'Services, products & education',
+      'Based in Freetown, Sierra Leone',
     ],
-    cta: { label: 'Learn about TechStuff', to: '/about' },
+    cta: { label: 'About TechStuff', to: '/about' },
   },
   divisions: {
-    eyebrow: '02 // Three divisions',
-    heading: 'One company. Three ways we create impact together.',
-    intro:
-      'TechStuff Services, TechStuff Products and TechStuff Academy are connected by the same purpose: making useful technology practical, accessible and valuable for everyone we serve.',
+    eyebrow: '02 // WHAT WE DO',
+    heading: 'Three ways we create impact.',
+    intro: 'Services, products, and education — built around real needs.',
     items: [
       {
         id: 'services' as const,
         node: 'NODE 01',
         name: 'TechStuff Services',
-        description:
-          'Practical technology services that support individuals, businesses and institutions as they build, improve and maintain their digital capabilities.',
+        description: 'Technology services to help you build, improve, and maintain your digital systems.',
         bullets: [
           'Software & web development',
           'AI & automation',
           'IT support & computer services',
           'Networking & infrastructure',
-          'Creative & digital services',
-          'Technology consulting',
         ],
         tags: ['Build', 'Connect', 'Advise'],
         to: '/services',
-        cta: 'Explore our services',
+        cta: 'Explore services',
       },
       {
         id: 'products' as const,
         node: 'NODE 02',
         name: 'TechStuff Products',
-        description:
-          'Ideas shaped into products that simplify processes, improve experiences and create value for the communities we serve.',
+        description: 'Practical products designed to simplify work and create value.',
         bullets: [
           'Celebr — celebration marketplace',
           'School Management System',
@@ -66,14 +59,13 @@ export const home = {
         ],
         tags: ['Products', 'Platforms', 'Marketplaces'],
         to: '/products',
-        cta: 'Discover our products',
+        cta: 'View products',
       },
       {
         id: 'academy' as const,
         node: 'NODE 03',
         name: 'TechStuff Academy',
-        description:
-          'Practical, accessible technology education that bridges the gap between theory and real-world technical application, so we can grow our skills together.',
+        description: 'Hands-on tech education that turns learning into real skills.',
         bullets: [
           'OS Installation MasterClass (main programme)',
           'AI literacy',
@@ -82,29 +74,26 @@ export const home = {
         ],
         tags: ['Learn', 'Practise', 'Grow'],
         to: '/academy',
-        cta: 'Explore TechStuff Academy',
+        cta: 'Explore Academy',
       },
     ],
   },
   offerings: {
-    eyebrow: '03 // Services',
-    heading: 'Technology services that help us move forward together.',
-    intro:
-      'Six connected service areas. Scope and current availability are confirmed per engagement, and we share only confirmed pricing or delivery details.',
-    cta: { label: 'View the full service catalogue', to: '/services' },
+    eyebrow: '03 // SERVICES',
+    heading: 'Services built for real needs.',
+    intro: 'Clear, practical support across six service areas.',
+    cta: { label: 'View all services', to: '/services' },
   },
   products: {
-    eyebrow: '04 // Products & Academy',
-    heading: 'Ideas shaped into products. Skills built for our shared future.',
-    intro:
-      'We turn practical challenges into digital products and make useful technology skills more accessible through TechStuff Academy, so more people can learn, build and thrive.',
+    eyebrow: '04 // PRODUCTS & ACADEMY',
+    heading: 'Built to be useful.',
+    intro: 'Digital products and practical learning, made for real-world use.',
   },
   contact: {
-    eyebrow: '05 // Contact',
-    heading: "Let's build what's next, together.",
-    description:
-      'Share your goal, a system that needs attention, or a skill you want to build. Together, we can find the right next step.',
+    eyebrow: '05 // CONTACT',
+    heading: "Let's build together.",
+    description: 'Tell us what you need and we’ll help you take the next step.',
     primary: { label: 'Start a conversation', to: '/contact' },
-    secondary: { label: 'Partner with TechStuff', to: '/partnerships' },
+    secondary: { label: 'Partner with us', to: '/partnerships' },
   },
 } as const

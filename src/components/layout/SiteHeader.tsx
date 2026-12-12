@@ -11,6 +11,7 @@ import { useCustomerAuth } from '../auth/CustomerAuth'
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [accountOpen, setAccountOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -21,6 +22,13 @@ export function SiteHeader() {
     setOpen(false)
     setAccountOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -56,25 +64,25 @@ export function SiteHeader() {
     ? null
     : (
       <>
-        <Link to="/auth?mode=login" className="hidden min-h-[44px] items-center px-2 font-mono text-[11px] tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--frost)] lg:inline-flex">SIGN IN</Link>
-        <Link to="/auth?mode=register" className="hidden min-h-[44px] items-center border border-[var(--cryo)] bg-[rgba(124,232,255,0.08)] px-4 font-mono text-[11px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:bg-[rgba(124,232,255,0.14)] lg:inline-flex">GET STARTED</Link>
+        <Link to="/auth?mode=login" className="inline-flex min-h-[44px] items-center px-1.5 font-mono text-[9px] tracking-[0.1em] text-[var(--muted)] transition-colors hover:text-[var(--frost)] sm:px-2 sm:text-[11px] sm:tracking-[0.14em]">SIGN IN</Link>
+        <Link to="/auth?mode=register" className="inline-flex min-h-[40px] items-center border border-[var(--cryo)] bg-[rgba(124,232,255,0.08)] px-2 font-mono text-[9px] tracking-[0.1em] text-[var(--cryo)] transition-colors hover:bg-[rgba(124,232,255,0.14)] sm:min-h-[44px] sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">GET STARTED</Link>
       </>
     )
 
   return (
     <header
-      className="sticky site-header top-0 z-50 border-b border-[var(--ice-line)] backdrop-blur-xl"
+      className={`sticky site-header top-0 z-50 border-b border-[var(--ice-line)] backdrop-blur-xl ${scrolled ? 'is-scrolled' : ''}`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 md:px-8">
         <Link
           to="/"
-          className="flex min-h-[44px] items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--frost)]"
+          className="flex min-h-[44px] items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[var(--frost)] sm:gap-3 sm:tracking-[0.2em]"
         >
           <span
-            className="inline-block h-2 w-2 border border-[var(--cryo)] bg-[rgba(124,232,255,0.35)]"
+            className="inline-block h-2 w-2 shrink-0 border border-[var(--cryo)] bg-[rgba(124,232,255,0.35)]"
             aria-hidden="true"
           />
-          {company.wordmark}Ar
+          {company.wordmark}
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
@@ -93,8 +101,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle className="min-h-[44px] min-w-[44px] justify-center px-2 text-[var(--muted)]" />
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <ThemeToggle className="min-h-[44px] min-w-[40px] justify-center px-1.5 text-[var(--muted)] sm:min-w-[44px] sm:px-2" />
 
           {!loading && authLinks}
 

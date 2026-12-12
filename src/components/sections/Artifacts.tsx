@@ -8,7 +8,7 @@ export function Artifacts() {
     <section
       id="divisions"
       aria-label="TechStuff divisions"
-      className="section relative px-6 py-28 md:px-12 lg:px-20"
+      className="section relative px-5 py-20 sm:px-6 sm:py-24 md:px-12 md:py-28 lg:px-20"
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -58,9 +58,10 @@ export function Artifacts() {
                   <Link
                     to={artifact.links[0].to}
                     data-interactive="enter"
-                    className="font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
+                    className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
                   >
-                    [ {artifact.links[0].label.toUpperCase()} ]
+                    <span>[ {artifact.links[0].label.toUpperCase()} ]</span>
+                    <span aria-hidden="true" className="card-arrow transition-transform duration-200 group-hover:translate-x-1">→</span>
                   </Link>
                 </div>
               </article>

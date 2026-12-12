@@ -1,21 +1,18 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { academy } from '../../content/academy'
 import { home } from '../../content/home'
 import { products } from '../../content/products'
-import { formatDate } from '../../lib/format'
 import { Reveal } from '../ui/Reveal'
 import { StatusBadge } from '../ui/StatusBadge'
 
 export function HomeProducts() {
   const featuredCourse = academy.courses[0]
-  const startDate = formatDate(featuredCourse?.startDate)
-  const deadline = formatDate(featuredCourse?.registrationDeadline)
 
   return (
     <section
       id="offerings"
       aria-label="Products and Academy"
-      className="section relative px-6 py-28 md:px-12 lg:px-20"
+      className="section relative px-5 py-20 sm:px-6 sm:py-24 md:px-12 md:py-28 lg:px-20"
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -44,9 +41,10 @@ export function HomeProducts() {
                 <Link
                   to={`/products/${product.slug}`}
                   data-interactive="enter"
-                  className="mt-auto pt-6 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
+                  className="group/link mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
                 >
-                  [ {product.ctaText.toUpperCase()} ]
+                  <span>[ {product.ctaText.toUpperCase()} ]</span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover/link:translate-x-1">→</span>
                 </Link>
               </article>
             ))}
@@ -56,7 +54,6 @@ export function HomeProducts() {
               className="panel flex min-h-28 flex-col justify-between p-6 transition-colors hover:border-[rgba(124,232,255,0.28)] md:p-7 sm:col-span-2"
             >
               <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--muted)]">PRODUCT PIPELINE</p>
-              <p className="mt-4 font-display text-xl font-bold text-[var(--frost)]">Building what comes next, together.</p>
               <span className="mt-4 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)]">[ EXPLORE PRODUCTS ]</span>
             </Link>
           </div>
@@ -71,33 +68,16 @@ export function HomeProducts() {
               )}
             </div>
             <h3 className="mt-5 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[var(--frost)]">
-              Learn skills. Build capabilities. Create opportunities together.
+              Learn practical tech skills.
             </h3>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{academy.intro}</p>
+            <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">Hands-on training designed for real-world use.</p>
 
             {featuredCourse && (
               <div className="mt-6 border-t border-[var(--ice-line)] pt-5">
-                <Link to={`/academy/${featuredCourse.slug}`} className="font-display text-lg font-bold text-[var(--frost)] transition-colors hover:text-[var(--cryo)]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Featured programme</p>
+                <Link to={`/academy/${featuredCourse.slug}`} className="mt-2 block font-display text-lg font-bold text-[var(--frost)] transition-colors hover:text-[var(--cryo)]">
                   {featuredCourse.name}
                 </Link>
-                <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Duration</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{featuredCourse.duration ?? '—'}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{featuredCourse.fee ?? '—'}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Starts</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{startDate ?? '—'}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Deadline</dt>
-                    <dd className="mt-1 text-sm text-[var(--frost)]">{deadline ?? '—'}</dd>
-                  </div>
-                </dl>
               </div>
             )}
 

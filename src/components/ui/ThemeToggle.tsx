@@ -22,7 +22,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
       onClick={() => setTheme(next)}
-      className={`inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] transition-colors hover:text-[var(--frost)] ${className}`}
+      className={`inline-flex items-center justify-center font-mono text-[10px] tracking-[0.14em] transition-colors hover:text-[var(--frost)] ${className}`}
     >
       <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center">
         {theme === 'dark' ? (
@@ -36,7 +36,6 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
           </svg>
         )}
       </span>
-      <span className="hidden sm:inline">[{theme === 'dark' ? 'LIGHT' : 'DARK'}]</span>
     </button>
   )
 }
