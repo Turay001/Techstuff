@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { company } from '../../content/company'
 import { mainNav } from '../../content/navigation'
@@ -11,24 +11,19 @@ import { useCustomerAuth } from '../auth/CustomerAuth'
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [accountOpen, setAccountOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
   const location = useLocation()
   const navigate = useNavigate()
   const buttonRef = useRef<HTMLButtonElement>(null)
   const accountRef = useRef<HTMLDivElement>(null)
+
   const { workspace, loading, signOut } = useCustomerAuth()
 
   useEffect(() => {
     setOpen(false)
     setAccountOpen(false)
+    setMobileExpanded(null)
   }, [location.pathname])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -64,45 +59,75 @@ export function SiteHeader() {
     ? null
     : (
       <>
-        <Link to="/auth?mode=login" className="inline-flex min-h-[44px] items-center px-1.5 font-mono text-[9px] tracking-[0.1em] text-[var(--muted)] transition-colors hover:text-[var(--frost)] sm:px-2 sm:text-[11px] sm:tracking-[0.14em]">SIGN IN</Link>
-        <Link to="/auth?mode=register" className="inline-flex min-h-[40px] items-center border border-[var(--cryo)] bg-[rgba(124,232,255,0.08)] px-2 font-mono text-[9px] tracking-[0.1em] text-[var(--cryo)] transition-colors hover:bg-[rgba(124,232,255,0.14)] sm:min-h-[44px] sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">GET STARTED</Link>
+        <Link to="/auth?mode=login" className="inline-flex min-h-[44px] items-center px-2 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] transition-colors hover:text-[var(--frost)] sm:text-[11px] sm:tracking-[0.14em]">SIGN IN</Link>
+        <Link to="/auth?mode=register" className="inline-flex min-h-[44px] items-center border border-[var(--cryo)] bg-[rgba(124,232,255,0.08)] px-2.5 font-mono text-[10px] tracking-[0.12em] text-[var(--cryo)] transition-colors hover:bg-[rgba(124,232,255,0.14)] sm:px-4 sm:text-[11px] sm:tracking-[0.14em]">GET STARTED</Link>
       </>
     )
 
   return (
     <header
-      className={`sticky site-header top-0 z-50 border-b border-[var(--ice-line)] backdrop-blur-xl ${scrolled ? 'is-scrolled' : ''}`}
+      className="sticky site-header top-0 z-50 border-b border-[var(--ice-line)] backdrop-blur-xl"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 md:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8">
         <Link
           to="/"
-          className="flex min-h-[44px] items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[var(--frost)] sm:gap-3 sm:tracking-[0.2em]"
+          className="flex min-h-[44px] items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--frost)]"
         >
           <span
-            className="inline-block h-2 w-2 shrink-0 border border-[var(--cryo)] bg-[rgba(124,232,255,0.35)]"
+            className="inline-block h-2 w-2 border border-[var(--cryo)] bg-[rgba(124,232,255,0.35)]"
             aria-hidden="true"
           />
           {company.wordmark}
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
-          {mainNav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `relative inline-flex min-h-[44px] items-center font-mono text-[11px] tracking-[0.14em] transition-colors after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--cryo)] after:transition-transform after:duration-200 ${
-                  isActive ? 'text-[var(--cryo)] after:scale-x-100' : 'text-[var(--muted)] hover:text-[var(--frost)] hover:after:scale-x-100'
-                }`
-              }
-            >
-              {item.label.toUpperCase()}
-            </NavLink>
-          ))}
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {mainNav.map((item) => {
+            const hasChildren = Boolean(item.children && item.children.length > 0)
+            return (
+              <div key={item.to} className="group relative">
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `relative inline-flex min-h-[44px] items-center gap-1 px-2 font-mono text-[11px] tracking-[0.14em] transition-colors after:absolute after:bottom-2 after:left-2 after:right-2 after:h-px after:origin-left after:scale-x-0 after:bg-[var(--cryo)] after:transition-transform after:duration-200 ${
+                      isActive ? 'text-[var(--cryo)] after:scale-x-100' : 'text-[var(--muted)] hover:text-[var(--frost)] hover:after:scale-x-100 group-hover:text-[var(--frost)] group-hover:after:scale-x-100'
+                    }`
+                  }
+                >
+                  <span>{item.label.toUpperCase()}</span>
+                  {hasChildren && <span aria-hidden="true" className="text-[9px] text-[var(--muted)] transition-transform group-hover:translate-y-px group-focus-within:translate-y-px">▾</span>}
+                </NavLink>
+
+                {hasChildren && (
+                  <div className="invisible absolute left-0 top-full z-50 min-w-[260px] pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="border border-[var(--ice-line)] bg-[var(--bg)]/96 p-2 shadow-xl backdrop-blur">
+                      <p className="px-3 pb-2 pt-2 font-mono text-[9px] tracking-[0.16em] text-[var(--muted)]">{item.label.toUpperCase()}</p>
+                      <ul className="flex flex-col">
+                        {item.children!.map((child) => (
+                          <li key={`${item.to}-${child.to}-${child.label}`}>
+                            <NavLink
+                              to={child.to}
+                              end={child.to === item.to}
+                              className={({ isActive }) =>
+                                `block px-3 py-2.5 font-mono text-[10px] tracking-[0.1em] transition-colors ${
+                                  isActive ? 'text-[var(--cryo)] bg-[rgba(124,232,255,0.06)]' : 'text-[var(--muted)] hover:text-[var(--frost)] hover:bg-[rgba(255,255,255,0.03)]'
+                                }`
+                              }
+                            >
+                              {child.label}
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-3">
-          <ThemeToggle className="min-h-[44px] min-w-[40px] justify-center px-1.5 text-[var(--muted)] sm:min-w-[44px] sm:px-2" />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle className="min-h-[44px] min-w-[44px] justify-center px-2 text-[var(--muted)]" />
 
           {!loading && authLinks}
 
@@ -157,21 +182,57 @@ export function SiteHeader() {
         className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-[var(--ice-line)] px-4 pb-5 pt-2 lg:hidden"
       >
         <nav aria-label="Primary mobile">
-          <ul className="grid grid-cols-2 gap-1">
-            {mainNav.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `flex min-h-[44px] items-center border-b border-[var(--ice-line)] px-1 font-mono text-[11px] tracking-[0.14em] ${
-                      isActive ? 'text-[var(--cryo)]' : 'text-[var(--muted)]'
-                    }`
-                  }
-                >
-                  {item.label.toUpperCase()}
-                </NavLink>
-              </li>
-            ))}
+          <ul className="flex flex-col">
+            {mainNav.map((item) => {
+              const hasChildren = Boolean(item.children && item.children.length > 0)
+              const expanded = mobileExpanded === item.to
+              return (
+                <li key={item.to} className="border-b border-[var(--ice-line)]">
+                  <div className="flex items-center gap-2">
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) =>
+                        `flex min-h-[44px] flex-1 items-center font-mono text-[11px] tracking-[0.14em] ${
+                          isActive ? 'text-[var(--cryo)]' : 'text-[var(--muted)]'
+                        }`
+                      }
+                    >
+                      {item.label.toUpperCase()}
+                    </NavLink>
+                    {hasChildren && (
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        aria-label={`${expanded ? 'Collapse' : 'Expand'} ${item.label} menu`}
+                        onClick={() => setMobileExpanded(expanded ? null : item.to)}
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center font-mono text-[12px] text-[var(--muted)]"
+                      >
+                        {expanded ? '−' : '+'}
+                      </button>
+                    )}
+                  </div>
+                  {hasChildren && expanded && (
+                    <ul className="pb-3 pl-3">
+                      {item.children!.map((child) => (
+                        <li key={`${item.to}-${child.to}-${child.label}`}>
+                          <NavLink
+                            to={child.to}
+                            end={child.to === item.to}
+                            className={({ isActive }) =>
+                              `flex min-h-[40px] items-center border-l border-[var(--ice-line)] pl-3 font-mono text-[10px] tracking-[0.1em] ${
+                                isActive ? 'text-[var(--cryo)] border-l-[var(--cryo)]' : 'text-[var(--muted)]'
+                              }`
+                            }
+                          >
+                            {child.label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              )
+            })}
           </ul>
 
           <div className="mt-4 grid gap-2">

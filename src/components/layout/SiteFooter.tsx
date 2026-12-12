@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { company } from '../../content/company'
 import { legalNav, organizationLinks } from '../../content/navigation'
 
@@ -13,14 +13,14 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--frost)]">
             <span className="inline-block h-2 w-2 border border-[var(--cryo)] bg-[rgba(124,232,255,0.35)]" aria-hidden="true" />
-            {company.wordmark}®
+            {company.wordmark}Â®
           </div>
           <p className="mt-4 font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">{company.tagline}</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--muted)]">
             {company.shortDescription}
           </p>
           <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
-            Founded {company.foundingYear} · {company.location.display}
+            Founded {company.foundingYear} Â· {company.location.display}
           </p>
         </div>
 
@@ -57,9 +57,10 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-[var(--ice-line)] pt-6 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] md:flex-row md:items-center md:justify-between">
-        <span>© {company.name} {year}</span>
+        <span>Â© {company.name} {year}</span>
         <span>SMART TOOLS. REAL IMPACT.</span>
       </div>
     </footer>
   )
 }
+

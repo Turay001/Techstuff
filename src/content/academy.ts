@@ -43,7 +43,7 @@ export const academy = {
   name: 'TechStuff Academy',
   tagline: 'Learn skills. Build capabilities. Create opportunities together.',
   intro:
-    'TechStuff Academy is the education and training division of TechStuff, focused on delivering practical, accessible and relevant technology education. Our programmes are designed to bridge the gap between theoretical knowledge and real-world technical application, so we can learn, build and grow together.',
+    'Practical tech training designed to help you learn real skills and use them with confidence.',
   trainingAreas: [
     'Operating System Installation',
     'AI Literacy',
@@ -265,4 +265,5 @@ export const courseStatusLabels: Record<CourseStatus, string> = {
   planned: 'Planned',
   completed: 'Completed',
 }
+
 
