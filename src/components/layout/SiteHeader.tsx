@@ -66,7 +66,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className="sticky site-header top-0 z-50 border-b border-[var(--ice-line)] backdrop-blur-xl"
+      className="sticky site-header top-0 z-[200] border-b border-[var(--ice-line)] backdrop-blur-xl"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-8">
         <Link
