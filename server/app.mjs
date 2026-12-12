@@ -12,6 +12,33 @@ import {
   setSessionCookie,
   verifyPassword,
 } from './auth.mjs'
+import {
+  AI_SESSION_COOKIE,
+  applyCompletionCallback,
+  applyFailureCallback,
+  applyProgressCallback,
+  authenticateWorkspace,
+  clearAiSessionCookie,
+  createAiSession,
+  createBuildRequest,
+  createWorkspace,
+  destroyAiSession,
+  getAgent,
+  getBuild,
+  getWorkspaceFromRequest,
+  listBuilds,
+  listBuildSteps,
+  listMarketplaceAgents,
+  listWorkspaceAgents,
+  publicWorkspace,
+  seedMarketplaceAgents,
+  serializeAgent,
+  serializeBuild,
+  setAiSessionCookie,
+  submitBuildToN8n,
+  validateBuildRequest,
+  verifySignature,
+} from './aiFactory.mjs'
 import { openDatabase } from './db.mjs'
 import { readBooleanEnv, readEnv } from './env.mjs'
 import {
@@ -149,7 +176,12 @@ export async function createApp({
   app.disable('x-powered-by')
   if (readBooleanEnv('TRUST_PROXY', false)) app.set('trust proxy', 1)
   app.use(securityHeaders({ production: readEnv('NODE_ENV') === 'production' }))
-  app.use(express.json({ limit: MAX_JSON_BODY }))
+  app.use(express.json({
+    limit: MAX_JSON_BODY,
+    verify(req, _res, buf) {
+      req.rawBody = buf.toString('utf8')
+    },
+  }))
   app.use(express.urlencoded({ extended: false, limit: MAX_JSON_BODY }))
 
   const upload = multer({
@@ -657,6 +689,214 @@ export async function createApp({
     },
   )
 
+
+  // ---------------------------------------------------------------------------
+  // TechStuff AI (marketplace + agent builder + n8n integration)
+  // ---------------------------------------------------------------------------
+  seedMarketplaceAgents(db);
+
+  function requireAiWorkspace(req, res, next) {
+    const ws = getWorkspaceFromRequest(db, req);
+    if (!ws) return apiError(res, 401, 'Sign in to continue.');
+    req.aiWorkspace = ws;
+    next();
+  }
+
+  app.post('/api/v1/ai/auth/register', loginLimiter, requireSameOrigin, async (req, res) => {
+    try {
+      const ws = await createWorkspace(db, req.body || {});
+      const session = createAiSession(db, ws, { ip: clientIp(req), userAgent: req.get('user-agent') });
+      setAiSessionCookie(res, session.token, { secure: secureCookies });
+      res.status(201).json({ workspace: publicWorkspace(ws) });
+    } catch (err) {
+      return apiError(res, err.status || 500, err.message || 'Could not create account.');
+    }
+  });
+
+  app.post('/api/v1/ai/auth/login', loginLimiter, requireSameOrigin, async (req, res) => {
+    const ws = await authenticateWorkspace(db, req.body || {});
+    if (!ws) return apiError(res, 401, 'Invalid email or password.');
+    const session = createAiSession(db, ws, { ip: clientIp(req), userAgent: req.get('user-agent') });
+    setAiSessionCookie(res, session.token, { secure: secureCookies });
+    res.json({ workspace: publicWorkspace(ws) });
+  });
+
+  app.post('/api/v1/ai/auth/logout', requireSameOrigin, (req, res) => {
+    destroyAiSession(db, req);
+    clearAiSessionCookie(res, { secure: secureCookies });
+    res.json({ signedOut: true });
+  });
+
+  app.get('/api/v1/ai/auth/me', (req, res) => {
+    const ws = getWorkspaceFromRequest(db, req);
+    if (!ws) return apiError(res, 401, 'Sign in to continue.');
+    res.json({ workspace: ws });
+  });
+
+  app.get('/api/v1/ai/marketplace', (_req, res) => {
+    const items = listMarketplaceAgents(db).map(serializeAgent);
+    res.json({ items });
+  });
+
+  app.get('/api/v1/ai/marketplace/:slug', (req, res) => {
+    const row = db.prepare(`SELECT * FROM ai_agents WHERE slug = ? AND visibility = 'marketplace'`).get(req.params.slug);
+    if (!row) return apiError(res, 404, 'Agent not found.');
+    res.json({ agent: serializeAgent(row) });
+  });
+
+  app.get('/api/v1/ai/agents', requireAiWorkspace, (req, res) => {
+    res.json({ items: listWorkspaceAgents(db, req.aiWorkspace.id).map(serializeAgent) });
+  });
+
+  app.get('/api/v1/ai/agents/:agentId', requireAiWorkspace, (req, res) => {
+    const row = getAgent(db, req.aiWorkspace.id, req.params.agentId);
+    if (!row || Number(row.workspace_id) !== Number(req.aiWorkspace.id)) return apiError(res, 404, 'Agent not found.');
+    const versions = db.prepare('SELECT * FROM ai_agent_versions WHERE agent_id = ? ORDER BY created_at DESC LIMIT 20').all(row.id).map(v => ({
+      id: v.id, version: v.version, status: v.status, evaluation: JSON.parse(v.evaluation_json || '{}'), createdAt: v.created_at, sourceBuildId: v.source_build_id
+    }));
+    res.json({ agent: serializeAgent(row), versions });
+  });
+
+  app.post('/api/v1/ai/agents/:agentId/publish', requireAiWorkspace, requireSameOrigin, (req, res) => {
+    const row = getAgent(db, req.aiWorkspace.id, req.params.agentId);
+    if (!row || Number(row.workspace_id) !== Number(req.aiWorkspace.id)) return apiError(res, 404, 'Agent not found.');
+    db.prepare("UPDATE ai_agents SET status='published', updated_at=? WHERE id=?").run(new Date().toISOString(), row.id);
+    const updated = getAgent(db, req.aiWorkspace.id, row.id);
+    res.json({ agent: serializeAgent(updated) });
+  });
+
+  app.post('/api/v1/ai/agents/:agentId/pause', requireAiWorkspace, requireSameOrigin, (req, res) => {
+    const row = getAgent(db, req.aiWorkspace.id, req.params.agentId);
+    if (!row || Number(row.workspace_id) !== Number(req.aiWorkspace.id)) return apiError(res, 404, 'Agent not found.');
+    db.prepare("UPDATE ai_agents SET status='paused', updated_at=? WHERE id=?").run(new Date().toISOString(), row.id);
+    res.json({ agent: serializeAgent(getAgent(db, req.aiWorkspace.id, row.id)) });
+  });
+
+  app.post('/api/v1/agent-builds', requireAiWorkspace, requireSameOrigin, async (req, res) => {
+    const idempotencyKey = sanitizeText(req.get('x-idempotency-key') || req.body?.idempotencyKey, 120);
+    const { ok, errors, value } = validateBuildRequest(req.body || {});
+    if (!ok) return apiError(res, 422, 'Please correct the highlighted fields.', errors);
+
+    const { build, duplicate } = createBuildRequest(db, req.aiWorkspace.id, value, idempotencyKey);
+    if (!duplicate) {
+      // Fire-and-forget submission; status is persisted and callbacks update it.
+      void submitBuildToN8n(db, build, {
+        webhookUrl: readEnv('N8N_AGENT_FACTORY_WEBHOOK_URL'),
+        secret: readEnv('N8N_WEBHOOK_SECRET'),
+        appOrigin: readEnv('APP_ORIGIN', `${req.protocol}://${req.get('host')}`),
+      }).catch((err) => {
+        db.prepare("UPDATE ai_agent_build_requests SET status='failed', error_code='SUBMIT_EXCEPTION', error_message=?, updated_at=? WHERE id=?")
+          .run(sanitizeText(err?.message, 500), new Date().toISOString(), build.id);
+      });
+    }
+    const fresh = getBuild(db, req.aiWorkspace.id, build.id);
+    res.status(duplicate ? 200 : 201).json({ build: serializeBuild(fresh, listBuildSteps(db, fresh.id)), duplicate });
+  });
+
+  app.get('/api/v1/agent-builds', requireAiWorkspace, (req, res) => {
+    const items = listBuilds(db, req.aiWorkspace.id).map((b) => serializeBuild(b, listBuildSteps(db, b.id)));
+    res.json({ items });
+  });
+
+  app.get('/api/v1/agent-builds/:buildId', requireAiWorkspace, (req, res) => {
+    const build = getBuild(db, req.aiWorkspace.id, req.params.buildId);
+    if (!build) return apiError(res, 404, 'Build not found.');
+    res.json({ build: serializeBuild(build, listBuildSteps(db, build.id)) });
+  });
+
+  // Polling-friendly status endpoint (also used by SSE fallback)
+  app.get('/api/v1/agent-builds/:buildId/events', requireAiWorkspace, (req, res) => {
+    const build = getBuild(db, req.aiWorkspace.id, req.params.buildId);
+    if (!build) return apiError(res, 404, 'Build not found.');
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+    let closed = false;
+    req.on('close', () => { closed = true; });
+    const send = () => {
+      const b = getBuild(db, req.aiWorkspace.id, req.params.buildId);
+      if (!b) return;
+      res.write(`event: build\ndata: ${JSON.stringify(serializeBuild(b, listBuildSteps(db, b.id)))}\n\n`);
+      if (['completed','failed','cancelled'].includes(b.status)) {
+        res.write('event: done\ndata: {}\n\n');
+        res.end();
+        closed = true;
+      }
+    };
+    send();
+    const timer = setInterval(() => { if (closed) { clearInterval(timer); return; } send(); }, 2000);
+    req.on('close', () => clearInterval(timer));
+  });
+
+  app.post('/api/v1/agent-builds/:buildId/retry', requireAiWorkspace, requireSameOrigin, async (req, res) => {
+    const build = getBuild(db, req.aiWorkspace.id, req.params.buildId);
+    if (!build) return apiError(res, 404, 'Build not found.');
+    if (!['failed','cancelled'].includes(build.status)) return apiError(res, 409, 'Only failed or cancelled builds can be retried.');
+    const payload = JSON.parse(build.request_payload_json || '{}');
+    const { build: next } = createBuildRequest(db, req.aiWorkspace.id, {
+      name: payload.name, description: payload.description, category: payload.category, requirements: payload.requirements,
+      targetAudience: payload.target_audience, preferredChannels: payload.preferred_channels, capabilities: payload.capabilities,
+      constraints: payload.constraints, knowledgeSources: payload.knowledge_sources,
+    }, `retry:${build.id}:${Date.now()}`);
+    void submitBuildToN8n(db, next, {
+      webhookUrl: readEnv('N8N_AGENT_FACTORY_WEBHOOK_URL'),
+      secret: readEnv('N8N_WEBHOOK_SECRET'),
+      appOrigin: readEnv('APP_ORIGIN', `${req.protocol}://${req.get('host')}`),
+    }).catch(() => {});
+    res.status(201).json({ build: serializeBuild(getBuild(db, req.aiWorkspace.id, next.id), listBuildSteps(db, next.id)) });
+  });
+
+  app.post('/api/v1/agent-builds/:buildId/cancel', requireAiWorkspace, requireSameOrigin, (req, res) => {
+    const build = getBuild(db, req.aiWorkspace.id, req.params.buildId);
+    if (!build) return apiError(res, 404, 'Build not found.');
+    if (['completed','failed','cancelled'].includes(build.status)) return apiError(res, 409, 'This build can no longer be cancelled.');
+    db.prepare("UPDATE ai_agent_build_requests SET status='cancelled', progress_message='Cancelled by user.', updated_at=?, completed_at=? WHERE id=?")
+      .run(new Date().toISOString(), new Date().toISOString(), build.id);
+    res.json({ build: serializeBuild(getBuild(db, req.aiWorkspace.id, build.id), listBuildSteps(db, build.id)) });
+  });
+
+  // n8n callbacks (server-to-server, signed)
+  function verifyN8nCallback(req, res) {
+    const secret = readEnv('N8N_CALLBACK_SECRET') || readEnv('N8N_WEBHOOK_SECRET');
+    const configured = !!(readEnv('N8N_CALLBACK_SECRET') || readEnv('N8N_WEBHOOK_SECRET'));
+    if (!configured) {
+      // Allow only in explicit local dev mode.
+      if (readEnv('NODE_ENV') === 'production') {
+        apiError(res, 503, 'Callback secret is not configured.');
+        return false;
+      }
+      return true;
+    }
+    const sig = req.get('x-techstuff-signature') || req.get('x-signature');
+    const raw = req.rawBody || JSON.stringify(req.body || {});
+    if (!verifySignature(secret, raw, sig)) {
+      apiError(res, 401, 'Invalid callback signature.');
+      return false;
+    }
+    return true;
+  }
+
+  app.post('/api/v1/webhooks/n8n/progress', (req, res) => {
+    if (!verifyN8nCallback(req, res)) return;
+    const result = applyProgressCallback(db, req.body || {});
+    if (!result.ok) return apiError(res, 404, result.error || 'Not found');
+    res.json({ received: true, duplicate: !!result.duplicate, ignored: !!result.ignored });
+  });
+
+  app.post('/api/v1/webhooks/n8n/completion', (req, res) => {
+    if (!verifyN8nCallback(req, res)) return;
+    const result = applyCompletionCallback(db, req.body || {});
+    if (!result.ok) return apiError(res, 404, result.error || 'Not found');
+    res.json({ received: true, duplicate: !!result.duplicate, agentId: result.agentId || null });
+  });
+
+  app.post('/api/v1/webhooks/n8n/failure', (req, res) => {
+    if (!verifyN8nCallback(req, res)) return;
+    const result = applyFailureCallback(db, req.body || {});
+    if (!result.ok) return apiError(res, 404, result.error || 'Not found');
+    res.json({ received: true, duplicate: !!result.duplicate });
+  });
   app.use('/api', (_req, res) => {
     apiError(res, 404, 'API route not found.')
   })

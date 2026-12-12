@@ -31,6 +31,16 @@ const AdminRequestsPage = lazy(() => import('./pages/AdminRequestsPage'))
 const AdminRequestDetailPage = lazy(() => import('./pages/AdminRequestDetailPage'))
 const AdminEnquiriesPage = lazy(() => import('./pages/AdminEnquiriesPage'))
 const AdminEnquiryDetailPage = lazy(() => import('./pages/AdminEnquiryDetailPage'))
+const AiHomePage = lazy(() => import('./pages/ai/AiHomePage'))
+const AiMarketplacePage = lazy(() => import('./pages/ai/AiMarketplacePage'))
+const AiAgentDetailPage = lazy(() => import('./pages/ai/AiAgentDetailPage'))
+const AiCreatePage = lazy(() => import('./pages/ai/AiCreatePage'))
+const AiPricingPage = lazy(() => import('./pages/ai/AiPricingPage'))
+const AiDashboardPage = lazy(() => import('./pages/ai/AiDashboardPage'))
+const AiBuildsPage = lazy(() => import('./pages/ai/AiBuildsPage'))
+const AiBuildDetailPage = lazy(() => import('./pages/ai/AiBuildDetailPage'))
+const AiAgentsPage = lazy(() => import('./pages/ai/AiAgentsPage'))
+const AiAuthPage = lazy(() => import('./pages/ai/AiAuthPage'))
 
 export default function App() {
   return (
@@ -53,6 +63,17 @@ export default function App() {
           <Route path="/partnerships" element={<PartnershipsPage />} />
           <Route path="/partnerships/enquiry" element={<PartnershipEnquiryPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/ai" element={<AiHomePage />} />
+          <Route path="/ai/marketplace" element={<AiMarketplacePage />} />
+          <Route path="/ai/marketplace/:slug" element={<AiAgentDetailPage />} />
+          <Route path="/ai/create" element={<AiCreatePage />} />
+          <Route path="/ai/pricing" element={<AiPricingPage />} />
+          <Route path="/ai/auth" element={<AiAuthPage />} />
+          <Route path="/dashboard/ai" element={<AiDashboardPage />} />
+          <Route path="/dashboard/ai/agents" element={<AiAgentsPage />} />
+          <Route path="/dashboard/ai/builds" element={<AiBuildsPage />} />
+          <Route path="/dashboard/ai/builds/:buildId" element={<AiBuildDetailPage />} />
+          <Route path="/dashboard/ai/create" element={<AiCreatePage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

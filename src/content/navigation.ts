@@ -2,7 +2,7 @@ export const mainNav = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Products', to: '/products' },
-  { label: 'Request a Product', to: '/request-product' },
+  { label: 'AI', to: '/ai' },
   { label: 'Academy', to: '/academy' },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'Partnerships', to: '/partnerships' },
