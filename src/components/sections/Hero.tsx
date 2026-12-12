@@ -47,7 +47,7 @@ export function Hero() {
     <section
       id="core"
       aria-label="TechStuff introduction"
-      className="relative overflow-hidden px-5 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-14 md:px-12 md:pb-24 md:pt-20 lg:px-20"
+      className="relative z-0 overflow-hidden px-5 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-14 md:px-12 md:pb-24 md:pt-20 lg:px-20"
     >
       <div
         className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[rgba(124,232,255,0.055)] to-transparent"
