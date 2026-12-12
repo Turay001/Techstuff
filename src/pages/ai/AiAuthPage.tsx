@@ -1,54 +1,234 @@
-﻿import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi } from '../../lib/aiApi'
+import { useCustomerAuth } from '../../components/auth/CustomerAuth'
+import { getNeonAuthClient, isNeonAuthConfigured } from '../../lib/neonAuth'
+
+type Mode = 'login' | 'register' | 'forgot' | 'reset' | 'verify'
+
+async function establishBridgedSession(accessToken: string) {
+  const res = await fetch('/api/v1/ai/auth/neon/session', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+    body: JSON.stringify({ accessToken }),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error((data as any)?.error?.message || 'Could not establish a local session.')
+  return data
+}
+
+async function getNeonAccessToken(client: any): Promise<string | null> {
+  try {
+    if (typeof client?.getJWTToken === 'function') return await client.getJWTToken()
+    if (typeof client?.adapter?.getJWTToken === 'function') return await client.adapter.getJWTToken()
+    const session = await client?.getSession?.()
+    return session?.data?.session?.token || session?.data?.token || session?.token || null
+  } catch {
+    return null
+  }
+}
 
 export default function AiAuthPage() {
   const [params] = useSearchParams()
   const next = params.get('next') || '/dashboard/ai'
   const nav = useNavigate()
-  const [mode, setMode] = useState<'login' | 'register'>('login')
+  const { refresh } = useCustomerAuth()
+  const initialMode = (params.get('mode') as Mode) || 'login'
+  const [mode, setMode] = useState<Mode>(['login', 'register', 'forgot', 'reset', 'verify'].includes(initialMode) ? initialMode : 'login')
   const [name, setName] = useState('')
   const [ownerName, setOwnerName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [otp, setOtp] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(false)
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault(); setLoading(true); setError('')
-    try {
-      if (mode === 'register') await aiApi.register({ name, ownerName, email, password })
-      else await aiApi.login({ email, password })
-      nav(next)
-    } catch (err: any) { setError(err.message || 'Authentication failed.') }
-    finally { setLoading(false) }
+  const neonEnabled = isNeonAuthConfigured()
+  const neonClient = getNeonAuthClient()
+
+  useEffect(() => {
+    const m = params.get('mode') as Mode
+    if (m && ['login', 'register', 'forgot', 'reset', 'verify'].includes(m)) setMode(m)
+  }, [params])
+
+  async function legacySubmit() {
+    if (mode === 'register') await aiApi.register({ name, ownerName, email, password })
+    else await aiApi.login({ email, password })
+    await refresh()
+    nav(next)
   }
+
+  async function neonSubmit() {
+    if (!neonClient) throw new Error('Neon Auth is not configured.')
+    const client: any = neonClient
+    const auth = client // Better Auth client is exposed directly
+
+    if (mode === 'register') {
+      const result = await auth.signUp?.email?.({ email, password, name: ownerName || name || email.split('@')[0] })
+      if (result?.error) throw new Error(result.error.message || 'Could not create account.')
+      // Some configs require verification; try to establish session anyway.
+      const token = await getNeonAccessToken(client)
+      if (token) {
+        await establishBridgedSession(token)
+        await refresh()
+        nav(next)
+        return
+      }
+      setNotice('Account created. If email verification is required, enter the verification code sent to your email.')
+      setMode('verify')
+      return
+    }
+
+    if (mode === 'login') {
+      const result = await auth.signIn?.email?.({ email, password })
+      if (result?.error) throw new Error(result.error.message || 'Sign in failed.')
+      const token = await getNeonAccessToken(client)
+      if (!token) throw new Error('Signed in, but no session token was returned. Please try again.')
+      await establishBridgedSession(token)
+      await refresh()
+      nav(next)
+      return
+    }
+
+    if (mode === 'forgot') {
+      const redirectTo = `${window.location.origin}/auth?mode=reset`
+      const result = await auth.requestPasswordReset?.({ email, redirectTo })
+      if (result?.error) throw new Error(result.error.message || 'Could not request password reset.')
+      setNotice('If the account exists, a password reset email/code was sent. Check your inbox.')
+      setMode('reset')
+      return
+    }
+
+    if (mode === 'reset') {
+      // Better Auth email OTP / reset flows vary by config; support common shapes.
+      const token = params.get('token') || otp
+      const result = await auth.resetPassword?.({ newPassword: password, token })
+      if (result?.error) throw new Error(result.error.message || 'Could not reset password.')
+      setNotice('Password reset successful. You can now sign in.')
+      setMode('login')
+      setPassword('')
+      setConfirmPassword('')
+      setOtp('')
+      return
+    }
+
+    if (mode === 'verify') {
+      const result = await auth.emailOtp?.verifyEmail?.({ email, otp }) || await auth.verifyEmail?.({ query: { token: otp, email } })
+      if (result?.error) throw new Error(result.error.message || 'Could not verify email.')
+      setNotice('Email verified. Please sign in.')
+      setMode('login')
+      return
+    }
+  }
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    setError('')
+    setNotice('')
+    if ((mode === 'register' || mode === 'reset') && password !== confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
+    setLoading(true)
+    try {
+      if (neonEnabled && (mode === 'register' || mode === 'login' || mode === 'forgot' || mode === 'reset' || mode === 'verify')) {
+        await neonSubmit()
+      } else {
+        if (mode === 'forgot' || mode === 'reset' || mode === 'verify') {
+          throw new Error('Self-service password reset/email verification requires Neon Auth runtime configuration.')
+        }
+        await legacySubmit()
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Authentication failed. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const title = mode === 'login' ? 'Sign in to AI Agent'
+    : mode === 'register' ? 'Create your AI Agent account'
+    : mode === 'forgot' ? 'Reset your password'
+    : mode === 'reset' ? 'Set a new password'
+    : 'Verify your email'
 
   return (
     <PageShell
-      eyebrow="TechStuff AI"
-      title={mode === 'login' ? 'Sign in to your AI workspace' : 'Create your AI workspace'}
-      intro="Manage agent builds, generated agents, and deployment settings from your workspace."
-      breadcrumbs={[{ label: 'AI', to: '/ai' }, { label: 'Sign in' }]}
+      eyebrow="TechStuff Products"
+      title={title}
+      intro="Use one TechStuff account to access AI Agent and connected platform services. Your account and workspace ownership are preserved."
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: mode === 'register' ? 'Create account' : mode === 'login' ? 'Sign in' : 'Account' }]}
     >
       <div className="max-w-xl panel p-6 md:p-8">
-        <div className="flex gap-2">
-          <button className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='login'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => setMode('login')}>SIGN IN</button>
-          <button className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='register'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => setMode('register')}>CREATE WORKSPACE</button>
+        <div className="flex gap-2 flex-wrap">
+          <button type="button" className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='login'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => { setMode('login'); setError(''); setNotice('') }}>SIGN IN</button>
+          <button type="button" className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='register'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => { setMode('register'); setError(''); setNotice('') }}>CREATE ACCOUNT</button>
         </div>
+
         <form onSubmit={submit} className="mt-6 space-y-4">
           {mode === 'register' && (
             <>
-              <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">WORKSPACE NAME</span><input value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" required /></label>
-              <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">YOUR NAME</span><input value={ownerName} onChange={e=>setOwnerName(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" required /></label>
+              <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">WORKSPACE NAME</span><input value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" placeholder="e.g. My Business" required /></label>
+              <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">YOUR NAME</span><input value={ownerName} onChange={e=>setOwnerName(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" placeholder="Your full name" required /></label>
             </>
           )}
-          <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">EMAIL</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" required /></label>
-          <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">PASSWORD</span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" minLength={8} required /></label>
-          {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
-          <button type="submit" className="btn-primary" disabled={loading}>{loading ? '[ PLEASE WAIT... ]' : mode === 'login' ? '[ SIGN IN ]' : '[ CREATE WORKSPACE ]'}</button>
+
+          {(mode === 'login' || mode === 'register' || mode === 'forgot' || mode === 'verify') && (
+            <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">EMAIL</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" placeholder="you@example.com" autoComplete="email" required /></label>
+          )}
+
+          {(mode === 'login' || mode === 'register' || mode === 'reset') && (
+            <label className="block">
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">{mode === 'reset' ? 'NEW PASSWORD' : 'PASSWORD'}</span>
+              <div className="mt-2 flex border border-[var(--ice-line)]">
+                <input type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} className="w-full bg-transparent px-4 py-3 text-sm text-[var(--frost)] outline-none" minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required />
+                <button type="button" onClick={() => setShowPassword(v => !v)} className="px-3 font-mono text-[10px] tracking-[0.1em] text-[var(--muted)] hover:text-[var(--frost)]" aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? 'HIDE' : 'SHOW'}</button>
+              </div>
+            </label>
+          )}
+
+          {(mode === 'register' || mode === 'reset') && (
+            <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">CONFIRM PASSWORD</span><input type={showPassword ? 'text' : 'password'} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" minLength={8} autoComplete="new-password" required /></label>
+          )}
+
+          {(mode === 'reset' || mode === 'verify') && !params.get('token') && (
+            <label className="block"><span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">{mode === 'verify' ? 'VERIFICATION CODE' : 'RESET CODE (IF NO LINK TOKEN)'}</span><input value={otp} onChange={e=>setOtp(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-transparent px-4 py-3 text-sm text-[var(--frost)]" placeholder="Enter code" /></label>
+          )}
+
+          {mode === 'register' && <p className="text-xs text-[var(--muted)]">Use at least 8 characters. {neonEnabled ? 'You may be asked to verify your email.' : 'Account is created in the existing TechStuff platform.'}</p>}
+          {error && <p className="text-sm text-[var(--danger)]" role="alert">{error}</p>}
+          {notice && <p className="text-sm text-[var(--cryo)]" role="status">{notice}</p>}
+
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? '[ PLEASE WAIT... ]' : mode === 'login' ? '[ SIGN IN ]' : mode === 'register' ? '[ CREATE ACCOUNT ]' : mode === 'forgot' ? '[ SEND RESET LINK ]' : mode === 'reset' ? '[ RESET PASSWORD ]' : '[ VERIFY EMAIL ]'}
+          </button>
+
+          {mode === 'login' && (
+            <p className="text-xs text-[var(--muted)]">
+              Forgot password?{' '}
+              {neonEnabled ? (
+                <button type="button" className="text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => { setMode('forgot'); setError(''); setNotice('') }}>Reset it</button>
+              ) : (
+                <a className="text-[var(--cryo)] hover:text-[var(--frost)]" href="mailto:info@techstuff.tech?subject=Account%20password%20reset%20request">Contact support</a>
+              )}
+              {' '}for account recovery.
+            </p>
+          )}
         </form>
+
+        <p className="mt-5 text-xs text-[var(--muted)]">
+          {mode === 'login' ? (
+            <>No account yet? <button type="button" className="text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => { setMode('register'); setError(''); setNotice('') }}>Create one</button>.</>
+          ) : (
+            <>Already have an account? <button type="button" className="text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => { setMode('login'); setError(''); setNotice('') }}>Sign in</button>.</>
+          )}
+        </p>
+        {neonEnabled && <p className="mt-3 text-[10px] font-mono tracking-[0.08em] text-[var(--muted)]">Auth: Neon Auth runtime configured</p>}
       </div>
     </PageShell>
   )

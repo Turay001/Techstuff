@@ -48,6 +48,31 @@ export default function ProductsPage() {
       }
     >
       <div className="grid gap-5 md:grid-cols-2">
+        <article className="panel flex flex-col p-6 md:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">AI PRODUCT</p>
+            <StatusBadge tone="pending">LIVE / IN DEVELOPMENT</StatusBadge>
+          </div>
+          <h2 className="mt-5 font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[var(--frost)]">
+            AI Agent
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+            Build, manage, and deploy AI agents for your business. Browse ready-made agents or describe what you need and TechStuff will generate a custom agent workflow.
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {['Agent Marketplace', 'Custom Agent Builder', 'Business Automation'].map((category) => (
+              <li key={category} className="border border-[var(--ice-line)] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[var(--muted)]">
+                {category}
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/ai"
+            className="mt-auto pt-7 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
+          >
+            [ EXPLORE AI Agent ]
+          </Link>
+        </article>
         {products.map((product) => (
           <ProductCard key={product.slug} product={product} />
         ))}

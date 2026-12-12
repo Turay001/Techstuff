@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi, CATEGORY_LABELS, type AiAgent } from '../../lib/aiApi'
@@ -9,17 +9,17 @@ export default function AiAgentDetailPage() {
   const [error, setError] = useState('')
   useEffect(() => { aiApi.marketplaceAgent(slug).then((d) => setAgent(d.agent)).catch((e) => setError(e.message)) }, [slug])
 
-  if (error) return <PageShell eyebrow="TechStuff AI" title="Agent not found" intro={error}><Link to="/ai/marketplace" className="btn-secondary">[ BACK TO MARKETPLACE ]</Link></PageShell>
-  if (!agent) return <PageShell eyebrow="TechStuff AI" title="Loading agent..." intro="Please wait."><p className="text-sm text-[var(--muted)]">Loading...</p></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="Agent not found" intro={error}><Link to="/ai/marketplace" className="btn-secondary">[ BACK TO MARKETPLACE ]</Link></PageShell>
+  if (!agent) return <PageShell eyebrow="AI Agent" title="Loading agent..." intro="Please wait."><p className="text-sm text-[var(--muted)]">Loading...</p></PageShell>
 
   return (
     <PageShell
       eyebrow={CATEGORY_LABELS[agent.category] || agent.category}
       title={agent.name}
-      metaTitle={`${agent.name} | TechStuff AI Marketplace`}
+      metaTitle={`${agent.name} | TechStuff AI Agent Marketplace`}
       intro={agent.description}
       actions={<><Link to="/ai/create" className="btn-primary">[ BUILD SIMILAR AGENT ]</Link><Link to="/contact" className="btn-secondary">[ TALK TO TECHSTUFF ]</Link></>}
-      breadcrumbs={[{ label: 'AI', to: '/ai' }, { label: 'Marketplace', to: '/ai/marketplace' }, { label: agent.name }]}
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Marketplace', to: '/ai/marketplace' }, { label: agent.name }]}
     >
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="panel p-6 lg:col-span-2">

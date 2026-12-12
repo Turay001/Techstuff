@@ -3,13 +3,13 @@ import { PageShell } from '../../components/layout/PageShell'
 
 const plans = [
   { name: 'Starter', price: 'Custom', note: 'For individuals and small teams starting with one agent.', items: ['1 active agent', 'Agent builder access', 'Build tracking', 'Email/WhatsApp handoff support'] },
-  { name: 'Business', price: 'Custom', note: 'For teams using AI agents in operations or customer support.', items: ['Multiple agents', 'Marketplace templates', 'Priority setup support', 'Integration planning'] },
+  { name: 'Business', price: 'Custom', note: 'For teams using AI Agent in operations or customer support.', items: ['Multiple agents', 'Marketplace templates', 'Priority setup support', 'Integration planning'] },
   { name: 'Custom', price: 'Quote', note: 'For organisations needing custom workflows, integrations, or private deployments.', items: ['Custom agent factory workflows', 'Knowledge/integration setup', 'Governance & review', 'Dedicated support'] },
 ]
 
 export default function AiPricingPage() {
   return (
-    <PageShell eyebrow="TechStuff AI" title="Pricing" metaTitle="TechStuff AI Pricing" intro="Pricing is confirmed based on your use case, channels, and support needs. No fake package claims — contact TechStuff for a real quote." breadcrumbs={[{ label: 'AI', to: '/ai' }, { label: 'Pricing' }]}>
+    <PageShell eyebrow="AI Agent" title="Pricing" metaTitle="TechStuff AI Pricing" intro="Pricing is confirmed based on your use case, channels, and support needs. No fake package claims — contact TechStuff for a real quote." breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Pricing' }]}>
       <div className="grid gap-5 md:grid-cols-3">
         {plans.map((p) => (
           <article key={p.name} className="panel p-6 flex flex-col">

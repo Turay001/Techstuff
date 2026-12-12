@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi, CATEGORY_LABELS, type AiWorkspace } from '../../lib/aiApi'
@@ -44,19 +44,19 @@ export default function AiCreatePage() {
 
   return (
     <PageShell
-      eyebrow="TechStuff AI"
+      eyebrow="TechStuff Products"
       title="Create a custom AI agent"
-      metaTitle="Create an AI Agent | TechStuff AI"
+      metaTitle="Create an AI Agent | TechStuff AI Agent"
       intro="Describe the agent you need in plain language. TechStuff will send your request to the Agent Factory workflow, track progress, and save the generated agent specification to your workspace."
-      breadcrumbs={[{ label: 'AI', to: '/ai' }, { label: 'Create' }]}
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Create' }]}
     >
       {!authChecked && <p className="text-sm text-[var(--muted)]">Checking your workspace...</p>}
       {authChecked && !workspace && (
         <div className="panel p-6 max-w-2xl">
           <h2 className="font-display text-xl font-bold text-[var(--frost)]">Sign in to build an agent</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">You need a TechStuff AI workspace to create, track, and manage agent builds.</p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">You need a TechStuff AI Agent account to create, track, and manage agent builds.</p>
           <div className="mt-5 flex gap-3 flex-wrap">
-            <Link to="/ai/auth?next=/ai/create" className="btn-primary">[ SIGN IN / CREATE WORKSPACE ]</Link>
+            <Link to="/ai/auth?next=/ai/create" className="btn-primary">[ SIGN IN / CREATE ACCOUNT ]</Link>
             <Link to="/ai/marketplace" className="btn-secondary">[ BROWSE MARKETPLACE ]</Link>
           </div>
         </div>

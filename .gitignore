@@ -33,3 +33,8 @@ data/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+
+opencode.json
+
+backups/
+.neon

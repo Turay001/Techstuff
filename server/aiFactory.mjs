@@ -88,15 +88,76 @@ export async function authenticateWorkspace(db, { email, password }) {
   return row
 }
 
-export function createAiSession(db, workspace, { ip, userAgent }) {
+export function createAiSession(db, workspace, { ip, userAgent, authProvider = 'legacy' }) {
   const token = crypto.randomBytes(32).toString('base64url')
   const now = new Date()
   const expires = new Date(now.getTime() + SESSION_TTL_MS)
   db.prepare(
-    `INSERT INTO ai_workspace_sessions (token_hash, workspace_id, expires_at, created_at, last_seen_at, ip, user_agent)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
-  ).run(hashToken(token), workspace.id, expires.toISOString(), now.toISOString(), now.toISOString(), ip ?? null, cleanText(userAgent, 300))
+    `INSERT INTO ai_workspace_sessions (token_hash, workspace_id, expires_at, created_at, last_seen_at, ip, user_agent, auth_provider)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(hashToken(token), workspace.id, expires.toISOString(), now.toISOString(), now.toISOString(), ip ?? null, cleanText(userAgent, 300), cleanText(authProvider, 32) || 'legacy')
   return { token, expiresAt: expires.toISOString() }
+}
+
+/**
+ * Bridge Neon Auth (Better Auth) identity into existing TechStuff workspace model.
+ * Preserves existing accounts by linking on verified email / existing workspace.
+ * Does not delete or overwrite legacy password hashes.
+ */
+export function upsertWorkspaceFromNeonAuthUser(db, neonUser) {
+  const email = cleanText(neonUser?.email, 254).toLowerCase()
+  const neonAuthUserId = cleanText(neonUser?.neonAuthUserId || neonUser?.sub, 200)
+  const name = cleanText(neonUser?.name, 120) || email.split('@')[0] || 'TechStuff User'
+  const emailVerified = neonUser?.emailVerified === true
+  if (!email || !isEmail(email) || !neonAuthUserId) {
+    throw Object.assign(new Error('Invalid Neon Auth identity.'), { status: 401 })
+  }
+  if (!emailVerified) {
+    throw Object.assign(new Error('Verified email is required.'), { status: 403 })
+  }
+
+  const now = nowIso()
+  const bySubject = db.prepare('SELECT * FROM platform_users WHERE neon_auth_user_id = ?').get(neonAuthUserId)
+  const byEmail = db.prepare('SELECT * FROM platform_users WHERE lower(email) = ?').get(email)
+
+  if (bySubject && byEmail && Number(bySubject.id) !== Number(byEmail.id)) {
+    throw Object.assign(new Error('Account linking conflict. Please contact support.'), { status: 409 })
+  }
+  if (byEmail && byEmail.neon_auth_user_id && String(byEmail.neon_auth_user_id) !== neonAuthUserId) {
+    throw Object.assign(new Error('This email is already linked to a different sign-in identity.'), { status: 409 })
+  }
+  if (bySubject && String(bySubject.email).toLowerCase() !== email) {
+    throw Object.assign(new Error('Sign-in identity email mismatch. Please contact support.'), { status: 409 })
+  }
+
+  let platformUserId
+  const existingPlatform = bySubject || byEmail
+  if (existingPlatform) {
+    db.prepare(`UPDATE platform_users SET neon_auth_user_id = COALESCE(neon_auth_user_id, ?), email = ?, name = CASE WHEN ? != '' THEN ? ELSE name END, updated_at = ?, is_active = 1 WHERE id = ?`)
+      .run(neonAuthUserId, email, name, name, now, existingPlatform.id)
+    platformUserId = existingPlatform.id
+  } else {
+    const info = db.prepare(`INSERT INTO platform_users (neon_auth_user_id, email, name, role, is_active, created_at, updated_at) VALUES (?, ?, ?, 'customer', 1, ?, ?)`)
+      .run(neonAuthUserId, email, name, now, now)
+    platformUserId = Number(info.lastInsertRowid)
+  }
+
+  const existingWorkspace = db.prepare('SELECT * FROM ai_workspaces WHERE lower(owner_email) = ?').get(email)
+  if (existingWorkspace) {
+    if (existingWorkspace.owner_user_id && Number(existingWorkspace.owner_user_id) !== Number(platformUserId)) {
+      throw Object.assign(new Error('Workspace ownership conflict. Please contact support.'), { status: 409 })
+    }
+    db.prepare(`UPDATE ai_workspaces SET owner_name = CASE WHEN owner_name = '' THEN ? ELSE owner_name END, owner_user_id = COALESCE(owner_user_id, ?), updated_at = ?, is_active = 1 WHERE id = ?`)
+      .run(name, platformUserId, now, existingWorkspace.id)
+    return db.prepare('SELECT * FROM ai_workspaces WHERE id = ?').get(existingWorkspace.id)
+  }
+
+  const workspaceName = `${name}'s Workspace`.slice(0, 120)
+  const info = db.prepare(
+    `INSERT INTO ai_workspaces (name, owner_email, owner_name, password_hash, plan, is_active, created_at, updated_at, owner_user_id)
+     VALUES (?, ?, ?, NULL, 'free', 1, ?, ?, ?)`,
+  ).run(workspaceName, email, name, now, now, platformUserId)
+  return db.prepare('SELECT * FROM ai_workspaces WHERE id = ?').get(Number(info.lastInsertRowid))
 }
 
 export function getWorkspaceFromRequest(db, req) {

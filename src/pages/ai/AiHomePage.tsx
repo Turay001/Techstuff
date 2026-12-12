@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { Reveal } from '../../components/ui/Reveal'
 import { CATEGORY_LABELS } from '../../lib/aiApi'
@@ -8,10 +8,11 @@ const categories = Object.entries(CATEGORY_LABELS)
 export default function AiHomePage() {
   return (
     <PageShell
-      eyebrow="TechStuff AI"
-      title="Build and deploy AI agents that work for your business."
-      metaTitle="TechStuff AI | AI Agent Marketplace & Builder"
-      intro="Browse ready-made AI agents or describe what you need in plain language. TechStuff AI turns your requirements into a configured agent specification through a secure agent-building workflow."
+      eyebrow="TechStuff Products"
+      title="Build and deploy AI Agent that work for your business."
+      metaTitle="AI Agent | TechStuff"
+      intro="Browse ready-made AI Agent or describe what you need in plain language. TechStuff AI Agent turns your requirements into a configured agent specification through a secure agent-building workflow."
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent' }]}
       actions={
         <>
           <Link to="/ai/create" className="btn-primary">[ CREATE AN AGENT ]</Link>

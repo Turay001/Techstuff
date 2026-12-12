@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi, CATEGORY_LABELS, type AiAgent } from '../../lib/aiApi'
@@ -18,10 +18,11 @@ export default function AiMarketplacePage() {
 
   return (
     <PageShell
-      eyebrow="TechStuff AI"
+      eyebrow="TechStuff Products"
       title="AI Agent Marketplace"
-      metaTitle="AI Agent Marketplace | TechStuff AI"
+      metaTitle="AI Agent Marketplace | TechStuff AI Agent"
       intro="Browse ready-made agent templates. Select one to view capabilities, integrations, and setup details. Marketplace listings are managed by TechStuff and backed by real platform records."
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Marketplace' }]}
       actions={<Link to="/ai/create" className="btn-primary">[ CREATE CUSTOM AGENT ]</Link>}
     >
       <div className="flex flex-wrap gap-2">

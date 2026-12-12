@@ -5,6 +5,7 @@ import { SiteLayout } from './components/layout/SiteLayout'
 import { SiteStructuredData } from './components/seo/SiteStructuredData'
 import { AdminAuthProvider, RequireAdmin } from './components/admin/AdminAuth'
 import { AdminLayout } from './components/admin/AdminLayout'
+import { CustomerAuthProvider, RequireCustomerAuth } from './components/auth/CustomerAuth'
 
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
@@ -45,6 +46,7 @@ const AiAuthPage = lazy(() => import('./pages/ai/AiAuthPage'))
 export default function App() {
   return (
     <BrowserRouter>
+      <CustomerAuthProvider>
       <SiteStructuredData />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -69,11 +71,14 @@ export default function App() {
           <Route path="/ai/create" element={<AiCreatePage />} />
           <Route path="/ai/pricing" element={<AiPricingPage />} />
           <Route path="/ai/auth" element={<AiAuthPage />} />
-          <Route path="/dashboard/ai" element={<AiDashboardPage />} />
-          <Route path="/dashboard/ai/agents" element={<AiAgentsPage />} />
-          <Route path="/dashboard/ai/builds" element={<AiBuildsPage />} />
-          <Route path="/dashboard/ai/builds/:buildId" element={<AiBuildDetailPage />} />
-          <Route path="/dashboard/ai/create" element={<AiCreatePage />} />
+          <Route path="/auth" element={<AiAuthPage />} />
+          <Route path="/login" element={<Navigate to="/auth?mode=login" replace />} />
+          <Route path="/signup" element={<Navigate to="/auth?mode=register" replace />} />
+          <Route path="/dashboard/ai" element={<RequireCustomerAuth><AiDashboardPage /></RequireCustomerAuth>} />
+          <Route path="/dashboard/ai/agents" element={<RequireCustomerAuth><AiAgentsPage /></RequireCustomerAuth>} />
+          <Route path="/dashboard/ai/builds" element={<RequireCustomerAuth><AiBuildsPage /></RequireCustomerAuth>} />
+          <Route path="/dashboard/ai/builds/:buildId" element={<RequireCustomerAuth><AiBuildDetailPage /></RequireCustomerAuth>} />
+          <Route path="/dashboard/ai/create" element={<RequireCustomerAuth><AiCreatePage /></RequireCustomerAuth>} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
@@ -110,6 +115,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/admin/requests" replace />} />
         </Route>
       </Routes>
+      </CustomerAuthProvider>
     </BrowserRouter>
   )
 }

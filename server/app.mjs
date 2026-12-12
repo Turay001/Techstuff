@@ -36,9 +36,11 @@ import {
   serializeBuild,
   setAiSessionCookie,
   submitBuildToN8n,
+  upsertWorkspaceFromNeonAuthUser,
   validateBuildRequest,
   verifySignature,
 } from './aiFactory.mjs'
+import { getNeonAuthUserFromRequest, verifyNeonAuthToken } from './neonAuth.mjs'
 import { openDatabase } from './db.mjs'
 import { readBooleanEnv, readEnv } from './env.mjs'
 import {
@@ -731,6 +733,34 @@ export async function createApp({
     const ws = getWorkspaceFromRequest(db, req);
     if (!ws) return apiError(res, 401, 'Sign in to continue.');
     res.json({ workspace: ws });
+  });
+
+  // Neon Auth bridge: verifies Neon Auth JWT (Better Auth) and creates/links a
+  // local TechStuff workspace session. Preserves existing accounts/sessions.
+  app.post('/api/v1/ai/auth/neon/session', loginLimiter, requireSameOrigin, async (req, res) => {
+    try {
+      const bearer = String(req.headers.authorization || '').match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
+      const token = bearer || String(req.body?.accessToken || req.body?.token || '').trim();
+      if (!token) return apiError(res, 401, 'Missing Neon Auth token.');
+
+      const neonUser = await getNeonAuthUserFromRequest({ headers: { authorization: `Bearer ${token}` } });
+      if (!neonUser) return apiError(res, 401, 'Invalid or expired Neon Auth session.');
+      if (!neonUser.emailVerified) {
+        return apiError(res, 403, 'Email verification is required before this account can access the workspace.');
+      }
+
+      const workspace = upsertWorkspaceFromNeonAuthUser(db, neonUser);
+      const session = createAiSession(db, workspace, {
+        ip: req.ip,
+        userAgent: req.get('user-agent'),
+        authProvider: 'neon_auth',
+      });
+      setAiSessionCookie(res, session.token, { secure: secureCookies });
+      return res.json({ workspace: publicWorkspace(workspace), authProvider: 'neon_auth' });
+    } catch (error) {
+      const status = Number(error?.status) || 500;
+      return apiError(res, status, status === 500 ? 'Could not establish a session.' : error.message);
+    }
   });
 
   app.get('/api/v1/ai/marketplace', (_req, res) => {

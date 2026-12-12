@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi, type AiAgent, type AiBuild, type AiWorkspace } from '../../lib/aiApi'
@@ -18,7 +18,7 @@ export default function AiDashboardPage() {
     })()
   }, [])
 
-  if (error) return <PageShell eyebrow="TechStuff AI" title="AI Dashboard" intro="Sign in to view your workspace."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="AI Agent Dashboard" intro="Sign in to view your workspace."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
 
   const active = agents.filter(a => a.status === 'published').length
   const building = builds.filter(b => ['queued','submitted','processing'].includes(b.status)).length
@@ -26,11 +26,11 @@ export default function AiDashboardPage() {
 
   return (
     <PageShell
-      eyebrow="TechStuff AI"
+      eyebrow="AI Agent"
       title="Dashboard"
       intro={workspace ? `Workspace: ${workspace.name}. Manage your agent builds and generated agents.` : 'Loading workspace...'}
       actions={<><Link to="/ai/create" className="btn-primary">[ CREATE AGENT ]</Link><Link to="/ai/marketplace" className="btn-secondary">[ MARKETPLACE ]</Link></>}
-      breadcrumbs={[{ label: 'AI', to: '/ai' }, { label: 'Dashboard' }]}
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Dashboard' }]}
     >
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[{label:'Agents', value: agents.length}, {label:'Active agents', value: active}, {label:'Builds in progress', value: building}, {label:'Failed builds', value: failed}].map(s => (

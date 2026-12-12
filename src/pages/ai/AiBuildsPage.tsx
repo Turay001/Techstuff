@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi, type AiBuild } from '../../lib/aiApi'
@@ -7,9 +7,9 @@ export default function AiBuildsPage() {
   const [items, setItems] = useState<AiBuild[]>([])
   const [error, setError] = useState('')
   useEffect(() => { aiApi.builds().then(d => setItems(d.items)).catch(e => setError(e.message)) }, [])
-  if (error) return <PageShell eyebrow="TechStuff AI" title="Agent Builds" intro="Sign in to view builds."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai/builds" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="Agent Builds" intro="Sign in to view builds."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai/builds" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
   return (
-    <PageShell eyebrow="TechStuff AI" title="Agent Builds" intro="Track agent generation requests and their current status." breadcrumbs={[{label:'AI',to:'/ai'},{label:'Dashboard',to:'/dashboard/ai'},{label:'Builds'}]} actions={<Link to="/ai/create" className="btn-primary">[ NEW BUILD ]</Link>}>
+    <PageShell eyebrow="AI Agent" title="Agent Builds" intro="Track agent generation requests and their current status." breadcrumbs={[{label:'AI',to:'/ai'},{label:'Dashboard',to:'/dashboard/ai'},{label:'Builds'}]} actions={<Link to="/ai/create" className="btn-primary">[ NEW BUILD ]</Link>}>
       <div className="space-y-3">
         {items.map(b => (
           <Link key={b.id} to={`/dashboard/ai/builds/${b.id}`} className="block panel p-5 hover:border-[rgba(124,232,255,0.25)]">

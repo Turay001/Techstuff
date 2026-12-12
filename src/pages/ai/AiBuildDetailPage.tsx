@@ -31,16 +31,16 @@ export default function AiBuildDetailPage() {
   async function retry() { setBusy('retry'); try { const r = await aiApi.retryBuild(buildId); setBuild(r.build) } finally { setBusy('') } }
   async function cancel() { setBusy('cancel'); try { const r = await aiApi.cancelBuild(buildId); setBuild(r.build) } finally { setBusy('') } }
 
-  if (error) return <PageShell eyebrow="TechStuff AI" title="Build" intro={error}><Link to="/dashboard/ai/builds" className="btn-secondary">[ BACK TO BUILDS ]</Link></PageShell>
-  if (!build) return <PageShell eyebrow="TechStuff AI" title="Loading build..." intro="Please wait."><p className="text-sm text-[var(--muted)]">Loading...</p></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="Build" intro={error}><Link to="/dashboard/ai/builds" className="btn-secondary">[ BACK TO BUILDS ]</Link></PageShell>
+  if (!build) return <PageShell eyebrow="AI Agent" title="Loading build..." intro="Please wait."><p className="text-sm text-[var(--muted)]">Loading...</p></PageShell>
 
   return (
     <PageShell
-      eyebrow="TechStuff AI"
+      eyebrow="AI Agent"
       title={build.request?.name || 'Agent Build'}
       metaTitle={`Build ${build.request?.name || ''} | TechStuff AI`}
       intro={`Status: ${build.status}. ${build.progressMessage || ''}`}
-      breadcrumbs={[{ label: 'AI', to: '/ai' }, { label: 'Dashboard', to: '/dashboard/ai' }, { label: 'Builds', to: '/dashboard/ai/builds' }, { label: build.request?.name || build.id }]}
+      breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Dashboard', to: '/dashboard/ai' }, { label: 'Builds', to: '/dashboard/ai/builds' }, { label: build.request?.name || build.id }]}
       actions={
         <>
           {build.status === 'failed' && <button className="btn-primary" onClick={retry} disabled={!!busy}>{busy === 'retry' ? '[ RETRYING... ]' : '[ RETRY BUILD ]'}</button>}

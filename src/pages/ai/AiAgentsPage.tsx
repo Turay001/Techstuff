@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { aiApi, CATEGORY_LABELS, type AiAgent } from '../../lib/aiApi'
@@ -8,9 +8,9 @@ export default function AiAgentsPage() {
   const [error, setError] = useState('')
   const load = () => aiApi.agents().then(d => setItems(d.items)).catch(e => setError(e.message))
   useEffect(() => { load() }, [])
-  if (error) return <PageShell eyebrow="TechStuff AI" title="Your Agents" intro="Sign in to view your agents."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai/agents" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="Your Agents" intro="Sign in to view your agents."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai/agents" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
   return (
-    <PageShell eyebrow="TechStuff AI" title="Your Agents" intro="Generated and saved agents in your workspace." breadcrumbs={[{label:'AI',to:'/ai'},{label:'Dashboard',to:'/dashboard/ai'},{label:'Agents'}]} actions={<Link to="/ai/create" className="btn-primary">[ CREATE AGENT ]</Link>}>
+    <PageShell eyebrow="AI Agent" title="Your Agents" intro="Generated and saved agents in your workspace." breadcrumbs={[{label:'AI',to:'/ai'},{label:'Dashboard',to:'/dashboard/ai'},{label:'Agents'}]} actions={<Link to="/ai/create" className="btn-primary">[ CREATE AGENT ]</Link>}>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {items.map(a => (
           <article key={a.id} className="panel p-6 flex flex-col">
