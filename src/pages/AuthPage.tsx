@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageShell } from '../components/layout/PageShell'
 import { useCustomerAuth } from '../components/auth/CustomerAuth'
-import { getNeonAuthClient, isNeonAuthConfigured } from '../lib/neonAuth'
+import { getNeonAuthClient, isNeonAuthConfigured, resolveNeonAuthUrl } from '../lib/neonAuth'
 import { aiApi } from '../lib/aiApi'
 
 type Mode = 'login' | 'register' | 'forgot' | 'reset' | 'verify'
@@ -48,6 +48,25 @@ function providerIcon(id: SocialProvider) {
   )
 }
 
+function PasswordToggleIcon({ visible }: { visible: boolean }) {
+  if (visible) {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
 /**
  * Site-wide TechStuff account sign in / sign up.
  */
@@ -68,9 +87,21 @@ export default function AuthPage() {
   const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(false)
   const [socialLoading, setSocialLoading] = useState<SocialProvider | null>(null)
+  const [neonReady, setNeonReady] = useState(isNeonAuthConfigured())
 
-  const neonEnabled = isNeonAuthConfigured()
-  const neonClient = getNeonAuthClient()
+  // On deployed builds the Neon Auth URL may only exist on the server. Resolve it
+  // at runtime so social sign-in is available without a VITE_ variable at build time.
+  useEffect(() => {
+    if (neonReady) return
+    let cancelled = false
+    void resolveNeonAuthUrl().then(() => {
+      if (!cancelled) setNeonReady(isNeonAuthConfigured())
+    })
+    return () => { cancelled = true }
+  }, [neonReady])
+
+  const neonEnabled = neonReady && isNeonAuthConfigured()
+  const neonClient = neonEnabled ? getNeonAuthClient() : null
 
   useEffect(() => {
     const m = params.get('mode') as Mode
@@ -226,7 +257,13 @@ export default function AuthPage() {
   }
 
   async function socialSignIn(provider: SocialProvider) {
-    if (!neonClient) {
+    let client: any = neonClient
+    if (!client) {
+      await resolveNeonAuthUrl()
+      client = getNeonAuthClient()
+      if (client) setNeonReady(true)
+    }
+    if (!client) {
       setError('Social sign-in is not available right now.')
       return
     }
@@ -235,7 +272,7 @@ export default function AuthPage() {
     setSocialLoading(provider)
     try {
       const callbackURL = `${window.location.origin}/auth?next=${encodeURIComponent(next)}`
-      const result = await (neonClient as any).signIn?.social?.({
+      const result = await client.signIn?.social?.({
         provider,
         callbackURL,
         errorCallbackURL: `${window.location.origin}/auth?mode=login&next=${encodeURIComponent(next)}`,
@@ -243,7 +280,7 @@ export default function AuthPage() {
       })
       if (result?.error) throw new Error(result.error.message || `Could not continue with ${provider}.`)
       // If a redirect did not happen (popup flow), try bridging the session now.
-      const token = await getNeonAccessToken(neonClient)
+      const token = await getNeonAccessToken(client)
       if (token) {
         await establishBridgedSession(token)
         await refresh()
@@ -261,7 +298,9 @@ export default function AuthPage() {
     : mode === 'reset' ? 'Set a new password'
     : 'Verify your email'
 
-  const showSocial = neonEnabled && (mode === 'login' || mode === 'register')
+  // Social options are always offered on sign in / sign up. The client resolves
+  // the auth service at runtime so deployed builds still show them.
+  const showSocial = mode === 'login' || mode === 'register'
 
   return (
     <PageShell
@@ -315,7 +354,9 @@ export default function AuthPage() {
               <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">{mode === 'reset' ? 'NEW PASSWORD' : 'PASSWORD'}</span>
               <div className="mt-2 flex border border-[var(--ice-line)]">
                 <input type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} className="w-full bg-transparent px-4 py-3 text-sm text-[var(--frost)] outline-none" minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required />
-                <button type="button" onClick={() => setShowPassword(v => !v)} className="px-3 font-mono text-[10px] tracking-[0.1em] text-[var(--muted)] hover:text-[var(--frost)]" aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? 'HIDE' : 'SHOW'}</button>
+                <button type="button" onClick={() => setShowPassword(v => !v)} className="flex min-w-[44px] items-center justify-center px-3 text-[var(--muted)] transition-colors hover:text-[var(--frost)]" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} title={showPassword ? 'Hide password' : 'Show password'}>
+                  <PasswordToggleIcon visible={showPassword} />
+                </button>
               </div>
             </label>
           )}

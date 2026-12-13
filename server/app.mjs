@@ -704,6 +704,13 @@ export async function createApp({
     next();
   }
 
+  // Public runtime auth config. The Neon Auth base URL is not secret and lets the
+  // deployed frontend enable social sign-in even without a build-time VITE_ var.
+  app.get('/api/v1/ai/auth/config', (_req, res) => {
+    const neonAuthUrl = readEnv('NEON_AUTH_BASE_URL').replace(/\/+$/, '');
+    res.json({ neonAuthUrl: neonAuthUrl || null });
+  });
+
   app.post('/api/v1/ai/auth/register', loginLimiter, requireSameOrigin, async (req, res) => {
     try {
       const ws = await createWorkspace(db, req.body || {});
