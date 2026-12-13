@@ -80,7 +80,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="approach-heading" className="mt-20 grid gap-10 lg:grid-cols-12">
+      <section id="approach" aria-labelledby="approach-heading" className="mt-20 scroll-mt-28 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading id="approach-heading" eyebrow="Our approach" heading="Practical from the first conversation." />
           <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">

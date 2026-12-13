@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { company } from '../content/company'
 import { contact } from '../content/contact'
 import { PageShell } from '../components/layout/PageShell'
+import { ContactChannels } from '../components/ui/ContactChannels'
+import { Disclaimer } from '../components/ui/Disclaimer'
 
 type ContactOption = {
   letter: string
@@ -58,10 +60,6 @@ const options: ContactOption[] = [
 ]
 
 export default function ContactPage() {
-  const whatsapp = `https://wa.me/${company.phone.whatsapp}?text=${encodeURIComponent(
-    'Hello TechStuff, I would like to make an enquiry.',
-  )}`
-
   return (
     <PageShell
       eyebrow={contact.eyebrow}
@@ -130,22 +128,6 @@ export default function ContactPage() {
               </Link>
             )
           })}
-
-          <div className="panel flex h-full flex-col p-6 md:p-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--cryo)]">
-              Not sure where to start?
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-              Choose the service request and describe the situation in your own words. If another
-              team should handle it, we will route it internally and tell you who is responding.
-            </p>
-            <Link
-              to="/request-service"
-              className="mt-5 inline-flex min-h-[44px] items-center font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
-            >
-              [ START A SERVICE REQUEST ]
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -169,98 +151,17 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
+          <Disclaimer className="mt-6">
             Your details and files are stored privately and used only to review and respond to your
             request. They are never published on the website. Read the{' '}
             <Link to="/privacy" className="text-[var(--cryo)] underline underline-offset-2">
               privacy notice
             </Link>
             .
-          </p>
+          </Disclaimer>
         </div>
 
-        <aside className="panel h-fit p-6 lg:col-span-5">
-          <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--frost)]">
-            DIRECT CHANNELS
-          </p>
-          <dl className="mt-3">
-            <div className="border-t border-[var(--ice-line)] py-4">
-              <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                WhatsApp
-              </dt>
-              <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="transition-colors hover:text-[var(--cryo)]"
-                >
-                  {company.phone.display}
-                </a>
-              </dd>
-            </div>
-            <div className="border-t border-[var(--ice-line)] py-4">
-              <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                Email
-              </dt>
-              <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                <a
-                  href={`mailto:${company.emailHref}`}
-                  className="transition-colors hover:text-[var(--cryo)]"
-                >
-                  {company.email}
-                </a>
-              </dd>
-            </div>
-            <div className="border-t border-[var(--ice-line)] py-4">
-              <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                Location
-              </dt>
-              <dd className="mt-1.5 text-sm text-[var(--frost)]">{company.location.display}</dd>
-            </div>
-            {company.location.address && (
-              <div className="border-t border-[var(--ice-line)] py-4">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Office address
-                </dt>
-                <dd className="mt-1.5 text-sm text-[var(--frost)]">{company.location.address}</dd>
-              </div>
-            )}
-            <div className="border-t border-[var(--ice-line)] py-4">
-              <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                Website
-              </dt>
-              <dd className="mt-1.5 text-sm text-[var(--frost)]">
-                <a href={company.website} className="transition-colors hover:text-[var(--cryo)]">
-                  {company.website}
-                </a>
-              </dd>
-            </div>
-          </dl>
-          {company.social.length > 0 && (
-            <div className="border-t border-[var(--ice-line)] pt-4">
-              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                Social
-              </p>
-              <div className="mt-2 flex flex-wrap gap-3">
-                {company.social.map((social) => (
-                  <a
-                    key={social.url}
-                    href={social.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="text-sm text-[var(--cryo)] hover:text-[var(--frost)]"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
-            {contact.responseNote}
-          </p>
-        </aside>
+        <ContactChannels title="DIRECT CHANNELS" note={contact.responseNote} className="lg:col-span-5" />
       </div>
     </PageShell>
   )

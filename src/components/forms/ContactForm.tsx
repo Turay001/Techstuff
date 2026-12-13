@@ -1,10 +1,9 @@
-import { useState, type FormEvent } from 'react'
-import { company } from '../../content/company'
 import { contact } from '../../content/contact'
-import { submitEnquiry, validateEnquiry, type SubmissionOutcome } from '../../lib/enquiry'
 import { FormField } from './FormField'
 import { FormErrorSummary } from './FormErrorSummary'
 import { fieldClass } from './fieldStyles'
+import { useEnquiryForm } from './useEnquiryForm'
+import { EnquiryFormFooter } from './EnquiryFormFooter'
 
 const initialValues = {
   fullName: '',
@@ -19,37 +18,11 @@ type Values = typeof initialValues
 const requiredFields: (keyof Values)[] = ['fullName', 'email', 'subject', 'message']
 
 export function ContactForm() {
-  const [values, setValues] = useState<Values>(initialValues)
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [outcome, setOutcome] = useState<SubmissionOutcome | null>(null)
-  const [submitting, setSubmitting] = useState(false)
-
-  const update = (field: keyof Values, value: string) => {
-    setValues((current) => ({ ...current, [field]: value }))
-    setErrors((current) => {
-      if (!current[field]) return current
-      const next = { ...current }
-      delete next[field]
-      return next
-    })
-  }
-
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const nextErrors = validateEnquiry(values, requiredFields, 'email')
-    setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) {
-      const first = Object.keys(nextErrors)[0]
-      document.getElementById(first)?.focus()
-      return
-    }
-
-    setSubmitting(true)
-    const result = await submitEnquiry('contact', values)
-    setOutcome(result)
-    setSubmitting(false)
-    if (result.status === 'submitted') setValues(initialValues)
-  }
+  const { values, errors, outcome, submitting, update, onSubmit } = useEnquiryForm({
+    initialValues,
+    requiredFields,
+    kind: 'contact',
+  })
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
@@ -136,33 +109,7 @@ export function ContactForm() {
         </FormField>
       </div>
 
-      <div className="sm:col-span-2">
-        <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" className="btn-primary" disabled={submitting} aria-busy={submitting}>
-            {submitting ? '[ PREPARING… ]' : '[ PREPARE MESSAGE ]'}
-          </button>
-          <p className="max-w-md text-xs leading-relaxed text-[var(--muted)]">
-            {outcome?.status === 'submitted'
-              ? 'This form is connected to a submission endpoint.'
-              : company.email
-                ? 'This form opens your email app. Nothing is sent automatically.'
-                : 'This form opens WhatsApp. Nothing is sent automatically.'}
-          </p>
-        </div>
-        {outcome && (
-          <p
-            role={outcome.status === 'error' ? 'alert' : 'status'}
-            aria-live="polite"
-            className={`mt-4 border px-4 py-3 text-sm leading-relaxed ${
-              outcome.status === 'error'
-                ? 'border-[var(--danger-border)] bg-[rgba(255,180,180,0.08)] text-[var(--danger)]'
-                : 'border-[rgba(124,232,255,0.35)] bg-[rgba(124,232,255,0.06)] text-[var(--frost)]'
-            }`}
-          >
-            {outcome.message}
-          </p>
-        )}
-      </div>
+      <EnquiryFormFooter submitting={submitting} outcome={outcome} submitLabel="[ PREPARE MESSAGE ]" />
     </form>
   )
 }

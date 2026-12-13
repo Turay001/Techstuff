@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { getProduct, products } from '../content/products'
 import { PageShell } from '../components/layout/PageShell'
 import { StatusBadge } from '../components/ui/StatusBadge'
+import { Disclaimer } from '../components/ui/Disclaimer'
 import { formatDate } from '../lib/format'
 
 export default function ProductDetailPage() {
@@ -119,9 +120,9 @@ export default function ProductDetailPage() {
             <Link to="/contact" className="btn-primary mt-6 w-full">[ ASK ABOUT THIS PRODUCT ]</Link>
             <Link to="/request-product" className="btn-secondary mt-3 w-full">[ REQUEST A PRODUCT ]</Link>
           </div>
-          <p className="border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
+          <Disclaimer>
             Product status is shown exactly as configured. A product described here is not necessarily publicly available.
-          </p>
+          </Disclaimer>
         </aside>
       </div>
 

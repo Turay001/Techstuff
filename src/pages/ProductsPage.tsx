@@ -3,6 +3,7 @@ import { futureProducts, products } from '../content/products'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { StatusBadge } from '../components/ui/StatusBadge'
+import { Disclaimer } from '../components/ui/Disclaimer'
 
 function ProductCard({ product }: { product: (typeof products)[number] }) {
   return (
@@ -140,9 +141,9 @@ export default function ProductsPage() {
       </section>
 
       <section className="mt-16 border-t border-[var(--ice-line)] pt-8">
-        <p className="max-w-3xl border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
+        <Disclaimer className="max-w-3xl">
           Product pages describe current plans and direction. Features marked as conceptual or potential are not confirmation that the functionality is available. Check each product&apos;s status before relying on it.
-        </p>
+        </Disclaimer>
       </section>
     </PageShell>
   )

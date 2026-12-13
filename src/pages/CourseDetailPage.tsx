@@ -3,7 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import { academy, courseStatusLabels, getCourse } from '../content/academy'
 import { PageShell } from '../components/layout/PageShell'
 import { StatusBadge } from '../components/ui/StatusBadge'
-import { formatDate } from '../lib/format'
+import { Disclaimer } from '../components/ui/Disclaimer'
+import { CourseFacts } from '../components/academy/CourseFacts'
+import { PaymentDetails } from '../components/academy/PaymentDetails'
 import { company } from '../content/company'
 import { useStructuredData } from '../lib/seo'
 
@@ -58,15 +60,6 @@ export default function CourseDetailPage() {
   const isFlagship = course.slug === 'os-installation-masterclass'
   const otherCourses = academy.courses.filter((c) => c.slug !== course.slug).slice(0, 3)
 
-  const facts = [
-    { label: 'Duration', value: course.duration },
-    { label: 'Course fee', value: course.fee },
-    { label: 'Registration deadline', value: formatDate(course.registrationDeadline) },
-    { label: 'Start date', value: formatDate(course.startDate) },
-    { label: 'Maximum participants', value: course.maxParticipants ? String(course.maxParticipants) : null },
-    { label: 'Session times', value: course.sessionTimes },
-  ].filter((fact) => Boolean(fact.value))
-
   return (
     <PageShell
       eyebrow={isFlagship ? 'TechStuff Academy / Main programme' : 'TechStuff Academy'}
@@ -98,14 +91,7 @@ export default function CourseDetailPage() {
               </StatusBadge>
             </div>
             <p className="mt-5 font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">PROGRAMME DETAILS</p>
-            <dl className="mt-4 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] sm:grid-cols-2">
-              {facts.map((fact) => (
-                <div key={fact.label} className="bg-[rgba(8,10,12,0.76)] p-4">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">{fact.label}</dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <CourseFacts course={course} gridClassName="sm:grid-cols-2" />
           </section>
 
           <section>
@@ -118,8 +104,6 @@ export default function CourseDetailPage() {
               ))}
             </ul>
           </section>
-
-
 
           {course.notes.length > 0 && (
             <section>
@@ -138,44 +122,7 @@ export default function CourseDetailPage() {
         <aside className="h-fit space-y-5 lg:col-span-5">
           <div className="panel p-6 md:p-7">
             <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--frost)]">REGISTRATION & PAYMENT</p>
-            <dl className="mt-4">
-              <div className="border-t border-[var(--ice-line)] py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Status</dt>
-                <dd className="mt-1 text-sm text-[var(--frost)]">{open ? 'Registration open' : courseStatusLabels[course.status]}</dd>
-              </div>
-              {course.fee && (
-                <div className="border-t border-[var(--ice-line)] py-3">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
-                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.fee}</dd>
-                </div>
-              )}
-              {course.payment.method && (
-                <div className="border-t border-[var(--ice-line)] py-3">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment method</dt>
-                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.payment.method}</dd>
-                </div>
-              )}
-              {course.payment.number && (
-                <div className="border-t border-[var(--ice-line)] py-3">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment number</dt>
-                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.payment.number}</dd>
-                </div>
-              )}
-              {course.payment.accountHolder && (
-                <div className="border-t border-[var(--ice-line)] py-3">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Account holder</dt>
-                  <dd className="mt-1 text-sm text-[var(--frost)]">{course.payment.accountHolder}</dd>
-                </div>
-              )}
-              {course.supportPhone && (
-                <div className="border-t border-[var(--ice-line)] py-3">
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Support</dt>
-                  <dd className="mt-1 text-sm text-[var(--frost)]">
-                    <a href={`tel:${course.supportPhone}`} className="text-[var(--cryo)] hover:text-[var(--frost)]">{course.supportPhone}</a>
-                  </dd>
-                </div>
-              )}
-            </dl>
+            <PaymentDetails course={course} includeStatusAndFee />
 
             {open && course.registrationUrl ? (
               <div className="mt-6 space-y-3">
@@ -191,9 +138,7 @@ export default function CourseDetailPage() {
             )}
           </div>
 
-          <p className="border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
-            {academy.supportNote}
-          </p>
+          <Disclaimer>{academy.supportNote}</Disclaimer>
         </aside>
       </div>
 

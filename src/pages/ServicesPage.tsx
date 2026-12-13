@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { about } from '../content/about'
 import { home } from '../content/home'
 import { services } from '../content/services'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { StatusBadge } from '../components/ui/StatusBadge'
+import { Disclaimer } from '../components/ui/Disclaimer'
 
 export default function ServicesPage() {
   return (
@@ -49,24 +49,23 @@ export default function ServicesPage() {
       </div>
 
       <section className="mt-20" aria-labelledby="engagement-heading">
-        <SectionHeading
-          id="engagement-heading"
-          eyebrow="Engagement"
-          heading="How we work with clients."
-          intro="Every engagement starts with the problem, not a preset package. Scope, timing and pricing are agreed directly."
-        />
-        <div className="mt-8 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] md:grid-cols-3">
-          {about.approach.map((step) => (
-            <article key={step.index} className="bg-[rgba(8,10,12,0.74)] p-6">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{step.index}</p>
-              <h3 className="mt-4 font-display text-xl font-bold text-[var(--frost)]">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{step.description}</p>
-            </article>
-          ))}
+        <div className="panel flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div className="min-w-0">
+            <SectionHeading
+              id="engagement-heading"
+              eyebrow="Engagement"
+              heading="How we work with clients."
+              intro="Every engagement starts with the problem, not a preset package. Scope, timing and pricing are agreed directly."
+            />
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link to="/about#approach" className="btn-secondary">[ OUR APPROACH ]</Link>
+            <Link to="/contact" className="btn-primary">[ DISCUSS A PROJECT ]</Link>
+          </div>
         </div>
-        <p className="mt-6 max-w-3xl border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
+        <Disclaimer className="mt-6 max-w-3xl">
           Service availability, deliverables and pricing are confirmed per engagement. This website does not publish unverified service pricing or delivery statistics.
-        </p>
+        </Disclaimer>
       </section>
     </PageShell>
   )

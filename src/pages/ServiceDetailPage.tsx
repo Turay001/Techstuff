@@ -4,6 +4,7 @@ import { PageShell } from '../components/layout/PageShell'
 import { company } from '../content/company'
 import { useStructuredData } from '../lib/seo'
 import { StatusBadge } from '../components/ui/StatusBadge'
+import { Disclaimer } from '../components/ui/Disclaimer'
 
 export default function ServiceDetailPage() {
   const { slug } = useParams()
@@ -102,9 +103,9 @@ export default function ServiceDetailPage() {
             </div>
             <Link to="/contact" className="btn-primary mt-7 w-full">[ START A CONVERSATION ]</Link>
           </div>
-          <p className="border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
+          <Disclaimer>
             We share pricing after understanding your needs. Scope and pricing are agreed directly with each client.
-          </p>
+          </Disclaimer>
         </aside>
       </div>
 

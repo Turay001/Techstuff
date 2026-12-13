@@ -3,6 +3,7 @@ import { partnership } from '../content/partnerships'
 import { company } from '../content/company'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
+import { ContactChannels } from '../components/ui/ContactChannels'
 
 export default function PartnershipsPage() {
   return (
@@ -76,30 +77,13 @@ export default function PartnershipsPage() {
                 </a>
               </div>
               <p className="mt-5 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
-                The enquiry takes a few minutes. You can review every answer before submitting, and you
-                will receive a reference number by email. Your information is used only to respond to
-                your partnership enquiry.
+                The enquiry takes a few minutes. You can review every answer before submitting, and
+                you will receive a reference number to keep for follow-up. Your information is used
+                only to respond to your partnership enquiry.
               </p>
             </div>
           </div>
-          <aside className="h-fit space-y-5 lg:col-span-5">
-            <div className="panel p-6">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--frost)]">DIRECT CONTACT</p>
-              <div className="mt-4 flex flex-col gap-3 text-sm text-[var(--muted)]">
-                <a href={`https://wa.me/${company.phone.whatsapp}`} target="_blank" rel="noreferrer noopener" className="transition-colors hover:text-[var(--frost)]">
-                  WhatsApp {company.phone.display}
-                </a>
-                {company.email && (
-                  <a href={`mailto:${company.emailHref}`} className="break-all transition-colors hover:text-[var(--frost)]">{company.email}</a>
-                )}
-                <span>{company.location.display}</span>
-              </div>
-            </div>
-            <p className="border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
-              Partnership enquiries are reviewed by the TechStuff team. If email delivery is unavailable,
-              the form gives you a clearly labelled option to send the same details from your own mail app.
-            </p>
-          </aside>
+          <ContactChannels title="DIRECT CONTACT" showWebsite={false} className="lg:col-span-5" />
         </div>
       </section>
     </PageShell>

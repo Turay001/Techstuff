@@ -4,6 +4,9 @@ import { company } from '../content/company'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { StatusBadge } from '../components/ui/StatusBadge'
+import { Disclaimer } from '../components/ui/Disclaimer'
+import { CourseFacts } from '../components/academy/CourseFacts'
+import { PaymentDetails } from '../components/academy/PaymentDetails'
 import type { ReactElement } from 'react'
 import { formatDate } from '../lib/format'
 
@@ -82,28 +85,6 @@ const trainingAreaIcons: Record<string, (props: IconProps) => ReactElement> = {
   'Digital Skills': DigitalSkillsIcon,
 }
 
-function CourseFacts({ course }: { course: Course }) {
-  const facts = [
-    { label: 'Duration', value: course.duration },
-    { label: 'Course fee', value: course.fee },
-    { label: 'Registration deadline', value: formatDate(course.registrationDeadline) },
-    { label: 'Start date', value: formatDate(course.startDate) },
-    { label: 'Maximum participants', value: course.maxParticipants ? String(course.maxParticipants) : null },
-    { label: 'Session times', value: course.sessionTimes },
-  ].filter((fact) => Boolean(fact.value))
-
-  return (
-    <dl className="mt-6 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] sm:grid-cols-2 lg:grid-cols-4">
-      {facts.map((fact) => (
-        <div key={fact.label} className="bg-[rgba(8,10,12,0.76)] p-4">
-          <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">{fact.label}</dt>
-          <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">{fact.value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 function CourseCard({ course }: { course: Course }) {
   const open = course.registrationOpen && course.status === 'open'
   return (
@@ -145,7 +126,7 @@ export default function AcademyPage() {
   return (
     <PageShell
       eyebrow="TechStuff Academy"
-      title="Learn skills. Build capabilities. Create opportunities together."
+      title={academy.tagline}
       metaTitle="TechStuff Academy | Practical Technology Training"
       intro={academy.intro}
       metaDescription="Practical technology training from TechStuff Academy in Sierra Leone: OS installation, AI and workflow automation, web development, maintenance and networking."
@@ -219,68 +200,22 @@ export default function AcademyPage() {
 
           <CourseFacts course={featured} />
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">TRAINING TOPICS</p>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {featured.topics.map((topic) => (
-                  <li key={topic} className="border border-[var(--ice-line)] px-3 py-2 text-sm text-[var(--muted)]">{topic}</li>
-                ))}
-              </ul>
-
-
+          <div className="mt-8 grid gap-5 md:grid-cols-2 md:items-start">
+            <div className="panel p-5 md:p-6">
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">PAYMENT</p>
+              <PaymentDetails course={featured} />
+              <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
+                {academy.supportNote}
+              </p>
             </div>
-
-            <aside className="lg:col-span-5">
-              <div className="panel p-5 md:p-6">
-                <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">PAYMENT</p>
-                <dl className="mt-4">
-                  {featured.payment.method && (
-                    <div className="border-t border-[var(--ice-line)] py-3">
-                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Method</dt>
-                      <dd className="mt-1 text-sm text-[var(--frost)]">{featured.payment.method}</dd>
-                    </div>
-                  )}
-                  {featured.payment.number && (
-                    <div className="border-t border-[var(--ice-line)] py-3">
-                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Payment number</dt>
-                      <dd className="mt-1 text-sm text-[var(--frost)]">{featured.payment.number}</dd>
-                    </div>
-                  )}
-                  {featured.payment.accountHolder && (
-                    <div className="border-t border-[var(--ice-line)] py-3">
-                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Account holder</dt>
-                      <dd className="mt-1 text-sm text-[var(--frost)]">{featured.payment.accountHolder}</dd>
-                    </div>
-                  )}
-                  {featured.supportPhone && (
-                    <div className="border-t border-[var(--ice-line)] py-3">
-                      <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Support</dt>
-                      <dd className="mt-1 text-sm text-[var(--frost)]">
-                        <a href={`tel:${featured.supportPhone}`} className="text-[var(--cryo)] hover:text-[var(--frost)]">{featured.supportPhone}</a>
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-                <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
-                  {academy.supportNote}
-                </p>
-              </div>
-
-              {featured.notes.length > 0 && (
-                <ul className="mt-5 space-y-3">
-                  {featured.notes.map((note) => (
-                    <li key={note} className="border-l border-[rgba(124,232,255,0.3)] pl-3 text-xs leading-relaxed text-[var(--muted)]">
-                      {note}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <Link to={`/academy/${featured.slug}`} className="mt-6 inline-flex font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]">
+            <div className="flex flex-col items-start gap-4 md:pt-2">
+              <p className="text-sm leading-relaxed text-[var(--muted)]">
+                Session schedule, venue details and the full topic list are on the programme page.
+              </p>
+              <Link to={`/academy/${featured.slug}`} className="btn-secondary">
                 [ VIEW FULL PROGRAMME DETAILS ]
               </Link>
-            </aside>
+            </div>
           </div>
         </article>
       </section>
@@ -297,9 +232,7 @@ export default function AcademyPage() {
             <CourseCard key={course.slug} course={course} />
           ))}
         </div>
-        <p className="mt-6 border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
-          {academy.futureCoursesNote}
-        </p>
+        <Disclaimer className="mt-6">{academy.futureCoursesNote}</Disclaimer>
       </section>
 
       <section className="mt-20 border-t border-[var(--ice-line)] pt-10">
@@ -320,11 +253,6 @@ export default function AcademyPage() {
               </a>
               <Link to="/contact" className="btn-secondary">[ CONTACT PAGE ]</Link>
             </div>
-            <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
-              Use the enquiry form for course availability, registration support, payment
-              verification or a custom training request. If email delivery is unavailable, you will
-              be given a clearly labelled option to send the same details from your own mail app.
-            </p>
           </div>
         </div>
       </section>

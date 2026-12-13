@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { portfolio } from '../content/portfolio'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
+import { Disclaimer } from '../components/ui/Disclaimer'
 
 export default function PortfolioPage() {
   return (
@@ -26,9 +27,7 @@ export default function PortfolioPage() {
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] md:text-base">
             {portfolio.emptyState.body}
           </p>
-          <p className="mt-4 max-w-2xl border-l border-[rgba(124,232,255,0.3)] pl-4 text-xs leading-relaxed text-[var(--muted)]">
-            {portfolio.emptyState.note}
-          </p>
+          <Disclaimer className="mt-4 max-w-2xl">{portfolio.emptyState.note}</Disclaimer>
         </section>
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
@@ -62,7 +61,7 @@ export default function PortfolioPage() {
       <section className="mt-16 border-t border-[var(--ice-line)] pt-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-            We do not publish invented clients, testimonials, certifications or performance statistics. If you would like to discuss a project, start with the problem you need to solve.
+            If you would like to discuss a project, start with the problem you need to solve. We will suggest the most practical route.
           </p>
           <Link to="/contact" className="btn-primary shrink-0">[ START A CONVERSATION ]</Link>
         </div>
