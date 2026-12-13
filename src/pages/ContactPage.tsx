@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { company } from '../content/company'
 import { contact } from '../content/contact'
+import { attachmentConfig } from '../content/journeys'
 import { PageShell } from '../components/layout/PageShell'
 import { ContactChannels } from '../components/ui/ContactChannels'
 import { Disclaimer } from '../components/ui/Disclaimer'
@@ -60,6 +61,8 @@ const options: ContactOption[] = [
 ]
 
 export default function ContactPage() {
+  const maxMegabytes = Math.round(attachmentConfig.maxFileSizeBytes / (1024 * 1024))
+
   return (
     <PageShell
       eyebrow={contact.eyebrow}
@@ -139,7 +142,7 @@ export default function ContactPage() {
           <ol className="mt-5 space-y-4">
             {[
               'Choose the journey that fits your request and answer the questions in the wizard.',
-              'Add supporting files if they help. Uploads are optional, private and limited to 5 files of 10 MB each.',
+              `Add supporting files if they help. Uploads are optional, private and limited to ${attachmentConfig.maxFiles} files of ${maxMegabytes} MB each.`,
               'Review everything, then submit. You receive a reference number you can quote in follow-up.',
               'The relevant TechStuff team reviews the request and responds with a practical next step.',
             ].map((item, index) => (
