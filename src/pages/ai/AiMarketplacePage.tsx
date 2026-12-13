@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
-import { aiApi, CATEGORY_LABELS, type AiAgent } from '../../lib/aiApi'
+import { aiApi, CATEGORY_LABELS, CATEGORY_OPTIONS, type AiAgent } from '../../lib/aiApi'
 
 export default function AiMarketplacePage() {
   const [items, setItems] = useState<AiAgent[]>([])
@@ -27,7 +27,7 @@ export default function AiMarketplacePage() {
     >
       <div className="flex flex-wrap gap-2">
         <button className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${!category ? 'border-[var(--cryo)] text-[var(--cryo)]' : 'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => setParams({})}>ALL</button>
-        {Object.entries(CATEGORY_LABELS).map(([id, label]) => (
+        {Object.entries(CATEGORY_OPTIONS).map(([id, label]) => (
           <button key={id} className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${category === id ? 'border-[var(--cryo)] text-[var(--cryo)]' : 'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => setParams({ category: id })}>{label.toUpperCase()}</button>
         ))}
       </div>

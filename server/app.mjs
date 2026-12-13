@@ -818,6 +818,7 @@ export async function createApp({
     if (!duplicate) {
       // Fire-and-forget submission; status is persisted and callbacks update it.
       void submitBuildToN8n(db, build, {
+        enabled: readBooleanEnv('N8N_FACTORY_ENABLED', false),
         webhookUrl: readEnv('N8N_AGENT_FACTORY_WEBHOOK_URL'),
         secret: readEnv('N8N_WEBHOOK_SECRET'),
         appOrigin: readEnv('APP_ORIGIN', `${req.protocol}://${req.get('host')}`),
@@ -877,6 +878,7 @@ export async function createApp({
       constraints: payload.constraints, knowledgeSources: payload.knowledge_sources,
     }, `retry:${build.id}:${Date.now()}`);
     void submitBuildToN8n(db, next, {
+      enabled: readBooleanEnv('N8N_FACTORY_ENABLED', false),
       webhookUrl: readEnv('N8N_AGENT_FACTORY_WEBHOOK_URL'),
       secret: readEnv('N8N_WEBHOOK_SECRET'),
       appOrigin: readEnv('APP_ORIGIN', `${req.protocol}://${req.get('host')}`),

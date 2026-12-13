@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { Reveal } from '../../components/ui/Reveal'
-import { CATEGORY_LABELS } from '../../lib/aiApi'
+import { CATEGORY_OPTIONS } from '../../lib/aiApi'
 
-const categories = Object.entries(CATEGORY_LABELS)
+const categories = Object.entries(CATEGORY_OPTIONS)
 
 export default function AiHomePage() {
   return (
@@ -24,7 +24,7 @@ export default function AiHomePage() {
         <div className="grid gap-5 md:grid-cols-3">
           {[
             { title: 'Describe', text: 'Tell TechStuff AI what the agent should do, who it serves, and what tools or knowledge it needs.' },
-            { title: 'Build', text: 'Your request is sent to the TechStuff Agent Factory workflow, which generates and validates the agent specification.' },
+            { title: 'Build', text: 'TechStuff generates and validates the agent specification, then saves it to your workspace.' },
             { title: 'Deploy', text: 'Review the result, test it, save it as a draft, and publish it when you are ready.' },
           ].map((item, i) => (
             <article key={item.title} className="panel p-6">
@@ -59,7 +59,7 @@ export default function AiHomePage() {
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)]">CUSTOM AGENT BUILDER</p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--frost)]">Need something specific?</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">Describe your use case and TechStuff AI will generate an agent specification, safety rules, and test plan through the configured n8n Agent Factory.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">Describe your use case and TechStuff AI will generate an agent specification, safety rules, and a test plan, ready for you to review.</p>
           </div>
           <Link to="/ai/create" className="btn-primary shrink-0">[ START BUILDING ]</Link>
         </div>

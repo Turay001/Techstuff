@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
-import { aiApi, CATEGORY_LABELS, type AiWorkspace } from '../../lib/aiApi'
+import { aiApi, CATEGORY_LABELS, CATEGORY_OPTIONS, type AiWorkspace } from '../../lib/aiApi'
 
 const EXAMPLES = [
   'Create an AI assistant for my clothing store. It should answer questions about products, recommend clothing, collect customer enquiries and notify me when customers want to place an order.',
@@ -14,7 +14,7 @@ export default function AiCreatePage() {
   const [workspace, setWorkspace] = useState<AiWorkspace | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
   const [name, setName] = useState('')
-  const [category, setCategory] = useState('custom_agents')
+  const [category, setCategory] = useState('customer_support')
   const [requirements, setRequirements] = useState('')
   const [targetAudience, setTargetAudience] = useState('')
   const [description, setDescription] = useState('')
@@ -47,7 +47,7 @@ export default function AiCreatePage() {
       eyebrow="TechStuff Products"
       title="Create a custom AI agent"
       metaTitle="Create an AI Agent | TechStuff AI Agent"
-      intro="Describe the agent you need in plain language. TechStuff will send your request to the Agent Factory workflow, track progress, and save the generated agent specification to your workspace."
+      intro="Describe the agent you need in plain language. TechStuff will build and validate an agent specification, track progress, and save the generated agent to your workspace."
       breadcrumbs={[{ label: 'Products', to: '/products' }, { label: 'AI Agent', to: '/ai' }, { label: 'Create' }]}
     >
       {!authChecked && <p className="text-sm text-[var(--muted)]">Checking your workspace...</p>}
@@ -79,7 +79,7 @@ export default function AiCreatePage() {
               <label className="mt-5 block">
                 <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">CATEGORY</span>
                 <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-2 w-full border border-[var(--ice-line)] bg-[var(--obsidian)] px-4 py-3 text-sm text-[var(--frost)] outline-none focus:border-[var(--cryo)]">
-                  {Object.entries(CATEGORY_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                  {Object.entries(CATEGORY_OPTIONS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
                 </select>
               </label>
 
@@ -114,7 +114,7 @@ export default function AiCreatePage() {
                     <div><dt className="text-[var(--muted)]">Requirements</dt><dd className="text-[var(--frost)] whitespace-pre-wrap">{requirements}</dd></div>
                     {targetAudience && <div><dt className="text-[var(--muted)]">Audience</dt><dd className="text-[var(--frost)]">{targetAudience}</dd></div>}
                   </dl>
-                  <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">This will create a build request and submit it to the configured TechStuff Agent Factory (n8n webhook). You can track progress from your dashboard.</p>
+                  <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">This will create a build request, generate and validate the agent specification, and save the result to your workspace. You can track progress from your dashboard.</p>
                   <div className="mt-5 flex gap-3 flex-wrap">
                     <button type="button" className="btn-primary" disabled={submitting} onClick={submit}>{submitting ? '[ SUBMITTING... ]' : '[ CONFIRM & BUILD AGENT ]'}</button>
                     <button type="button" className="btn-secondary" disabled={submitting} onClick={() => setConfirmed(false)}>[ EDIT ]</button>

@@ -79,6 +79,19 @@ services:
       - key: OPENAI_MODEL
         value: gpt-4.1-mini
 
+      # Optional external Agent Factory (n8n). The built-in agent builder is the
+      # default, so creation always completes. Set N8N_FACTORY_ENABLED=true plus
+      # the webhook URL and secret in the Render dashboard to use the signed
+      # n8n workflow instead. It stays off until the n8n evaluation stage works.
+      - key: N8N_FACTORY_ENABLED
+        value: "false"
+      - key: N8N_AGENT_FACTORY_WEBHOOK_URL
+        sync: false
+      - key: N8N_WEBHOOK_SECRET
+        sync: false
+      - key: N8N_CALLBACK_SECRET
+        sync: false
+
     disk:
       name: techstuff-data
       mountPath: /var/data

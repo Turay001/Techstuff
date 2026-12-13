@@ -47,11 +47,23 @@ export const aiApi = {
   cancelBuild: (id: string) => request<{ build: AiBuild }>(`/api/v1/agent-builds/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
 }
 
-export const CATEGORY_LABELS: Record<string, string> = {
+export const CATEGORY_OPTIONS: Record<string, string> = {
   customer_support: 'Customer Support',
+  sales: 'Sales',
+  education_tutor: 'Education Tutor',
+  personal_productivity: 'Personal Productivity',
+  marketing: 'Marketing',
+  operations: 'Operations',
+  hr_recruiting: 'HR & Recruiting',
+  research_analysis: 'Research & Analysis',
+  internal_knowledge: 'Internal Knowledge',
+}
+
+// Legacy category names are kept so older agents still show a readable label.
+export const CATEGORY_LABELS: Record<string, string> = {
+  ...CATEGORY_OPTIONS,
   sales_marketing: 'Sales & Marketing',
   education: 'Education',
-  personal_productivity: 'Personal Productivity',
   research: 'Research',
   data_analysis: 'Data Analysis',
   technology: 'Technology',
