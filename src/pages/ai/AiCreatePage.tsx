@@ -56,7 +56,7 @@ export default function AiCreatePage() {
           <h2 className="font-display text-xl font-bold text-[var(--frost)]">Sign in to build an agent</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">You need a TechStuff AI Agent account to create, track, and manage agent builds.</p>
           <div className="mt-5 flex gap-3 flex-wrap">
-            <Link to="/ai/auth?next=/ai/create" className="btn-primary">[ SIGN IN / CREATE ACCOUNT ]</Link>
+            <Link to="/auth?next=/ai/create" className="btn-primary">[ SIGN IN / CREATE ACCOUNT ]</Link>
             <Link to="/ai/marketplace" className="btn-secondary">[ BROWSE MARKETPLACE ]</Link>
           </div>
         </div>

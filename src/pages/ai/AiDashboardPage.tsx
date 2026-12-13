@@ -18,7 +18,7 @@ export default function AiDashboardPage() {
     })()
   }, [])
 
-  if (error) return <PageShell eyebrow="AI Agent" title="AI Agent Dashboard" intro="Sign in to view your workspace."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="AI Agent Dashboard" intro="Sign in to view your workspace."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/auth?next=/dashboard/ai" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
 
   const active = agents.filter(a => a.status === 'published').length
   const building = builds.filter(b => ['queued','submitted','processing'].includes(b.status)).length

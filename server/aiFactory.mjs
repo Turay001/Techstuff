@@ -67,8 +67,10 @@ export function publicWorkspace(row) {
 export async function createWorkspace(db, { name, ownerName, email, password }) {
   const normalizedEmail = cleanText(email, 254).toLowerCase()
   if (!isEmail(normalizedEmail)) throw Object.assign(new Error('Enter a valid email address.'), { status: 422 })
-  if (cleanText(name, 120).length < 2) throw Object.assign(new Error('Workspace name is required.'), { status: 422 })
-  if (cleanText(ownerName, 120).length < 2) throw Object.assign(new Error('Your name is required.'), { status: 422 })
+  const cleanOwnerName = cleanText(ownerName, 120)
+  if (cleanOwnerName.length < 2) throw Object.assign(new Error('Your name is required.'), { status: 422 })
+  // Workspace name is optional for site-wide sign-ups; derive a sensible default.
+  const workspaceName = cleanText(name, 120).length >= 2 ? cleanText(name, 120) : `${cleanOwnerName}'s Workspace`
   if (String(password ?? '').length < 8) throw Object.assign(new Error('Password must be at least 8 characters.'), { status: 422 })
   const exists = db.prepare('SELECT id FROM ai_workspaces WHERE owner_email = ?').get(normalizedEmail)
   if (exists) throw Object.assign(new Error('An account with this email already exists.'), { status: 409 })
@@ -77,7 +79,7 @@ export async function createWorkspace(db, { name, ownerName, email, password }) 
   const info = db.prepare(
     `INSERT INTO ai_workspaces (name, owner_email, owner_name, password_hash, plan, is_active, created_at, updated_at)
      VALUES (?, ?, ?, ?, 'free', 1, ?, ?)`,
-  ).run(cleanText(name, 120), normalizedEmail, cleanText(ownerName, 120), passwordHash, now, now)
+  ).run(workspaceName, normalizedEmail, cleanOwnerName, passwordHash, now, now)
   return db.prepare('SELECT * FROM ai_workspaces WHERE id = ?').get(Number(info.lastInsertRowid))
 }
 

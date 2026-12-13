@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import { SiteLayout } from './components/layout/SiteLayout'
 import { SiteStructuredData } from './components/seo/SiteStructuredData'
@@ -41,7 +41,14 @@ const AiDashboardPage = lazy(() => import('./pages/ai/AiDashboardPage'))
 const AiBuildsPage = lazy(() => import('./pages/ai/AiBuildsPage'))
 const AiBuildDetailPage = lazy(() => import('./pages/ai/AiBuildDetailPage'))
 const AiAgentsPage = lazy(() => import('./pages/ai/AiAgentsPage'))
-const AiAuthPage = lazy(() => import('./pages/ai/AiAuthPage'))
+const AuthPage = lazy(() => import('./pages/AuthPage'))
+const AccountPage = lazy(() => import('./pages/AccountPage'))
+
+/** Keeps legacy /ai/auth links working while preserving mode/next params. */
+function AiAuthRedirect() {
+  const location = useLocation()
+  return <Navigate to={`/auth${location.search}`} replace />
+}
 
 export default function App() {
   return (
@@ -70,8 +77,9 @@ export default function App() {
           <Route path="/ai/marketplace/:slug" element={<AiAgentDetailPage />} />
           <Route path="/ai/create" element={<AiCreatePage />} />
           <Route path="/ai/pricing" element={<AiPricingPage />} />
-          <Route path="/ai/auth" element={<AiAuthPage />} />
-          <Route path="/auth" element={<AiAuthPage />} />
+          <Route path="/ai/auth" element={<AiAuthRedirect />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/account" element={<RequireCustomerAuth><AccountPage /></RequireCustomerAuth>} />
           <Route path="/login" element={<Navigate to="/auth?mode=login" replace />} />
           <Route path="/signup" element={<Navigate to="/auth?mode=register" replace />} />
           <Route path="/dashboard/ai" element={<RequireCustomerAuth><AiDashboardPage /></RequireCustomerAuth>} />

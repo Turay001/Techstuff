@@ -7,7 +7,7 @@ export default function AiBuildsPage() {
   const [items, setItems] = useState<AiBuild[]>([])
   const [error, setError] = useState('')
   useEffect(() => { aiApi.builds().then(d => setItems(d.items)).catch(e => setError(e.message)) }, [])
-  if (error) return <PageShell eyebrow="AI Agent" title="Agent Builds" intro="Sign in to view builds."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/ai/auth?next=/dashboard/ai/builds" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
+  if (error) return <PageShell eyebrow="AI Agent" title="Agent Builds" intro="Sign in to view builds."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/auth?next=/dashboard/ai/builds" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
   return (
     <PageShell eyebrow="AI Agent" title="Agent Builds" intro="Track agent generation requests and their current status." breadcrumbs={[{label:'AI',to:'/ai'},{label:'Dashboard',to:'/dashboard/ai'},{label:'Builds'}]} actions={<Link to="/ai/create" className="btn-primary">[ NEW BUILD ]</Link>}>
       <div className="space-y-3">

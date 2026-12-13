@@ -149,7 +149,8 @@ export function SiteHeader() {
               {accountOpen && (
                 <div role="menu" aria-label="Account" className="absolute right-0 top-[calc(100%+8px)] z-50 min-w-[220px] border border-[var(--ice-line)] bg-[var(--bg)]/95 p-2 shadow-xl backdrop-blur">
                   <p className="px-3 py-2 font-mono text-[9px] tracking-[0.12em] text-[var(--muted)] break-all">{workspace.ownerEmail}</p>
-                  <Link role="menuitem" to="/dashboard/ai" className="block px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-[var(--frost)] hover:text-[var(--cryo)]">DASHBOARD</Link>
+                  <Link role="menuitem" to="/account" className="block px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-[var(--frost)] hover:text-[var(--cryo)]">MY ACCOUNT</Link>
+                  <Link role="menuitem" to="/dashboard/ai" className="block px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-[var(--frost)] hover:text-[var(--cryo)]">AI DASHBOARD</Link>
                   <Link role="menuitem" to="/dashboard/ai/agents" className="block px-3 py-2 font-mono text-[10px] tracking-[0.12em] text-[var(--frost)] hover:text-[var(--cryo)]">MY AGENTS</Link>
                   <button role="menuitem" type="button" onClick={handleSignOut} className="block w-full px-3 py-2 text-left font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] hover:text-[var(--danger)]">SIGN OUT</button>
                 </div>
@@ -250,7 +251,8 @@ export function SiteHeader() {
                   <p className="mt-1 text-sm text-[var(--frost)]">{workspace.ownerName || workspace.ownerEmail}</p>
                   <p className="mt-1 font-mono text-[9px] tracking-[0.08em] text-[var(--muted)] break-all">{workspace.ownerEmail}</p>
                 </div>
-                <Link to="/dashboard/ai" className="btn-secondary w-full">[ DASHBOARD ]</Link>
+                <Link to="/account" className="btn-primary w-full">[ MY ACCOUNT ]</Link>
+                <Link to="/dashboard/ai" className="btn-secondary w-full">[ AI DASHBOARD ]</Link>
                 <button type="button" onClick={handleSignOut} className="min-h-[44px] border border-[var(--ice-line)] px-4 font-mono text-[11px] tracking-[0.14em] text-[var(--muted)] hover:text-[var(--danger)]">[ SIGN OUT ]</button>
               </>
             )}
