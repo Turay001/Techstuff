@@ -62,7 +62,7 @@ N8N_CALLBACK_SECRET=
 ## Verification evidence
 - Signed intake matrix against the production webhook: bad signature `401`; valid signature + legacy category `202`; unknown category `400 INVALID_CATEGORY`; untrusted host `400 UNTRUSTED_CALLBACK`; `http` callback `400`.
 - Callback signing: WF12 test execution `50` produced a signature that matched an independently computed HMAC.
-- Live callbacks: execution `26` delivered progress and failure callbacks to `https://techstuff.tech` with HTTP 200.
+- Live callbacks: execution `26` sent progress and failure callbacks to `https://techstuff.tech` and got HTTP 200. **Caveat:** the production host currently serves the static site for `/api/*`, so that 200 came from the static host, not the Express webhook. Confirm the Node service is live before treating callback delivery as verified.
 - Local builder: `tests/ai.test.mjs` passes 3/3.
 
 ## Phase 4 foundation added (no runtime cutover)
@@ -79,6 +79,7 @@ N8N_CALLBACK_SECRET=
 - No production cutover performed.
 
 ## Remaining work to complete Phase 4
+- Serve the app from the Express/Node Render service (or a separate Node service with `/api/*` routed to it). The live domain is still a static Render site, so `/api/*` does not reach Express.
 - Fix `10 Test Agent` so evaluation executes and returns a real pass/fail result.
 - Re-run the signed E2E matrix after the evaluation fix: completion callback, duplicate event, unknown build, cancelled-vs-completed race, retry/5xx/429.
 - Flip `N8N_FACTORY_ENABLED=true` only after a green n8n build completes with a completion callback.

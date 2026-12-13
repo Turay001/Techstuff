@@ -3,7 +3,7 @@
 **Date:** 2026-12-13  
 **Repo:** `C:\Users\Turay\Desktop\Techstuff` (branch `main`)  
 **n8n project:** Alimamy Turay (`5Pyi9ZaCu2aqxdcw`) — `https://aturay.app.n8n.cloud`  
-**Overall verdict:** **GO for user-facing agent creation** (built-in local builder is the default). **NO-GO for switching builds to n8n** until the evaluation stage succeeds.
+**Overall verdict:** **GO for agent creation in the app runtime** (built-in local builder is the default). **NO-GO for switching builds to n8n** until the evaluation stage succeeds. **Production hosting still needs the Express service**: `techstuff.tech` currently answers `/api/*` from the static site (see below).
 
 ## Executive summary
 - Agent creation no longer gets stuck at `queued`. `submitBuildToN8n` falls back to a deterministic built-in local builder whenever the external factory is disabled, unconfigured, missing a secret, or `APP_ORIGIN` is not HTTPS. The local builder runs the full stage list and saves a real agent + evaluation.
@@ -100,6 +100,24 @@ The n8n chain completes analysis, design, instructions, tools, knowledge, safety
 - failure callback `EVALUATION_ERROR` / "The evaluation suite could not be executed completely"
 
 Because of this, production must keep `N8N_FACTORY_ENABLED=false` and use the local builder. The failure callback still arrives, so progress/retry UX is exercised.
+
+## Production hosting check (2026-12-13)
+
+`https://techstuff.tech` and `https://techstuff-3ri1.onrender.com` both respond to API paths with the static site, not the Express app:
+
+- `GET /api/health` → `200 text/html` (the SPA `index.html`), not the JSON health response.
+- `GET /api/v1/ai/marketplace` → `200 text/html`.
+- `POST /api/v1/webhooks/n8n/progress` → `200` with an empty body, not the signed-callback handler.
+- `POST /api/v1/ai/auth/register` → `200` with an empty body.
+
+`render.yaml` declares a `runtime: node` web service with `startCommand: npm start`, `healthCheckPath: /api/health`, and a persistent disk. The live service appears to have been created from the dashboard as a static site (the earlier `render.yaml` revision used `runtime: static`), and existing dashboard-created services do not pick up Blueprint changes automatically.
+
+Until the Render service is converted (or a separate web service is created and `/api/*` is routed to it):
+
+- AI agent creation, auth, marketplace, builds, product requests, and admin APIs are not reachable in production.
+- n8n callbacks receive a static-site response, so the earlier "HTTP 200" delivery does not prove the Express webhook handled them.
+
+Dashboard steps: set the service Runtime to **Node**, build `npm ci && npm run build`, start `npm start`, health check `/api/health`, attach the persistent disk at `/var/data`, and set `APP_ORIGIN=https://techstuff.tech` plus the n8n variables. If the static site must stay, create a second Node web service and add a rewrite/proxy for `/api/*` to it.
 
 ## Deployment settings
 
