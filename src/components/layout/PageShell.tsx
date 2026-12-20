@@ -17,6 +17,7 @@ export function PageShell({
   metaTitle,
   breadcrumbs,
   actions,
+  heroAside,
   path,
   noindex = false,
 }: {
@@ -29,6 +30,8 @@ export function PageShell({
   metaTitle?: string
   breadcrumbs?: Breadcrumb[]
   actions?: ReactNode
+  /** Optional hero companion rendered beside the intro on wide screens. */
+  heroAside?: ReactNode
   path?: string
   noindex?: boolean
 }) {
@@ -55,9 +58,23 @@ export function PageShell({
     },
   )
 
+  const heroCopy = (
+    <>
+      <div className="flex items-center gap-4">
+        <span className="h-px w-10 bg-[rgba(197,166,106,0.6)]" aria-hidden="true" />
+        <p className="font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)]">{eyebrow}</p>
+      </div>
+      <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,5.6vw,5rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--frost)]">
+        {title}
+      </h1>
+      {intro && <p className="mt-7 max-w-3xl text-sm leading-relaxed text-[var(--muted)] md:text-base">{intro}</p>}
+      {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+    </>
+  )
+
   return (
     <div className="relative px-6 py-14 md:px-12 md:py-20">
-      <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[rgba(124,232,255,0.045)] to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[rgba(197,166,106,0.08)] to-transparent" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">
@@ -75,15 +92,14 @@ export function PageShell({
           </nav>
         )}
 
-        <div className="flex items-center gap-4">
-          <span className="h-px w-10 bg-[rgba(124,232,255,0.5)]" aria-hidden="true" />
-          <p className="font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)]">{eyebrow}</p>
-        </div>
-        <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,5.6vw,5rem)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--frost)]">
-          {title}
-        </h1>
-        {intro && <p className="mt-7 max-w-3xl text-sm leading-relaxed text-[var(--muted)] md:text-base">{intro}</p>}
-        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+        {heroAside ? (
+          <div className="academy-hero-split grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
+            <div className="min-w-0">{heroCopy}</div>
+            <div className="min-w-0">{heroAside}</div>
+          </div>
+        ) : (
+          heroCopy
+        )}
         <div className="mt-12 md:mt-14">{children}</div>
       </div>
     </div>

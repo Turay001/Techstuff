@@ -6,7 +6,6 @@ export type NavChild = { label: string; to: string; note?: string }
 export type NavItem = { label: string; to: string; children?: NavChild[] }
 
 export const mainNav: NavItem[] = [
-  { label: 'About', to: '/about' },
   {
     label: 'Services',
     to: '/services',
@@ -35,22 +34,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: 'Portfolio', to: '/portfolio' },
-  {
-    label: 'Partnerships',
-    to: '/partnerships',
-    children: [
-      { label: 'Partnerships', to: '/partnerships' },
-      { label: 'Partner enquiry', to: '/partnerships/enquiry' },
-    ],
-  },
-  {
-    label: 'Contact',
-    to: '/contact',
-    children: [
-      { label: 'Contact us', to: '/contact' },
-      { label: 'FAQ', to: '/faq' },
-    ],
-  },
+  { label: 'About', to: '/about' },
 ]
 
 export const legalNav = [
