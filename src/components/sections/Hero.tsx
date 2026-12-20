@@ -1,86 +1,186 @@
 ﻿import { Link } from 'react-router-dom'
 import { home } from '../../content/home'
+import { services } from '../../content/services'
 
-function HeroVisual() {
+type ServiceIconKind = 'code' | 'ai' | 'support' | 'network' | 'creative'
+
+function ServiceLineIcon({ kind }: { kind: ServiceIconKind }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  switch (kind) {
+    case 'code':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
+          <polyline points="8 7 3 12 8 17" />
+          <polyline points="16 7 21 12 16 17" />
+          <line x1="13" y1="6" x2="11" y2="18" />
+        </svg>
+      )
+    case 'ai':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
+          <path d="M12 3v3M12 18v3M4.5 12H3M21 12h-1.5M6.2 6.2 5 5M19 19l-1.2-1.2M17.8 6.2 19 5M5 19l1.2-1.2" />
+          <circle cx="12" cy="12" r="3.5" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      )
+    case 'support':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
+          <path d="M14.5 6.5 17 4l3 3-2.5 2.5" />
+          <path d="m13.5 7.5 3 3-7.5 7.5H6v-3z" />
+          <path d="M5 20h14" />
+        </svg>
+      )
+    case 'network':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
+          <circle cx="7" cy="7" r="2.2" />
+          <circle cx="17" cy="7" r="2.2" />
+          <circle cx="12" cy="17" r="2.2" />
+          <path d="M8.8 8.5 10.5 15M15.2 8.5 13.5 15M9.2 7h5.6" />
+        </svg>
+      )
+    case 'creative':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" {...common}>
+          <path d="M12 3 13.8 8.2 19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+          <path d="M18.5 14.5 19.2 16.3 21 17l-1.8.7-.7 1.8-.7-1.8L16 17l1.8-.7z" />
+        </svg>
+      )
+  }
+}
+
+const fanItems: { slug: string; icon: ServiceIconKind; tint: string; label: string; desc: string; rotate: number; z: number }[] = [
+  {
+    slug: 'software-web-development',
+    icon: 'code',
+    tint: 'linear-gradient(180deg, #5A475F 0%, #3E3045 100%)',
+    label: 'Software & Web',
+    desc: 'Websites, apps, and systems built around real work.',
+    rotate: -6,
+    z: 1,
+  },
+  {
+    slug: 'ai-automation',
+    icon: 'ai',
+    tint: 'linear-gradient(180deg, #6A5A50 0%, #4A3E38 100%)',
+    label: 'AI & Automation',
+    desc: 'Practical AI and workflows that save time.',
+    rotate: -3,
+    z: 2,
+  },
+  {
+    slug: 'it-support-computer-services',
+    icon: 'support',
+    tint: 'linear-gradient(180deg, #3A2942 0%, #271B2E 100%)',
+    label: 'IT Support',
+    desc: 'Reliable repairs, setup, and hands-on help.',
+    rotate: 0,
+    z: 5,
+  },
+  {
+    slug: 'networking-infrastructure',
+    icon: 'network',
+    tint: 'linear-gradient(180deg, #3E4654 0%, #2C333D 100%)',
+    label: 'Networking',
+    desc: 'Stable connectivity for offices and teams.',
+    rotate: 3,
+    z: 3,
+  },
+  {
+    slug: 'creative-digital-services',
+    icon: 'creative',
+    tint: 'linear-gradient(180deg, #4C4A3C 0%, #36352B 100%)',
+    label: 'Creative & Digital',
+    desc: 'Clear branding and digital communication.',
+    rotate: 6,
+    z: 1,
+  },
+]
+
+function ArrowChip() {
   return (
-    <div className="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="170" fill="url(#heroGlow)" className="hero-pulse" />
-        <circle cx="200" cy="200" r="150" stroke="currentColor" strokeOpacity="0.12" />
-        <circle cx="200" cy="200" r="108" stroke="currentColor" strokeOpacity="0.16" />
-        <circle cx="200" cy="200" r="62" stroke="currentColor" strokeOpacity="0.18" />
-        <circle cx="200" cy="200" r="18" stroke="currentColor" strokeOpacity="0.35" />
-        <circle cx="200" cy="200" r="3" fill="currentColor" fillOpacity="0.7" />
-        <g className="hero-orbit">
-          <circle cx="200" cy="50" r="4" fill="currentColor" fillOpacity="0.75" />
-          <circle cx="350" cy="200" r="3" fill="currentColor" fillOpacity="0.45" />
-          <circle cx="200" cy="350" r="2.5" fill="currentColor" fillOpacity="0.35" />
-          <path d="M200 50 L200 92 M350 200 L308 200 M200 350 L200 308" stroke="currentColor" strokeOpacity="0.28" />
-        </g>
-        <g className="hero-orbit-rev">
-          <circle cx="200" cy="92" r="3" fill="currentColor" fillOpacity="0.6" />
-          <circle cx="308" cy="200" r="2.5" fill="currentColor" fillOpacity="0.4" />
-          <circle cx="92" cy="200" r="3" fill="currentColor" fillOpacity="0.4" />
-          <path d="M92 200 L138 200 M262 200 L308 200" stroke="currentColor" strokeOpacity="0.2" />
-        </g>
-        <path d="M50 200 L138 200 M262 200 L350 200 M200 50 L200 138 M200 262 L200 350" stroke="currentColor" strokeOpacity="0.14" />
-        <path d="M104 104 L140 140 M260 260 L296 296 M296 104 L260 140 M140 260 L104 296" stroke="currentColor" strokeOpacity="0.1" />
-        <rect x="134" y="134" width="132" height="132" rx="2" stroke="currentColor" strokeOpacity="0.1" />
-        <path d="M134 165 L110 165 L110 140 M266 165 L290 165 L290 140 M134 235 L110 235 L110 260 M266 235 L290 235 L290 260" stroke="currentColor" strokeOpacity="0.22" />
-        <circle cx="110" cy="140" r="2.5" fill="currentColor" fillOpacity="0.55" />
-        <circle cx="290" cy="140" r="2.5" fill="currentColor" fillOpacity="0.55" />
-        <circle cx="110" cy="260" r="2.5" fill="currentColor" fillOpacity="0.55" />
-        <circle cx="290" cy="260" r="2.5" fill="currentColor" fillOpacity="0.55" />
+    <span className="btn-arrow-chip" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14" />
+        <path d="m12 6 6 6-6 6" />
       </svg>
-    </div>
+    </span>
   )
 }
 
 export function Hero() {
   return (
-    <section
-      id="core"
-      aria-label="TechStuff introduction"
-      className="relative z-0 overflow-hidden px-5 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-14 md:px-12 md:pb-24 md:pt-20 lg:px-20"
-    >
-      <div
-        className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[rgba(124,232,255,0.055)] to-transparent"
-        aria-hidden="true"
-      />
-      <HeroVisual />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="hero-enter hero-enter-d1 flex items-center gap-4">
-          <span className="h-px w-10 bg-[rgba(124,232,255,0.5)]" aria-hidden="true" />
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[var(--cryo)] md:text-[11px]">
-            {home.hero.eyebrow}
+    <section className="hero-v2" aria-label="TechStuff introduction">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-gridline" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16 md:px-12 md:pt-20 lg:px-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="hero-enter hero-enter-d1">
+            <span className="pill-badge">
+              <span className="pill-badge-dot" aria-hidden="true" />
+              Software <span aria-hidden="true">·</span> AI <span aria-hidden="true">·</span> IT Support
+            </span>
+          </p>
+
+          <h1 className="hero-enter hero-enter-d2 hero-headline mt-7">
+            <span className="block">Smart tools.</span>
+            <span className="block accent-serif">Real impact.</span>
+          </h1>
+
+          <p className="hero-enter hero-enter-d3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#D7CEDB] sm:text-lg">
+            {home.hero.description}
+          </p>
+
+          <div className="hero-enter hero-enter-d4 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <Link to="/contact" className="btn-pill-primary w-full sm:w-auto">
+              <span>Start a project</span>
+              <ArrowChip />
+            </Link>
+            <Link to="/services" className="btn-pill-secondary w-full sm:w-auto">
+              <span>Explore our services</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </Link>
+          </div>
+
+          <p className="mt-5 font-mono text-[10px] tracking-[0.16em] text-[#B8AEBF]">
+            Freetown, Sierra Leone <span className="mx-2 text-[rgba(197,166,106,0.6)]" aria-hidden="true">•</span> Built for real work
           </p>
         </div>
 
-        <h1 className="hero-enter hero-enter-d2 mt-6 max-w-4xl font-display text-[clamp(2.6rem,7vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[var(--frost)]">
-          {home.hero.title.split('\n').map((line) => (
-            <span className="block" key={line}>
-              {line}
-            </span>
-          ))}
-        </h1>
-
-        <p className="hero-enter hero-enter-d3 mt-7 max-w-2xl font-display text-xl font-bold leading-[1.15] tracking-[-0.02em] text-[var(--frost)] md:text-3xl">
-          {home.hero.support}
-        </p>
-
-        <div className="hero-enter hero-enter-d4 mt-10 flex flex-wrap items-center gap-3">
-          <Link to={home.hero.primary.to} data-interactive="enter" className="btn-primary">
-            [ {home.hero.primary.label} ]
-          </Link>
-          <Link to={home.hero.secondary.to} data-interactive="enter" className="btn-secondary">
-            [ {home.hero.secondary.label} ]
-          </Link>
+        <div className="mt-10 md:mt-14" aria-label="TechStuff service areas">
+          <div className="fan-row">
+            {fanItems.map((item) => {
+              const service = services.find((s) => s.slug === item.slug)
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/services/${item.slug}`}
+                  className="fan-card"
+                  style={{ transform: `rotate(${item.rotate}deg) translateY(${Math.abs(item.rotate) * 1.5}px)`, zIndex: item.z }}
+                  aria-label={`View service: ${service?.name ?? item.label}`}
+                >
+                  <div className="fan-card-art" style={{ background: item.tint }}>
+                    <span className="fan-card-index" aria-hidden="true">/{service?.index ?? '00'}</span>
+                    <span className="fan-card-badge">
+                      <ServiceLineIcon kind={item.icon} />
+                    </span>
+                  </div>
+                  <div className="fan-card-body">
+                    <h2 className="fan-card-title">{item.label}</h2>
+                    <p className="fan-card-desc">{item.desc}</p>
+                    <span className="fan-card-cta">
+                      <span>View service</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 12h14M13 7l5 5-5 5"/></svg>
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

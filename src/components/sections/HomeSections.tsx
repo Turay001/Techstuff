@@ -1,26 +1,21 @@
-import { Suspense, lazy } from 'react'
-
-/**
- * Home page sections below the hero. They are split out of the initial
- * bundle because the hero fills the first viewport; loading them lazily keeps
- * the first render light on mobile without affecting the LCP element.
- */
-const Manifesto = lazy(() => import('./Manifesto').then((m) => ({ default: m.Manifesto })))
-const Artifacts = lazy(() => import('./Artifacts').then((m) => ({ default: m.Artifacts })))
-const Capabilities = lazy(() => import('./Capabilities').then((m) => ({ default: m.Capabilities })))
-const HomeProducts = lazy(() => import('./HomeProducts').then((m) => ({ default: m.HomeProducts })))
-const Contact = lazy(() => import('./Contact').then((m) => ({ default: m.Contact })))
+import { ServicesGrid } from './ServicesGrid'
+import { FeatureSplit } from './FeatureSplit'
+import { WhyTechstuff } from './WhyTechstuff'
+import { HowWeWork } from './HowWeWork'
+import { FeaturedWork } from './FeaturedWork'
+import { HomeFaq } from './HomeFaq'
+import { ClosingCta } from './ClosingCta'
 
 export function HomeSections() {
   return (
-    <div className="reading-surface">
-      <Suspense fallback={null}>
-        <Manifesto />
-        <Artifacts />
-        <Capabilities />
-        <HomeProducts />
-        <Contact />
-      </Suspense>
-    </div>
+    <>
+      <ServicesGrid />
+      <FeatureSplit />
+      <WhyTechstuff />
+      <HowWeWork />
+      <FeaturedWork />
+      <HomeFaq />
+      <ClosingCta />
+    </>
   )
 }
