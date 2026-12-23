@@ -3,6 +3,24 @@ import { home } from '../../content/home'
 import { services } from '../../content/services'
 import { Reveal } from '../ui/Reveal'
 import { StatusBadge } from '../ui/StatusBadge'
+import { Carousel } from '../ui/Carousel'
+import {
+  AnimatedCodeIcon,
+  AnimatedAIIcon,
+  AnimatedRepairIcon,
+  AnimatedNetworkIcon,
+  AnimatedAutomationIcon,
+  AnimatedCloudIcon,
+} from '../animations/icons/AnimatedIcons'
+
+const serviceIcons: Record<string, React.ComponentType<{ size?: number; title?: string; className?: string }>> = {
+  'software-web-development': AnimatedCodeIcon,
+  'ai-automation': AnimatedAIIcon,
+  'it-support-computer-services': AnimatedRepairIcon,
+  'networking-infrastructure': AnimatedNetworkIcon,
+  'creative-digital-services': AnimatedCloudIcon,
+  'technology-consulting': AnimatedAutomationIcon,
+}
 
 export function Capabilities() {
   return (
@@ -23,37 +41,57 @@ export function Capabilities() {
                 {home.offerings.heading}
               </h2>
             </div>
-            <div className="lg:col-span-4">
-              <p className="text-sm leading-relaxed text-[var(--muted)]">{home.offerings.intro}</p>
-              <Link to={home.offerings.cta.to} data-interactive="enter" className="mt-5 inline-flex min-h-[44px] items-center font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]">
+            <div className="lg:col-span-4 lg:justify-self-end lg:text-right">
+              <p className="max-w-sm text-sm leading-relaxed text-[var(--muted)] lg:ml-auto">{home.offerings.intro}</p>
+              <Link
+                to={home.offerings.cta.to}
+                data-interactive="enter"
+                className="mt-5 inline-flex min-h-[44px] items-center font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
+              >
                 [ {home.offerings.cta.label.toUpperCase()} ]
               </Link>
             </div>
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-px border border-[rgba(232,238,242,0.16)] bg-[rgba(232,238,242,0.1)] sm:grid-cols-2 xl:grid-cols-3">
-          {services.map((service, index) => (
-            <Reveal key={service.slug} delay={index * 60}>
-              <article className="interactive-card group flex h-full flex-col bg-[rgba(12,16,20,0.88)] p-6 transition-colors hover:bg-[rgba(18,24,30,0.94)] md:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{service.index}</span>
-                  <StatusBadge tone="pending">{service.statusLabel}</StatusBadge>
-                </div>
-                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-[var(--frost)]">{service.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{service.summary}</p>
+        <Reveal className="mt-10 md:mt-12">
+          <Carousel ariaLabel="TechStuff services">
+            {services.map((service) => {
+              const Icon = serviceIcons[service.slug] ?? AnimatedCodeIcon
+              return (
                 <Link
+                  key={service.slug}
                   to={`/services/${service.slug}`}
                   data-interactive="enter"
-                  className="mt-auto pt-6 inline-flex min-h-[44px] items-end gap-2 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors group-hover:text-[var(--cryo)]"
+                  aria-label={`View service: ${service.name}`}
+                  className="panel service-icon-wrap group flex h-full flex-col p-6 md:p-7"
                 >
-                  <span>[ VIEW SERVICE ]</span>
-                  <span aria-hidden="true" className="card-arrow">→</span>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[rgba(124,232,255,0.22)] bg-[rgba(124,232,255,0.05)] text-[var(--cryo)]">
+                        <Icon size={26} title={`${service.name} icon`} />
+                      </span>
+                      <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--muted)]">{service.index}</span>
+                    </div>
+                    <StatusBadge tone="pending">{service.statusLabel}</StatusBadge>
+                  </div>
+
+                  <h3 className="mt-6 font-display text-[1.35rem] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--frost)]">
+                    {service.name}
+                  </h3>
+                  <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-[var(--muted)]">
+                    {service.summary}
+                  </p>
+
+                  <div className="mt-auto flex items-center gap-2 pt-7 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors group-hover:text-[var(--cryo)] group-focus-visible:text-[var(--cryo)]">
+                    <span>[ VIEW SERVICE ]</span>
+                    <span aria-hidden="true" className="card-arrow transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1">&rarr;</span>
+                  </div>
                 </Link>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+              )
+            })}
+          </Carousel>
+        </Reveal>
       </div>
     </section>
   )

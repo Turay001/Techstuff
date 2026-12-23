@@ -1,5 +1,13 @@
 ﻿export type CourseStatus = 'open' | 'closed' | 'planned' | 'completed'
 
+/**
+ * Optional catalogue metadata. Categories mirror Academy training areas and
+ * are used by the course filters; every helper below falls back safely when a
+ * course record does not provide these fields.
+ */
+export type AcademyCategory = 'Fundamentals' | 'Web Development' | 'AI & Automation' | 'IT & Networking' | 'OS MasterClass'
+export type AcademyLevel = 'Beginner' | 'Intermediate' | 'Advanced'
+
 export type CourseBatch = {
   name: string
   venue: string | null
@@ -33,6 +41,12 @@ export type Course = {
   }
   supportPhone: string | null
   notes: string[]
+  /** Optional catalogue metadata; never required by existing consumers. */
+  category?: AcademyCategory
+  level?: AcademyLevel
+  lessonCount?: number
+  /** 0-100 only when a real progress source provides it; absent otherwise. */
+  progress?: number
 }
 
 /**
@@ -61,6 +75,8 @@ export const academy = {
     {
       slug: 'os-installation-masterclass',
       name: 'TechStuff OS Installation MasterClass',
+      category: 'OS MasterClass',
+      level: 'Intermediate',
       status: 'open',
       registrationOpen: true,
       description:
@@ -102,6 +118,8 @@ export const academy = {
     {
       slug: 'ai-literacy',
       name: 'AI Literacy Programme',
+      category: 'AI & Automation',
+      level: 'Beginner',
       status: 'planned',
       registrationOpen: false,
       description:
@@ -133,6 +151,8 @@ export const academy = {
     {
       slug: 'ai-workflow-automation-masterclass',
       name: 'AI Workflow Automation MasterClass',
+      category: 'AI & Automation',
+      level: 'Intermediate',
       status: 'planned',
       registrationOpen: false,
       description:
@@ -157,6 +177,8 @@ export const academy = {
     {
       slug: 'web-development-training',
       name: 'Web Development Training',
+      category: 'Web Development',
+      level: 'Beginner',
       status: 'planned',
       registrationOpen: false,
       description:
@@ -181,6 +203,8 @@ export const academy = {
     {
       slug: 'computer-maintenance',
       name: 'Computer Maintenance',
+      category: 'IT & Networking',
+      level: 'Beginner',
       status: 'planned',
       registrationOpen: false,
       description:
@@ -205,6 +229,8 @@ export const academy = {
     {
       slug: 'networking',
       name: 'Networking',
+      category: 'IT & Networking',
+      level: 'Intermediate',
       status: 'planned',
       registrationOpen: false,
       description:
@@ -229,6 +255,8 @@ export const academy = {
     {
       slug: 'digital-skills-essentials',
       name: 'Digital Skills Essentials',
+      category: 'Fundamentals',
+      level: 'Beginner',
       status: 'planned',
       registrationOpen: false,
       description:
@@ -264,6 +292,35 @@ export const courseStatusLabels: Record<CourseStatus, string> = {
   closed: 'Registration closed',
   planned: 'Planned',
   completed: 'Completed',
+}
+
+export const academyCategories: AcademyCategory[] = [
+  'Fundamentals',
+  'Web Development',
+  'AI & Automation',
+  'IT & Networking',
+  'OS MasterClass',
+]
+
+export const academyLevels: AcademyLevel[] = ['Beginner', 'Intermediate', 'Advanced']
+
+export function getCourseCategory(course: Course): AcademyCategory {
+  return course.category ?? 'Fundamentals'
+}
+
+export function getCourseLevel(course: Course): AcademyLevel {
+  return course.level ?? 'Beginner'
+}
+
+/** Falls back to the real syllabus length, so no lesson count is fabricated. */
+export function getCourseLessonCount(course: Course): number {
+  return course.lessonCount ?? course.topics.length
+}
+
+/** Null means there is no real progress source — never render 0% as a guess. */
+export function getCourseProgress(course: Course): number | null {
+  if (typeof course.progress !== 'number' || !Number.isFinite(course.progress)) return null
+  return Math.max(0, Math.min(100, Math.round(course.progress)))
 }
 
 

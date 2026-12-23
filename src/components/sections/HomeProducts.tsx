@@ -28,63 +28,94 @@ export function HomeProducts() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            {products.map((product) => (
-              <article key={product.slug} className="panel flex flex-col p-6 md:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{product.category}</p>
-                  <StatusBadge tone="pending">{product.statusLabel}</StatusBadge>
-                </div>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--frost)]">{product.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{product.shortDescription}</p>
+        <div className="mt-10 grid gap-5 md:mt-12 lg:grid-cols-12 lg:gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {products.map((product, index) => (
+              <Reveal key={product.slug} delay={index * 70}>
                 <Link
                   to={`/products/${product.slug}`}
                   data-interactive="enter"
-                  className="group/link mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]"
+                  aria-label={`View product: ${product.name}`}
+                  className="panel group flex h-full flex-col p-6 md:p-7"
                 >
-                  <span>[ {product.ctaText.toUpperCase()} ]</span>
-                  <span aria-hidden="true" className="transition-transform duration-200 group-hover/link:translate-x-1">→</span>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{product.category}</p>
+                    <StatusBadge tone="pending">{product.statusLabel}</StatusBadge>
+                  </div>
+
+                  <h3 className="mt-6 font-display text-[1.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--frost)]">
+                    {product.name}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                    {product.shortDescription}
+                  </p>
+
+                  <div className="mt-auto flex items-center gap-2 pt-7 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors group-hover:text-[var(--frost)]">
+                    <span>[ {product.ctaText.toUpperCase()} ]</span>
+                    <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                  </div>
                 </Link>
-              </article>
+              </Reveal>
             ))}
-            <Link
-              to="/products"
-              data-interactive="enter"
-              className="panel flex min-h-28 flex-col justify-between p-6 transition-colors hover:border-[rgba(124,232,255,0.28)] md:p-7 sm:col-span-2"
-            >
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--muted)]">PRODUCT PIPELINE</p>
-              <span className="mt-4 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)]">[ EXPLORE PRODUCTS ]</span>
-            </Link>
+
+            <Reveal delay={160} className="sm:col-span-2">
+              <Link
+                to="/products"
+                data-interactive="enter"
+                className="panel group flex min-h-[112px] flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center md:p-7"
+              >
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--muted)]">PRODUCT PIPELINE</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">See what TechStuff is building and what is coming next.</p>
+                </div>
+                <span className="shrink-0 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors group-hover:text-[var(--frost)]">
+                  [ EXPLORE PRODUCTS ]
+                </span>
+              </Link>
+            </Reveal>
           </div>
 
-          <aside className="panel flex flex-col p-6 md:p-8 lg:col-span-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">TECHSTUFF ACADEMY</p>
-              {featuredCourse?.registrationOpen ? (
-                <StatusBadge tone="positive">Registration open</StatusBadge>
-              ) : (
-                <StatusBadge tone="pending">Registration closed</StatusBadge>
-              )}
-            </div>
-            <h3 className="mt-5 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[var(--frost)]">
-              Learn practical tech skills.
-            </h3>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">Hands-on training designed for real-world use.</p>
+          <Reveal delay={120} className="lg:col-span-5">
+            <aside className="panel flex h-full flex-col p-6 md:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">TECHSTUFF ACADEMY</p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Practical learning</p>
+                </div>
+                {featuredCourse?.registrationOpen ? (
+                  <StatusBadge tone="positive">Registration open</StatusBadge>
+                ) : (
+                  <StatusBadge tone="pending">Registration closed</StatusBadge>
+                )}
+              </div>
 
-            {featuredCourse && (
-              <div className="mt-6 border-t border-[var(--ice-line)] pt-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Featured programme</p>
-                <Link to={`/academy/${featuredCourse.slug}`} className="mt-2 block font-display text-lg font-bold text-[var(--frost)] transition-colors hover:text-[var(--cryo)]">
-                  {featuredCourse.name}
+              <h3 className="mt-6 font-display text-[clamp(1.8rem,3vw,2.6rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[var(--frost)]">
+                Learn practical tech skills.
+              </h3>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--muted)]">
+                Hands-on training designed for real-world use, from digital confidence to real technical skills.
+              </p>
+
+              {featuredCourse && (
+                <div className="mt-7 border border-[var(--ice-line)] bg-[rgba(124,232,255,0.03)] p-4 sm:p-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Featured programme</p>
+                  <Link
+                    to={`/academy/${featuredCourse.slug}`}
+                    className="mt-3 block font-display text-xl font-bold tracking-[-0.01em] text-[var(--frost)] transition-colors hover:text-[var(--cryo)]"
+                  >
+                    {featuredCourse.name}
+                  </Link>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{featuredCourse.metaDescription}</p>
+                </div>
+              )}
+
+              <div className="mt-8">
+                <Link to="/academy" data-interactive="enter" className="btn-primary">
+                  [ EXPLORE THE ACADEMY ]
                 </Link>
               </div>
-            )}
-
-            <Link to="/academy" data-interactive="enter" className="btn-primary mt-7 self-start">
-              [ EXPLORE THE ACADEMY ]
-            </Link>
-          </aside>
+            </aside>
+          </Reveal>
         </div>
       </div>
     </section>

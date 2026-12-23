@@ -6,7 +6,9 @@ import { aiApi, CATEGORY_LABELS, type AiAgent } from '../../lib/aiApi'
 export default function AiAgentsPage() {
   const [items, setItems] = useState<AiAgent[]>([])
   const [error, setError] = useState('')
-  const load = () => aiApi.agents().then(d => setItems(d.items)).catch(e => setError(e.message))
+  const load = () => aiApi.agents()
+    .then(d => setItems(Array.isArray(d?.items) ? d.items : []))
+    .catch(e => setError(e?.message || 'Could not load agents.'))
   useEffect(() => { load() }, [])
   if (error) return <PageShell eyebrow="AI Agent" title="Your Agents" intro="Sign in to view your agents."><div className="panel p-6 max-w-xl"><p className="text-sm text-[var(--muted)]">{error}</p><Link to="/auth?next=/dashboard/ai/agents" className="btn-primary mt-5">[ SIGN IN ]</Link></div></PageShell>
   return (

@@ -48,9 +48,9 @@ export default function PortfolioPage() {
           heading="The work we take on."
           intro="Our portfolio spans practical digital work across services, products and education."
         />
-        <div className="mt-8 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {portfolio.workTypes.map((type) => (
-            <article key={type.title} className="bg-[rgba(8,10,12,0.74)] p-6">
+            <article key={type.title} className="panel p-6">
               <h3 className="font-display text-xl font-bold text-[var(--frost)]">{type.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{type.description}</p>
             </article>

@@ -4,6 +4,14 @@ import { loadEnvironment, readEnv } from './env.mjs'
 
 loadEnvironment()
 
+const dbProvider = readEnv('DB_PROVIDER', 'sqlite').toLowerCase()
+if (dbProvider !== 'sqlite') {
+  console.error(
+    `[api] DB_PROVIDER=${dbProvider} is not supported by the runtime yet. SQLite remains the active runtime until the async Postgres adapter/cutover is completed. See docs/TECHSTUFF_DATABASE_CUTOVER.md.`,
+  )
+  process.exit(1)
+}
+
 const rootDir = process.cwd()
 const dataDir = path.resolve(readEnv('DATA_DIR', path.join(rootDir, 'data')))
 const databaseFile = path.resolve(readEnv('DB_FILE', path.join(dataDir, 'techstuff.sqlite')))

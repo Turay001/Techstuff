@@ -203,3 +203,12 @@ pm run build (PASS).
 ### Verdict (this validation pass)
 **CONDITIONAL GO** for code-level bridge hardening + migration compatibility on temp DB.  
 **NO-GO** for production Neon Auth cutover/claims of full self-service verification+recovery until env/domain/provider config and real-provider E2E evidence are completed.
+
+---
+## Addendum (Env alignment update - 2026-12-12, local)
+
+- .env.local (gitignored) now contains VITE_NEON_AUTH_URL and it matches the configured NEON_AUTH_BASE_URL; NEON_AUTH_JWKS_URL matches the derived JWKS endpoint for that base URL. (Values not printed.)
+- Frontend build picks up VITE_* at build/dev time; a rebuild/restart is required after env change.
+- Remaining blockers unchanged: trusted domains not configured, provider verification not enforced (equire_verification=false), no real-provider E2E evidence, SQLite still active, n8n workflows inactive.
+
+**Verdict (after env alignment):** CONDITIONAL GO for local/dev runtime wiring; still **NO-GO** for production cutover until trusted domains + verification/reset policy + real-provider isolated E2E are completed with owner approval.

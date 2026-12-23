@@ -5,6 +5,23 @@ import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { Disclaimer } from '../components/ui/Disclaimer'
+import {
+  AnimatedCodeIcon,
+  AnimatedAIIcon,
+  AnimatedRepairIcon,
+  AnimatedNetworkIcon,
+  AnimatedAutomationIcon,
+  AnimatedCloudIcon,
+} from '../components/animations/icons/AnimatedIcons'
+
+const serviceIcons: Record<string, React.ComponentType<{ size?: number; title?: string; className?: string }>> = {
+  'software-web-development': AnimatedCodeIcon,
+  'ai-automation': AnimatedAIIcon,
+  'it-support-computer-services': AnimatedRepairIcon,
+  'networking-infrastructure': AnimatedNetworkIcon,
+  'creative-digital-services': AnimatedCloudIcon,
+  'technology-consulting': AnimatedAutomationIcon,
+}
 
 export default function ServicesPage() {
   return (
@@ -21,10 +38,17 @@ export default function ServicesPage() {
       }
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {services.map((service) => (
-          <article key={service.slug} className="panel flex flex-col p-6 md:p-7">
+        {services.map((service) => {
+          const Icon = serviceIcons[service.slug] ?? AnimatedCodeIcon
+          return (
+          <article key={service.slug} className="panel service-icon-wrap flex flex-col p-6 md:p-7">
             <div className="flex items-start justify-between gap-3">
-              <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{service.index}</span>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 items-center justify-center border border-[var(--ice-line)] bg-[rgba(124,232,255,0.04)] text-[var(--cryo)]">
+                  <Icon size={28} title={`${service.name} icon`} />
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{service.index}</span>
+              </div>
               <StatusBadge tone="pending">{service.statusLabel}</StatusBadge>
             </div>
             <h2 className="mt-5 font-display text-2xl font-bold leading-[1.08] tracking-[-0.025em] text-[var(--frost)]">
@@ -45,7 +69,7 @@ export default function ServicesPage() {
               [ VIEW SERVICE ]
             </Link>
           </article>
-        ))}
+        )})}
       </div>
 
       <section className="mt-20" aria-labelledby="engagement-heading">

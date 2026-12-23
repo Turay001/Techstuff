@@ -18,9 +18,9 @@ export default function PartnershipsPage() {
     >
       <section aria-labelledby="partnership-opportunities-heading">
         <SectionHeading id="partnership-opportunities-heading" eyebrow="Opportunities" heading="Ways to work together." />
-        <div className="mt-8 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {partnership.opportunities.map((opportunity, index) => (
-            <article key={opportunity.name} className="bg-[rgba(8,10,12,0.74)] p-5">
+            <article key={opportunity.name} className="panel p-5">
               <p className="font-mono text-[9px] tracking-[0.16em] text-[var(--cryo)]">{String(index + 1).padStart(2, '0')}</p>
               <h3 className="mt-3 font-display text-lg font-bold leading-[1.1] text-[var(--frost)]">{opportunity.name}</h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">{opportunity.description}</p>
@@ -36,9 +36,9 @@ export default function PartnershipsPage() {
           heading="A practical way to start."
           intro="We begin with a conversation, not a commitment. The aim is to understand whether there is a useful fit for both sides."
         />
-        <div className="mt-8 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] md:grid-cols-3">
+        <div className="mt-8 grid gap-3 md:grid-cols-3">
           {partnership.process.map((step) => (
-            <article key={step.index} className="bg-[rgba(8,10,12,0.74)] p-6">
+            <article key={step.index} className="panel p-6">
               <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{step.index}</p>
               <h3 className="mt-4 font-display text-xl font-bold text-[var(--frost)]">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{step.description}</p>

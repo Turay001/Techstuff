@@ -105,12 +105,6 @@
 }
 [data-theme="light"] .site-header { background: rgba(247,244,248,0.9); }
 [data-theme="light"] .site-header.is-scrolled { background: rgba(247,244,248,0.97); }
-.brand-mark {
-  display: inline-block; width: 10px; height: 10px; border-radius: 999px;
-  background: var(--cryo);
-  box-shadow: 0 0 0 4px rgba(197,166,106,0.12);
-  flex-shrink: 0;
-}
 .nav-pill-cta {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 0.75rem 1.25rem;

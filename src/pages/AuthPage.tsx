@@ -27,10 +27,30 @@ async function establishBridgedSession(accessToken: string) {
   return data
 }
 
+function unwrapNeonToken(value: any): string | null {
+  if (typeof value === 'string') return value || null
+  if (!value || typeof value !== 'object') return null
+  if (typeof value.data === 'string' && value.data) return value.data
+  if (typeof value.token === 'string' && value.token) return value.token
+  if (typeof value.jwt === 'string' && value.jwt) return value.jwt
+  const data = value.data
+  if (typeof data?.token === 'string' && data.token) return data.token
+  if (typeof data?.jwt === 'string' && data.jwt) return data.jwt
+  if (typeof data?.session?.token === 'string' && data.session.token) return data.session.token
+  if (typeof value.session?.token === 'string' && value.session.token) return value.session.token
+  return null
+}
+
 async function getNeonAccessToken(client: any): Promise<string | null> {
   try {
-    if (typeof client?.getJWTToken === 'function') return await client.getJWTToken()
-    if (typeof client?.adapter?.getJWTToken === 'function') return await client.adapter.getJWTToken()
+    if (typeof client?.getJWTToken === 'function') {
+      const token = unwrapNeonToken(await client.getJWTToken())
+      if (token) return token
+    }
+    if (typeof client?.adapter?.getJWTToken === 'function') {
+      const token = unwrapNeonToken(await client.adapter.getJWTToken())
+      if (token) return token
+    }
     const session = await client?.getSession?.()
     return session?.data?.session?.token || session?.data?.token || session?.token || null
   } catch {
@@ -311,8 +331,8 @@ export default function AuthPage() {
     >
       <div className="max-w-xl panel p-6 md:p-8">
         <div className="flex gap-2 flex-wrap">
-          <button type="button" className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='login'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => switchMode('login')}>SIGN IN</button>
-          <button type="button" className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='register'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => switchMode('register')}>CREATE ACCOUNT</button>
+          <button type="button" aria-pressed={mode==='login'} className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='login'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => switchMode('login')}>SIGN IN</button>
+          <button type="button" aria-pressed={mode==='register'} className={`min-h-[44px] px-4 border font-mono text-[10px] tracking-[0.14em] ${mode==='register'?'border-[var(--cryo)] text-[var(--cryo)]':'border-[var(--ice-line)] text-[var(--muted)]'}`} onClick={() => switchMode('register')}>CREATE ACCOUNT</button>
         </div>
 
         {showSocial && (
@@ -381,7 +401,7 @@ export default function AuthPage() {
             <p className="text-xs text-[var(--muted)]">
               Forgot password?{' '}
               {neonEnabled ? (
-                <button type="button" className="text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => { setMode('forgot'); setError(''); setNotice('') }}>Reset it</button>
+                <button type="button" className="inline-flex min-h-[44px] items-center text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => { setMode('forgot'); setError(''); setNotice('') }}>Reset it</button>
               ) : (
                 <a className="text-[var(--cryo)] hover:text-[var(--frost)]" href="mailto:info@techstuff.tech?subject=Account%20password%20reset%20request">Contact support</a>
               )}
@@ -392,9 +412,9 @@ export default function AuthPage() {
 
         <p className="mt-5 text-xs text-[var(--muted)]">
           {mode === 'login' ? (
-            <>No account yet? <button type="button" className="text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => switchMode('register')}>Create one</button>.</>
+            <>No account yet? <button type="button" className="inline-flex min-h-[44px] items-center text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => switchMode('register')}>Create one</button>.</>
           ) : (
-            <>Already have an account? <button type="button" className="text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => switchMode('login')}>Sign in</button>.</>
+            <>Already have an account? <button type="button" className="inline-flex min-h-[44px] items-center text-[var(--cryo)] hover:text-[var(--frost)]" onClick={() => switchMode('login')}>Sign in</button>.</>
           )}
         </p>
       </div>

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { PageShell } from '../../components/layout/PageShell'
 import { Reveal } from '../../components/ui/Reveal'
 import { CATEGORY_OPTIONS } from '../../lib/aiApi'
+import { AgentWorkflowIllustration } from '../../components/animations/illustrations/AgentWorkflowIllustration'
+import { AnimatedAIIcon, AnimatedAutomationIcon, AnimatedChatIcon } from '../../components/animations/icons/AnimatedIcons'
 
 const categories = Object.entries(CATEGORY_OPTIONS)
 
@@ -21,14 +23,31 @@ export default function AiHomePage() {
       }
     >
       <Reveal>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="panel p-5 md:p-6">
+          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div>
+              <p className="font-mono text-[10px] tracking-[0.22em] text-[var(--cryo)]">HOW IT WORKS</p>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--frost)] md:text-3xl">From idea to a working agent.</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)]">Describe the outcome, review the generated specification, then test and deploy when it fits your workflow.</p>
+            </div>
+            <div className="border border-[var(--ice-line)] bg-[rgba(124,232,255,0.02)] p-3">
+              <AgentWorkflowIllustration />
+            </div>
+          </div>
+        </div>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
           {[
-            { title: 'Describe', text: 'Tell TechStuff AI what the agent should do, who it serves, and what tools or knowledge it needs.' },
-            { title: 'Build', text: 'TechStuff generates and validates the agent specification, then saves it to your workspace.' },
-            { title: 'Deploy', text: 'Review the result, test it, save it as a draft, and publish it when you are ready.' },
+            { title: 'Describe', text: 'Tell TechStuff AI what the agent should do, who it serves, and what tools or knowledge it needs.', Icon: AnimatedChatIcon },
+            { title: 'Build', text: 'TechStuff generates and validates the agent specification, then saves it to your workspace.', Icon: AnimatedAIIcon },
+            { title: 'Deploy', text: 'Review the result, test it, save it as a draft, and publish it when you are ready.', Icon: AnimatedAutomationIcon },
           ].map((item, i) => (
-            <article key={item.title} className="panel p-6">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">0{i + 1}</p>
+            <article key={item.title} className="panel service-icon-wrap p-6">
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">0{i + 1}</p>
+                <span className="inline-flex h-11 w-11 items-center justify-center border border-[var(--ice-line)] bg-[rgba(124,232,255,0.04)] text-[var(--cryo)]">
+                  <item.Icon size={28} title={`${item.title} icon`} />
+                </span>
+              </div>
               <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--frost)]">{item.title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{item.text}</p>
             </article>

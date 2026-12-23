@@ -1,5 +1,13 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { academy, courseStatusLabels, type Course } from '../content/academy'
+import {
+  academy,
+  academyCategories,
+  courseStatusLabels,
+  getCourseCategory,
+  getCourseLevel,
+  type AcademyCategory,
+} from '../content/academy'
 import { company } from '../content/company'
 import { PageShell } from '../components/layout/PageShell'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -7,8 +15,11 @@ import { StatusBadge } from '../components/ui/StatusBadge'
 import { Disclaimer } from '../components/ui/Disclaimer'
 import { CourseFacts } from '../components/academy/CourseFacts'
 import { PaymentDetails } from '../components/academy/PaymentDetails'
+import { AcademyCourseCard } from '../components/academy/AcademyCourseCard'
+import { CourseBasket } from '../components/academy/CourseBasket'
+import { CourseFilters, type CategoryFilter, type LevelFilter } from '../components/academy/CourseFilters'
+import '../components/academy/academy-ui.css'
 import type { ReactElement } from 'react'
-import { formatDate } from '../lib/format'
 
 type IconProps = { className?: string }
 
@@ -85,43 +96,45 @@ const trainingAreaIcons: Record<string, (props: IconProps) => ReactElement> = {
   'Digital Skills': DigitalSkillsIcon,
 }
 
-function CourseCard({ course }: { course: Course }) {
-  const open = course.registrationOpen && course.status === 'open'
-  return (
-    <article className="panel flex flex-col p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">Programme</p>
-        <StatusBadge tone={open ? 'positive' : 'pending'}>{courseStatusLabels[course.status]}</StatusBadge>
-      </div>
-      <h3 className="mt-4 font-display text-xl font-bold leading-[1.1] tracking-[-0.02em] text-[var(--frost)]">
-        {course.name}
-      </h3>
-      <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{course.description}</p>
-      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--ice-line)] pt-4 text-xs">
-        {course.fee && (
-          <div>
-            <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Fee</dt>
-            <dd className="mt-1 text-[var(--frost)]">{course.fee}</dd>
-          </div>
-        )}
-        {formatDate(course.startDate) && (
-          <div>
-            <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">Starts</dt>
-            <dd className="mt-1 text-[var(--frost)]">{formatDate(course.startDate)}</dd>
-          </div>
-        )}
-      </dl>
-      <Link to={`/academy/${course.slug}`} className="mt-auto pt-6 font-mono text-[10px] tracking-[0.14em] text-[var(--cryo)] transition-colors hover:text-[var(--frost)]">
-        [ VIEW PROGRAMME ]
-      </Link>
-    </article>
-  )
-}
-
 export default function AcademyPage() {
+  const [category, setCategory] = useState<CategoryFilter>('All courses')
+  const [level, setLevel] = useState<LevelFilter>('All levels')
+
   const featured = academy.courses[0]
-  const otherCourses = academy.courses.slice(1)
   const registrationOpen = featured.registrationOpen && featured.status === 'open'
+
+  useEffect(() => {
+    document.body.classList.add('academy-page-active')
+    return () => document.body.classList.remove('academy-page-active')
+  }, [])
+
+  const filteredCourses = useMemo(
+    () =>
+      academy.courses.filter((course) => {
+        const matchesCategory = category === 'All courses' || getCourseCategory(course) === category
+        const matchesLevel = level === 'All levels' || getCourseLevel(course) === level
+        return matchesCategory && matchesLevel
+      }),
+    [category, level],
+  )
+
+  function scrollToBasket() {
+    const target = document.getElementById('course-basket')
+    if (!target) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  }
+
+  function selectTrack(nextCategory: AcademyCategory) {
+    setCategory(nextCategory)
+    setLevel('All levels')
+    scrollToBasket()
+  }
+
+  function resetFilters() {
+    setCategory('All courses')
+    setLevel('All levels')
+  }
 
   return (
     <PageShell
@@ -130,132 +143,200 @@ export default function AcademyPage() {
       metaTitle="TechStuff Academy | Practical Technology Training"
       intro={academy.intro}
       metaDescription="Practical technology training from TechStuff Academy in Sierra Leone: OS installation, AI and workflow automation, web development, maintenance and networking."
+      actions={
+        <>
+          <a
+            href="#course-basket"
+            className="btn-primary"
+            onClick={(event) => {
+              event.preventDefault()
+              scrollToBasket()
+            }}
+          >
+            [ EXPLORE COURSE BASKET ]
+          </a>
+          <Link to="/academy/enquiry" className="btn-secondary">[ ASK AN ENQUIRY ]</Link>
+        </>
+      }
+      heroAside={
+        <div className="academy-enhancement">
+          <CourseBasket courses={filteredCourses} headingId="course-basket-heading" variant="hero" />
+        </div>
+      }
     >
-      <section aria-labelledby="academy-areas-heading">
-        <SectionHeading id="academy-areas-heading" eyebrow="Training areas" heading="Practical skills, built through doing." />
-        <div className="academy-marquee relative mt-8 overflow-hidden" aria-label="Training areas carousel">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[var(--void)] to-transparent md:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[var(--void)] to-transparent md:w-16" />
-          <div className="academy-marquee-track gap-4 py-2">
-            {[...academy.trainingAreas, ...academy.trainingAreas].map((area, index) => {
-              const Icon = trainingAreaIcons[area]
-              const duplicate = index >= academy.trainingAreas.length
+      <div className="academy-enhancement">
+        <section aria-labelledby="academy-areas-heading">
+          <SectionHeading id="academy-areas-heading" eyebrow="Training areas" heading="Practical skills, built through doing." />
+          <div className="academy-marquee relative mt-8 overflow-hidden" aria-label="Training areas carousel">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[var(--void)] to-transparent md:w-16" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[var(--void)] to-transparent md:w-16" />
+            <div className="academy-marquee-track gap-4 py-2">
+              {[...academy.trainingAreas, ...academy.trainingAreas].map((area, index) => {
+                const Icon = trainingAreaIcons[area]
+                const duplicate = index >= academy.trainingAreas.length
+                return (
+                  <div
+                    key={`${area}-${index}`}
+                    data-duplicate={duplicate ? 'true' : 'false'}
+                    aria-hidden={duplicate ? true : undefined}
+                    className="group flex min-w-[220px] items-center gap-4 rounded-[16px] border border-[var(--surface-border)] bg-[var(--card-surface)] px-5 py-4 shadow-[var(--shadow-sm)] transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-[var(--surface-border-hover)] hover:bg-[var(--card-surface-hover)] hover:shadow-[var(--shadow-md)]"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(197,166,106,0.28)] bg-[rgba(197,166,106,0.08)] text-[var(--cryo)] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[rgba(197,166,106,0.14)]">
+                      {Icon ? <Icon className="h-5 w-5" /> : null}
+                    </span>
+                    <span className="font-mono text-[11px] leading-relaxed tracking-[0.08em] text-[var(--frost)]">
+                      {area}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+          <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)]">Hover to pause.</p>
+        </section>
+
+        <section id="learning-paths" className="mt-16" aria-labelledby="learning-paths-heading">
+          <SectionHeading
+            id="learning-paths-heading"
+            eyebrow="Course navigator"
+            heading="Find your learning path."
+            intro="Filter the Academy catalogue using the tracks and levels already published for each programme."
+          />
+          <CourseFilters
+            category={category}
+            level={level}
+            resultCount={filteredCourses.length}
+            onCategoryChange={setCategory}
+            onLevelChange={setLevel}
+          />
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {academyCategories.map((item) => {
+              const count = academy.courses.filter((course) => getCourseCategory(course) === item).length
+              const active = category === item
               return (
-                <div
-                  key={`${area}-${index}`}
-                  data-duplicate={duplicate ? 'true' : 'false'}
-                  aria-hidden={duplicate ? true : undefined}
-                  className="group flex min-w-[220px] items-center gap-4 border border-[rgba(232,238,242,0.16)] bg-[rgba(14,18,22,0.78)] px-5 py-4 backdrop-blur-sm transition-colors hover:border-[rgba(124,232,255,0.35)] hover:bg-[rgba(18,24,30,0.92)]"
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => selectTrack(item)}
+                  className="interactive-card group flex flex-col items-start gap-3 p-5 text-left"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(124,232,255,0.28)] bg-[rgba(124,232,255,0.08)] text-[var(--cryo)] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[rgba(124,232,255,0.14)]">
-                    {Icon ? <Icon className="h-5 w-5" /> : null}
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--cryo)]">
+                    {String(count).padStart(2, '0')} {count === 1 ? 'programme' : 'programmes'}
                   </span>
-                  <span className="font-mono text-[11px] leading-relaxed tracking-[0.08em] text-[var(--frost)]">
-                    {area}
+                  <span className="font-display text-lg font-bold leading-tight tracking-[-0.02em] text-[var(--frost)]">{item}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                    {active ? 'Selected · view basket' : 'Filter basket'}
                   </span>
-                </div>
+                </button>
               )
             })}
           </div>
-        </div>
-        <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)]">Hover to pause.</p>
-      </section>
+        </section>
 
-      <section className="mt-16" aria-labelledby="featured-course-heading">
-        <SectionHeading id="featured-course-heading" eyebrow="Flagship programme" heading="The OS Installation MasterClass." intro="TechStuff Academy's primary hands-on training programme. Other programmes are listed below." />
-        <article className="panel mt-6 p-6 md:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <StatusBadge tone="positive">Main programme</StatusBadge>
-                <StatusBadge tone={registrationOpen ? 'positive' : 'pending'}>
-                  {registrationOpen ? 'Registration open' : courseStatusLabels[featured.status]}
-                </StatusBadge>
-              </div>
-              <h3 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[var(--frost)]">
-                {featured.name}
-              </h3>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] md:text-base">{featured.description}</p>
-            </div>
-            <div className="shrink-0">
-              {registrationOpen && featured.registrationUrl ? (
-                <div className="flex flex-col items-start gap-3">
-                  <a href={featured.registrationUrl} className="btn-primary">
-                    [ REGISTER NOW ]
-                  </a>
-                  <Link to="/academy/enquiry" className="font-mono text-[10px] tracking-[0.12em] text-[var(--cryo)] underline decoration-[var(--ice-line)] underline-offset-4 transition-colors hover:text-[var(--frost)]">
-                    Ask a question or request support
-                  </Link>
-                  <a href={featured.registrationUrl} className="font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] underline decoration-[var(--ice-line)] underline-offset-4 transition-colors hover:text-[var(--frost)]">
-                    Official registration portal
-                  </a>
+        <section id="flagship" className="mt-16" aria-labelledby="featured-course-heading">
+          <SectionHeading id="featured-course-heading" eyebrow="Flagship programme" heading="The OS Installation MasterClass." intro="TechStuff Academy's primary hands-on training programme. Other programmes are listed below." />
+          <article className="panel mt-6 p-6 md:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <StatusBadge tone="positive">Main programme</StatusBadge>
+                  <StatusBadge tone={registrationOpen ? 'positive' : 'pending'}>
+                    {registrationOpen ? 'Registration open' : courseStatusLabels[featured.status]}
+                  </StatusBadge>
                 </div>
-              ) : (
-                <span className="inline-block border border-[var(--ice-line)] px-4 py-3 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">
-                  REGISTRATION CLOSED
-                </span>
-              )}
+                <h3 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.03] tracking-[-0.03em] text-[var(--frost)]">
+                  {featured.name}
+                </h3>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] md:text-base">{featured.description}</p>
+              </div>
+              <div className="shrink-0">
+                {registrationOpen && featured.registrationUrl ? (
+                  <div className="flex flex-col items-start gap-3">
+                    <a href={featured.registrationUrl} className="btn-primary">
+                      [ REGISTER NOW ]
+                    </a>
+                    <Link to="/academy/enquiry" className="font-mono text-[10px] tracking-[0.12em] text-[var(--cryo)] underline decoration-[var(--ice-line)] underline-offset-4 transition-colors hover:text-[var(--frost)]">
+                      Ask a question or request support
+                    </Link>
+                    <a href={featured.registrationUrl} className="font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] underline decoration-[var(--ice-line)] underline-offset-4 transition-colors hover:text-[var(--frost)]">
+                      Official registration portal
+                    </a>
+                  </div>
+                ) : (
+                  <span className="inline-block border border-[var(--ice-line)] px-4 py-3 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)]">
+                    REGISTRATION CLOSED
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
 
-          <CourseFacts course={featured} />
+            <CourseFacts course={featured} />
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 md:items-start">
-            <div className="panel p-5 md:p-6">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">PAYMENT</p>
-              <PaymentDetails course={featured} />
-              <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
-                {academy.supportNote}
+            <div className="mt-8 grid gap-5 md:grid-cols-2 md:items-start">
+              <div className="panel p-5 md:p-6">
+                <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">PAYMENT</p>
+                <PaymentDetails course={featured} />
+                <p className="mt-4 border-t border-[var(--ice-line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
+                  {academy.supportNote}
+                </p>
+              </div>
+              <div className="flex flex-col items-start gap-4 md:pt-2">
+                <p className="text-sm leading-relaxed text-[var(--muted)]">
+                  Session schedule, venue details and the full topic list are on the programme page.
+                </p>
+                <Link to={`/academy/${featured.slug}`} className="btn-secondary">
+                  [ VIEW FULL PROGRAMME DETAILS ]
+                </Link>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="courses" className="mt-20" aria-labelledby="course-catalog-heading">
+          <SectionHeading
+            id="course-catalog-heading"
+            eyebrow="Course catalogue"
+            heading="Explore every programme."
+            intro="One source of truth for the basket and catalogue: each card links to the existing programme page, where the published syllabus and registration details live."
+          />
+          {filteredCourses.length > 0 ? (
+            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {filteredCourses.map((course, index) => (
+                <AcademyCourseCard key={course.slug} course={course} index={index} variant="catalog" />
+              ))}
+            </div>
+          ) : (
+            <div className="panel mt-8 p-8 text-center">
+              <p className="text-sm text-[var(--muted)]">No programmes match this combination of track and level.</p>
+              <button type="button" onClick={resetFilters} className="course-filter-pill mt-4">Reset filters</button>
+            </div>
+          )}
+          <Disclaimer className="mt-6">{academy.futureCoursesNote}</Disclaimer>
+        </section>
+
+        <section id="certificates" className="mt-20 border-t border-[var(--ice-line)] pt-10">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <SectionHeading eyebrow="Certificates & opportunities" heading="Learning that leads somewhere." />
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{academy.certificates}</p>
+            </div>
+            <div className="panel p-6 lg:col-span-5">
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--frost)]">WE'RE HERE TO HELP</p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                Reach out to TechStuff Academy for course availability, registration support or payment verification.
               </p>
-            </div>
-            <div className="flex flex-col items-start gap-4 md:pt-2">
-              <p className="text-sm leading-relaxed text-[var(--muted)]">
-                Session schedule, venue details and the full topic list are on the programme page.
-              </p>
-              <Link to={`/academy/${featured.slug}`} className="btn-secondary">
-                [ VIEW FULL PROGRAMME DETAILS ]
-              </Link>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section className="mt-20" aria-labelledby="other-programmes-heading">
-        <SectionHeading
-          id="other-programmes-heading"
-          eyebrow="Programme collection"
-          heading="More ways to learn with us."
-          intro="More TechStuff Academy programmes, including AI literacy and other practical tracks. Schedules, fees and registration details are published here when available."
-        />
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {otherCourses.map((course) => (
-            <CourseCard key={course.slug} course={course} />
-          ))}
-        </div>
-        <Disclaimer className="mt-6">{academy.futureCoursesNote}</Disclaimer>
-      </section>
-
-      <section className="mt-20 border-t border-[var(--ice-line)] pt-10">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Certificates & opportunities" heading="Learning that leads somewhere." />
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{academy.certificates}</p>
-          </div>
-          <div className="panel p-6 lg:col-span-5">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--frost)]">WE'RE HERE TO HELP</p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-              Reach out to TechStuff Academy for course availability, registration support or payment verification.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/academy/enquiry" className="btn-primary">[ ACADEMY ENQUIRY ]</Link>
-              <a href={`https://wa.me/${company.phone.whatsapp}`} target="_blank" rel="noreferrer noopener" className="btn-secondary">
-                [ WHATSAPP ACADEMY ]
-              </a>
-              <Link to="/contact" className="btn-secondary">[ CONTACT PAGE ]</Link>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link to="/academy/enquiry" className="btn-primary">[ ACADEMY ENQUIRY ]</Link>
+                <a href={`https://wa.me/${company.phone.whatsapp}`} target="_blank" rel="noreferrer noopener" className="btn-secondary">
+                  [ WHATSAPP ACADEMY ]
+                </a>
+                <Link to="/contact" className="btn-secondary">[ CONTACT PAGE ]</Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </PageShell>
   )
 }

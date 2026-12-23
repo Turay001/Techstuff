@@ -8,24 +8,26 @@ import "./portal.css";
    While this is unchanged, the form runs in preview mode and
    nothing is sent anywhere. In preview, the unlock code is TS-VER-000000.
    ============================================================ */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7a-1ghjvv6P8dcQnXLhItq4vaE8Ftn5Co0687QEEiR67GWauyUMNZzxa1FXfNg_LJ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZyNBTKFAssILpae_0GAFmPVjo5HyCObncdqQp2hFCcl29Z1_gI9vdfZmgCfN1Ou94-w/exec";
 
 /* Official production configuration. Keep idYear, WEEKS and the lists below
    in sync with CONFIG / ALLOWED in Code.gs. Exact session times were not supplied. */
 const CONFIG = {
   idYear: "TS-OS-2026",                   // registration IDs are TS-OS-2026-XXXX (legacy TS2026 scans still work)
   classTitle: "TechStuff OS Installation MasterClass",
-  deadline: "2026-12-15",
-  deadlineLabel: "15 December 2026",
+  deadline: "2026-12-30",
+  deadlineLabel: "30 December 2026",
   startDate: "2027-01-02",                // interpreted from the supplied 2nd/01/207
   startLabel: "2 January 2027",
   classDays: "5 days per week",
   durationDays: 10,                       // 10 class days at 5 days per week
   durationWeeks: 2,
   maxParticipants: 100,
-  fee: "NLe 650",
+  fee: "NLe450",
   orangeMoney: { number: "+23274260405", name: "Alimamy Turay" },
   supportContact: "+23274260405",
+  supportContactDisplay: "074 260 405",
+  whatsappGroupUrl: "https://chat.whatsapp.com/K8c4mI0hq026SCY2LaL6cn?s=cl&p=a&iam=2",
   paymentVerifier: "TechStuff Academy",
   sessionLabel: "5 days per week - 10 days over 2 weeks",
   /* Internal value kept in sync with the deployed Apps Script ALLOWED.sessions.
@@ -570,23 +572,29 @@ function Curriculum() {
 /* ---------- Orange Money + receipt ---------- */
 function OrangeMoneyPanel() {
   const steps = [
-    "Send the class fee by Orange Money to the merchant number below.",
-    "Take a screenshot of the confirmation message. It should show the amount, number, transaction ID and date.",
-    "Upload the screenshot here and submit it for verification.",
-    "We verify it, then send you a Unique Verification Code by WhatsApp or SMS to unlock your registration.",
+    "Complete and submit the registration form on this page.",
+    "Pay " + CONFIG.fee + " via Orange Money to the account below.",
+    "Take a clear screenshot of the confirmation message (amount, number, transaction ID and date).",
+    "Upload the screenshot here. TechStuff verifies it and sends your Unique Verification Code by WhatsApp or SMS.",
   ];
   return (
     <div className="rounded-xl border border-line bg-surface2 p-4 sm:p-5">
       <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><Icon name="Smartphone" size={16} className="text-brand" />Pay with Orange Money</p>
       <dl className="mb-4 rounded-lg border border-line bg-surface px-4 py-1">
-        <DetailRow label="Class fee" value={CONFIG.fee} />
-        <DetailRow label="Merchant / account number" value={CONFIG.orangeMoney.number} mono />
+        <DetailRow label="Registration fee" value={CONFIG.fee} />
+        <DetailRow label="Payment number" value={CONFIG.orangeMoney.number} mono />
         <DetailRow label="Account name" value={CONFIG.orangeMoney.name} />
-        <DetailRow label="Student support" value={CONFIG.supportContact} mono />
+        <DetailRow label="Call / WhatsApp" value={CONFIG.supportContactDisplay} />
       </dl>
-      <div className="mb-4"><Notice tone="warn" icon="CircleAlert">
-        Submitting this form does not confirm your payment or reserve a seat. Your registration is only confirmed after TechStuff verifies your Orange Money receipt and you complete verification with the code sent to you.
-      </Notice></div>
+      <div className="mb-4 space-y-3">
+        <Notice tone="warn" icon="CircleAlert">
+          <p className="font-semibold">Important</p>
+          <p className="mt-0.5">Joining the WhatsApp group alone does not complete your registration. Participants must complete the registration form and payment process.</p>
+        </Notice>
+        <Notice tone="warn" icon="Info">
+          Submitting this form does not confirm your payment or reserve a seat. Your registration is only confirmed after TechStuff verifies your Orange Money receipt and you complete verification with the code sent to you.
+        </Notice>
+      </div>
       <ol className="space-y-2 text-sm text-ink">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3">
@@ -648,7 +656,13 @@ function Dropzone({ receipt, error, onFile, onRemove, id = "receipt", title = "D
 /* ---------- Hero ---------- */
 function Hero() {
   const pills = [["Wrench", "Hands-On Practical"], ["CalendarDays", CONFIG.durationDays + "-Day Intensive"], ["Users", CONFIG.maxParticipants + " Seats Max"], ["CalendarDays", CONFIG.classDays]];
-  const log = ["Enter BIOS/UEFI setup", "Create a bootable USB drive", "Partition the disk", "Run a clean OS installation"];
+  const outcomes = [
+    "Bootable USB preparation.",
+    "Essential OS installation procedures.",
+    "Basic troubleshooting.",
+    "Confidence handling software installation.",
+    "Practical problem-solving skills.",
+  ];
   return (
     <header className="hero">
       <div className="gutter mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
@@ -658,15 +672,33 @@ function Hero() {
             <span className="font-display text-sm font-semibold tracking-wide">TECHSTUFF</span>
             <span className="text-xs text-hero-mute">Tech Academy</span>
           </div>
-          <h1 className="mt-5 font-display text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-5xl">
+          <p className="mt-5 inline-flex items-center rounded-full border border-hero-line bg-hero-chip px-3 py-1 text-xs font-semibold tracking-wide text-hero-accent">
+            Registration fee reduced
+          </p>
+          <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-5xl">
             {CONFIG.classTitle}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-hero-mute">
-            Over {CONFIG.durationDays} intensive days across {CONFIG.durationWeeks} weeks, learn to set up and install an operating system from scratch on real hardware, from configuring BIOS/UEFI and creating a bootable USB drive to partitioning disks and completing a clean installation. Classes run {CONFIG.classDays}.
+            This is more than just installing an operating system. In this hands-on class you will learn practical skills you can use on real computers.
           </p>
-          <p className="mt-2 text-sm font-medium text-hero-accent">
-            Starts {CONFIG.startLabel} &middot; Register by {CONFIG.deadlineLabel}
-          </p>
+          <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-hero-mute">Now only</p>
+              <p className="font-display text-4xl font-bold tracking-tight text-hero-accent sm:text-5xl">{CONFIG.fee}</p>
+            </div>
+            <div className="rounded-xl border border-hero-line bg-hero-chip px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-hero-mute">Registration closes</p>
+              <p className="mt-1 text-sm font-semibold text-hero-fg">{CONFIG.deadlineLabel}</p>
+            </div>
+          </div>
+          <ul className="mt-6 space-y-2" aria-label="Learning outcomes">
+            {outcomes.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-hero-fg">
+                <Icon name="BadgeCheck" size={16} className="mt-0.5 shrink-0 text-hero-accent" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-6 flex flex-wrap gap-2">
             {pills.map((p) => (
               <li key={p[1]} className="inline-flex items-center gap-2 rounded-full border border-hero-line bg-hero-chip px-3.5 py-1.5 text-[13px] font-medium">
@@ -677,10 +709,10 @@ function Hero() {
         </div>
         <div className="min-w-0 rounded-xl border border-hero-line bg-hero-chip p-4 font-mono text-[13px] leading-7 shadow-lg sm:p-5">
           <p className="text-hero-mute"><span className="text-hero-accent">techstuff@lab</span> ~ $ install --guided</p>
-          {log.map((l) => (
+          {["Prepare a bootable USB drive", "Install an operating system", "Troubleshoot common issues", "Build real problem-solving confidence"].map((l) => (
             <p key={l}><span className="text-hero-ok">[ OK ]</span> <span className="text-hero-fg">{l}</span></p>
           ))}
-          <p className="text-hero-mute">System ready<span className="ml-1 inline-block h-4 w-2 translate-y-0.5 bg-hero-accent" aria-hidden="true"></span></p>
+          <p className="text-hero-mute">Skills ready<span className="ml-1 inline-block h-4 w-2 translate-y-0.5 bg-hero-accent" aria-hidden="true"></span></p>
         </div>
       </div>
     </header>
@@ -1029,6 +1061,59 @@ function Pass({ pass, meta, onReset }) {
       </div>
       <p className="no-print text-center text-xs text-mute">To save a PDF, choose Save as PDF in the print dialog. If it does not open, use Ctrl/Cmd + P in your browser.</p>
     </div>
+  );
+}
+
+function RegistrationInfo() {
+  return (
+    <section aria-labelledby="how-to-join-heading" className="space-y-4">
+      <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">How to join</p>
+        <h2 id="how-to-join-heading" className="mt-2 font-display text-2xl font-semibold text-ink">Register, pay, and get verified.</h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[
+            ["1", "Complete the form", "Fill in the registration form on this page and submit it."],
+            ["2", "Pay NLe450", "Pay via Orange Money to +232 74 260 405 (Alimamy Turay)."],
+            ["3", "Wait for verification", "TechStuff verifies your payment and sends your verification code."],
+          ].map((s) => (
+            <li key={s[0]} className="rounded-xl border border-line bg-surface2 p-4">
+              <p className="font-mono text-xs font-semibold text-brand">STEP {s[0]}</p>
+              <p className="mt-2 text-sm font-semibold text-ink">{s[1]}</p>
+              <p className="mt-1 text-sm leading-relaxed text-mute">{s[2]}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4">
+          <Notice tone="warn" icon="CircleAlert">
+            <p className="font-semibold">Important</p>
+            <p className="mt-0.5">Joining the WhatsApp group alone does not complete your registration. Participants must complete the registration form and payment process.</p>
+          </Notice>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border border-line bg-surface p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">WhatsApp community</p>
+          <p className="mt-2 text-sm leading-relaxed text-mute">Join our general TechStuff WhatsApp community to receive updates, announcements, and other important information.</p>
+          <a href={CONFIG.whatsappGroupUrl} target="_blank" rel="noopener noreferrer" className={btnGhost + " mt-4 w-full sm:w-auto"}>
+            <Icon name="MessageCircle" size={16} />Join the TechStuff WhatsApp Group
+          </a>
+        </div>
+        <div className="rounded-2xl border border-line bg-surface p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">Questions?</p>
+          <p className="mt-2 text-sm leading-relaxed text-mute">Call or WhatsApp us and we&apos;ll help you.</p>
+          <p className="mt-2 font-display text-xl font-semibold text-ink">{CONFIG.supportContactDisplay}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a href={"tel:" + CONFIG.supportContact} className={btnGhost}>
+              <Icon name="Phone" size={16} />Call Us
+            </a>
+            <a href={"https://wa.me/23274260405"} target="_blank" rel="noopener noreferrer" className={btnGhost}>
+              <Icon name="MessageCircle" size={16} />Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -1408,6 +1493,8 @@ function App() {
         ) : view === "unlock" ? (
           <UnlockView onVerified={goVerified} onBack={() => setView("form")} />
         ) : (
+          <div className="space-y-5">
+          <RegistrationInfo />
           <form onSubmit={handleSubmit} noValidate className="carousel space-y-5" ref={carouselRef}>
             {!IS_PREVIEW && !LIVE_CONFIG_READY ? (
               <Notice tone="bad" icon="TriangleAlert">
@@ -1677,6 +1764,8 @@ function App() {
               </p>
             </div>
           </form>
+          <p className="mt-8 text-center text-xs font-medium tracking-wide text-mute">TECHSTUFF ACADEMY &middot; Smart Tools. Real Impact.</p>
+          </div>
         )}
       </main>
     </div>

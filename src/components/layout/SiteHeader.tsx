@@ -73,7 +73,6 @@ export function SiteHeader() {
           className="flex min-h-[44px] items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--frost)]"
           aria-label={`${company.name} home`}
         >
-          <span className="brand-mark" aria-hidden="true" />
           <span className="font-display text-[13px] font-bold tracking-[0.14em]">{company.wordmark}</span>
         </Link>
 

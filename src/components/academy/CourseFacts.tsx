@@ -22,9 +22,9 @@ export function CourseFacts({
   ].filter((fact) => Boolean(fact.value))
 
   return (
-    <dl className={`mt-6 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] ${gridClassName}`}>
+    <dl className={`mt-6 grid gap-3 ${gridClassName}`}>
       {facts.map((fact) => (
-        <div key={fact.label} className="bg-[rgba(8,10,12,0.76)] p-4">
+        <div key={fact.label} className="panel p-4">
           <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">{fact.label}</dt>
           <dd className="mt-1.5 text-sm leading-relaxed text-[var(--frost)]">{fact.value}</dd>
         </div>

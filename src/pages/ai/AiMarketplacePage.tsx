@@ -11,10 +11,16 @@ export default function AiMarketplacePage() {
   const category = params.get('category') || ''
 
   useEffect(() => {
-    aiApi.marketplace().then((d) => setItems(d.items)).catch((e) => setError(e.message)).finally(() => setLoading(false))
+    aiApi.marketplace()
+      .then((d) => setItems(Array.isArray(d?.items) ? d.items : []))
+      .catch((e) => setError(e?.message || 'Could not load the marketplace.'))
+      .finally(() => setLoading(false))
   }, [])
 
-  const filtered = useMemo(() => category ? items.filter((i) => i.category === category) : items, [items, category])
+  const filtered = useMemo(() => {
+    const list = Array.isArray(items) ? items : []
+    return category ? list.filter((i) => i.category === category) : list
+  }, [items, category])
 
   return (
     <PageShell

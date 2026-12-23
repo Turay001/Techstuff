@@ -12,7 +12,6 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <span className="brand-mark" aria-hidden="true" />
             <span className="font-display text-[13px] font-bold tracking-[0.14em] text-[var(--frost)]">{company.wordmark}</span>
           </div>
           <p className="mt-4 font-mono text-[10px] tracking-[0.16em] text-[var(--cryo)]">{company.tagline}</p>

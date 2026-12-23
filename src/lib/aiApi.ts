@@ -18,12 +18,19 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers: { 'Content-Type': 'application/json', ...(init.headers || {}) },
     ...init,
   })
-  const data = await res.json().catch(() => ({}))
+  const contentType = res.headers.get('content-type') || ''
+  const data = contentType.includes('application/json') ? await res.json().catch(() => ({})) : null
   if (!res.ok) {
     const err: any = new Error((data as any)?.error?.message || 'Request failed.')
     err.status = res.status
     err.fields = (data as any)?.error?.fields
     err.data = data
+    throw err
+  }
+  if (data === null) {
+    const err: any = new Error('The server returned an unexpected response. Please try again.')
+    err.status = res.status
+    err.data = null
     throw err
   }
   return data as T

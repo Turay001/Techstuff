@@ -10,7 +10,7 @@ export function Contact() {
     <section
       id="contact"
       aria-label="Contact TechStuff"
-      className="section relative flex min-h-0 items-center px-5 py-20 sm:px-6 sm:py-24 md:min-h-[92svh] md:px-12 lg:px-20"
+      className="section relative flex min-h-0 items-center px-5 py-20 sm:px-6 sm:py-24 md:px-12 md:py-28 lg:px-20"
     >
       <div className="section-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 grid w-full max-w-7xl lg:grid-cols-12">
@@ -45,8 +45,8 @@ export function Contact() {
             <button
               type="button"
               data-interactive="enter"
-              className="font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--frost)]"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex min-h-[44px] items-center font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] transition-colors hover:text-[var(--frost)]"
+              onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
             >
               [ BACK TO TOP ]
             </button>

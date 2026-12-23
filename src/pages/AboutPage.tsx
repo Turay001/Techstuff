@@ -69,9 +69,9 @@ export default function AboutPage() {
 
       <section aria-labelledby="values-heading" className="mt-20">
         <SectionHeading id="values-heading" eyebrow="Core values" heading="How we work." />
-        <div className="mt-8 grid gap-px border border-[var(--ice-line)] bg-[var(--ice-line)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {about.values.map((value, index) => (
-            <article key={value.name} className="bg-[rgba(8,10,12,0.74)] p-6">
+            <article key={value.name} className="panel p-6">
               <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--cryo)]">{String(index + 1).padStart(2, '0')}</p>
               <h3 className="mt-4 font-display text-xl font-bold text-[var(--frost)]">{value.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{value.description}</p>
